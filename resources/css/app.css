@@ -1,0 +1,818 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* ==========================================================================
+   PULIH v2.1 — Design System & Visual Tokens (PRD Bagian 10)
+   Adaptasi Referensi Visual Portal Pasien untuk Website Responsif Ramah Lansia
+   ========================================================================== */
+
+:root {
+    /* Latar Halaman (Soft Ice Lavender) */
+    --pulih-bg-page: #F4F7FF;
+    --pulih-bg-page-alt: #EEF2FF;
+    --pulih-bg-gradient: linear-gradient(180deg, #F4F7FF 0%, #EEF2FF 100%);
+
+    /* Permukaan Kartu */
+    --pulih-surface-card: #FFFFFF;
+    --pulih-surface-list: #F1F5FF;
+    --pulih-surface-header: rgba(255, 255, 255, 0.92);
+
+    /* Warna Primer & Gradien (Royal Indigo -> Electric Blue) */
+    --pulih-primary: #4F46E5;
+    --pulih-primary-rgb: 79, 70, 229;
+    --pulih-primary-blue: #3B82F6;
+    --pulih-primary-dark: #4338CA;
+    --pulih-gradient-primary: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
+    --pulih-gradient-primary-hover: linear-gradient(135deg, #4338CA 0%, #2563EB 100%);
+
+    /* Aksen Badge Lembut */
+    --pulih-badge-pink-bg: #FCE7F3;
+    --pulih-badge-pink-fg: #EC4899;
+    --pulih-badge-indigo-bg: #E0E7FF;
+    --pulih-badge-indigo-fg: #4F46E5;
+
+    /* Status Semantik Pendukung */
+    --pulih-badge-success-bg: #DCFCE7;
+    --pulih-badge-success-fg: #15803D;
+    --pulih-badge-warning-bg: #FEF3C7;
+    --pulih-badge-warning-fg: #B45309;
+    --pulih-badge-danger-bg: #FEE2E2;
+    --pulih-badge-danger-fg: #DC2626;
+
+    /* Warna Teks (Kontras Tinggi Ramah Lansia) */
+    --pulih-text-primary: #1A1D3B;
+    --pulih-text-secondary: #64748B;
+    --pulih-text-muted: #94A3B8;
+    --pulih-text-on-primary: #FFFFFF;
+
+    /* Garis Batas & Fokus */
+    --pulih-border-subtle: #E2E8F8;
+    --pulih-border-card: rgba(226, 232, 248, 0.85);
+    --pulih-focus-ring: rgba(79, 70, 229, 0.32);
+
+    /* Radius & Bayangan Lembut (20px - 24px) */
+    --pulih-radius-card-sm: 20px;
+    --pulih-radius-card: 22px;
+    --pulih-radius-card-lg: 24px;
+    --pulih-radius-control: 14px;
+    --pulih-radius-icon: 16px;
+    --pulih-radius-pill: 9999px;
+
+    --pulih-shadow-xs: 0 2px 8px rgba(26, 29, 59, 0.04);
+    --pulih-shadow-header: 0 4px 20px rgba(26, 29, 59, 0.05);
+    --pulih-shadow-card: 0 10px 28px rgba(79, 70, 229, 0.07), 0 2px 8px rgba(26, 29, 59, 0.03);
+    --pulih-shadow-card-hover: 0 16px 36px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(26, 29, 59, 0.05);
+    --pulih-shadow-primary: 0 14px 28px rgba(79, 70, 229, 0.26);
+
+    /* Tipografi & Ukuran Aksesibilitas Lansia */
+    --pulih-font-sans: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --pulih-font-readable: 'Atkinson Hyperlegible', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --pulih-font-size-base: 1rem; /* Minimal 16px */
+    --pulih-touch-min: 44px;      /* Target sentuh >= 44px */
+    --pulih-container-max: 1200px;
+
+    /* Sinkronisasi Variabel Bawaan Bootstrap 5 */
+    --bs-body-font-family: var(--pulih-font-sans);
+    --bs-body-font-size: var(--pulih-font-size-base);
+    --bs-body-line-height: 1.6;
+    --bs-body-color: var(--pulih-text-primary);
+    --bs-body-bg: var(--pulih-bg-page);
+    --bs-secondary-color: var(--pulih-text-secondary);
+    --bs-primary: var(--pulih-primary);
+    --bs-primary-rgb: var(--pulih-primary-rgb);
+    --bs-border-color: var(--pulih-border-subtle);
+    --bs-border-radius: var(--pulih-radius-control);
+    --bs-border-radius-lg: var(--pulih-radius-card-sm);
+    --bs-border-radius-xl: var(--pulih-radius-card-lg);
+    --bs-link-color: var(--pulih-primary);
+    --bs-link-hover-color: var(--pulih-primary-dark);
+}
+
+/* ==========================================================================
+   Reset & Tipografi Dasar Ramah Lansia (NFR-03)
+   ========================================================================== */
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--pulih-bg-page);
+    background-image: var(--pulih-bg-gradient);
+    background-attachment: fixed;
+    color: var(--pulih-text-primary);
+    font-family: var(--pulih-font-sans);
+    font-size: var(--pulih-font-size-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--pulih-text-primary);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+p, li, label, input, select, textarea, button {
+    font-size: max(1rem, 16px);
+}
+
+.pulih-text-primary {
+    color: var(--pulih-text-primary) !important;
+}
+
+.pulih-text-secondary {
+    color: var(--pulih-text-secondary) !important;
+}
+
+.pulih-font-readable {
+    font-family: var(--pulih-font-readable);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Fokus Keyboard Jelas untuk Aksesibilitas */
+:focus-visible {
+    outline: 3px solid var(--pulih-focus-ring);
+    outline-offset: 2px;
+}
+
+.pulih-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1.25rem;
+    min-height: var(--pulih-touch-min);
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    font-weight: 700;
+    border-radius: var(--pulih-radius-control);
+    text-decoration: none;
+    box-shadow: var(--pulih-shadow-primary);
+    transition: top 0.2s ease;
+}
+
+.pulih-skip-link:focus {
+    top: 1rem;
+    color: var(--pulih-text-on-primary);
+}
+
+/* ==========================================================================
+   Kontainer & Struktur Layout Portal Pasien (max-width: 1200px)
+   ========================================================================== */
+
+.pulih-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.pulih-container {
+    width: 100%;
+    max-width: var(--pulih-container-max);
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-container {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .pulih-container {
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+}
+
+.pulih-main {
+    flex: 1 0 auto;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+@media (min-width: 992px) {
+    .pulih-main {
+        padding-top: 2.25rem;
+        padding-bottom: 3.5rem;
+    }
+}
+
+/* ==========================================================================
+   Header & Navigasi Website Responsif (PRD Bagian 10.3)
+   - Mobile (< 992px): Top Header + Hamburger Kiri Atas (Offcanvas) + Avatar Kanan Atas
+   - Desktop (>= 992px): Top Navbar Horizontal (Logo Kiri, Menu Tengah, Profil & Keluar Kanan)
+   - TANPA Bottom Navigation Bar
+   ========================================================================== */
+
+.pulih-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--pulih-surface-header);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    box-shadow: var(--pulih-shadow-header);
+}
+
+.pulih-topbar-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 68px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.pulih-topbar-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 78px;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+}
+
+/* Tombol Hamburger Mobile (>= 44px) */
+.pulih-hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    min-width: var(--pulih-touch-min);
+    min-height: var(--pulih-touch-min);
+    padding: 0;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-primary);
+    box-shadow: var(--pulih-shadow-xs);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.pulih-hamburger-btn:hover,
+.pulih-hamburger-btn:focus-visible {
+    background-color: var(--pulih-bg-page-alt);
+    border-color: rgba(79, 70, 229, 0.35);
+    color: var(--pulih-primary);
+}
+
+.pulih-hamburger-btn:active {
+    transform: scale(0.97);
+}
+
+/* Identitas Brand Logo PULIH */
+.pulih-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--pulih-touch-min);
+    text-decoration: none;
+    color: var(--pulih-text-primary);
+}
+
+.pulih-brand:hover {
+    color: var(--pulih-text-primary);
+}
+
+.pulih-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    flex-shrink: 0;
+}
+
+.pulih-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.pulih-brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--pulih-text-primary);
+}
+
+.pulih-brand-subtitle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--pulih-text-secondary);
+}
+
+/* Menu Horizontal Tengah Desktop */
+.pulih-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem;
+    background-color: var(--pulih-bg-page);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+}
+
+.pulih-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--pulih-touch-min);
+    padding: 0.5rem 1.15rem;
+    border-radius: var(--pulih-radius-pill);
+    color: var(--pulih-text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pulih-nav-link:hover {
+    color: var(--pulih-text-primary);
+    background-color: rgba(224, 231, 255, 0.55);
+}
+
+.pulih-nav-link.is-active {
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+}
+
+.pulih-nav-link.is-active:hover {
+    color: var(--pulih-text-on-primary);
+}
+
+/* Avatar / Inisial Pasien (>= 44px) */
+.pulih-avatar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-width: var(--pulih-touch-min);
+    min-height: var(--pulih-touch-min);
+    padding: 0.25rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-primary);
+    text-decoration: none;
+    box-shadow: var(--pulih-shadow-xs);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pulih-avatar-btn:hover,
+.pulih-avatar-btn:focus-visible {
+    background-color: var(--pulih-surface-list);
+    border-color: rgba(79, 70, 229, 0.35);
+    color: var(--pulih-text-primary);
+}
+
+.pulih-avatar-btn--desktop {
+    padding: 0.3125rem 0.95rem 0.3125rem 0.375rem;
+}
+
+.pulih-avatar-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    font-family: var(--pulih-font-readable);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+}
+
+.pulih-avatar-circle--mobile {
+    width: 40px;
+    height: 40px;
+}
+
+.pulih-avatar-circle--lg {
+    width: 54px;
+    height: 54px;
+    font-size: 1.2rem;
+}
+
+.pulih-profile-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.2;
+    max-width: 175px;
+}
+
+.pulih-profile-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pulih-profile-role {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--pulih-text-secondary);
+}
+
+/* Tombol Keluar (>= 44px) */
+.pulih-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--pulih-touch-min);
+    padding: 0.5rem 1rem;
+    border: 1px solid #FECDD3;
+    border-radius: var(--pulih-radius-pill);
+    background-color: #FFF1F2;
+    color: #BE123C;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-logout-btn:hover,
+.pulih-logout-btn:focus-visible {
+    background-color: #FFE4E6;
+    border-color: #FDA4AF;
+    color: #9F1239;
+}
+
+/* ==========================================================================
+   Bootstrap 5 Offcanvas Drawer Mobile (< 992px)
+   ========================================================================== */
+
+.pulih-offcanvas {
+    width: min(330px, 88vw) !important;
+    background-color: var(--pulih-surface-card);
+    border-right: 1px solid var(--pulih-border-subtle);
+    box-shadow: 16px 0 40px rgba(26, 29, 59, 0.14);
+}
+
+.pulih-offcanvas .offcanvas-header {
+    padding: 1.15rem 1.25rem;
+    background-color: var(--pulih-bg-page);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-offcanvas-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pulih-touch-min);
+    height: var(--pulih-touch-min);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-offcanvas-close:hover {
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-primary);
+}
+
+.pulih-drawer-patient-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem;
+    margin-bottom: 1.15rem;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card-sm);
+}
+
+.pulih-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pulih-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background-color: transparent;
+    color: var(--pulih-text-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pulih-drawer-link:hover {
+    background-color: var(--pulih-surface-list);
+    color: var(--pulih-primary);
+}
+
+.pulih-drawer-link.is-active {
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+}
+
+.pulih-drawer-link.is-active .pulih-drawer-link-icon {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--pulih-text-on-primary);
+}
+
+.pulih-drawer-link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-badge-indigo-fg);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.pulih-drawer-link-icon--pink {
+    background-color: var(--pulih-badge-pink-bg);
+    color: var(--pulih-badge-pink-fg);
+}
+
+.pulih-drawer-footer {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-drawer-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 50px;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid #FECDD3;
+    border-radius: 16px;
+    background-color: #FFF1F2;
+    color: #BE123C;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pulih-drawer-logout-btn:hover {
+    background-color: #FFE4E6;
+    border-color: #FDA4AF;
+    color: #9F1239;
+}
+
+/* ==========================================================================
+   Kartu, Badge, & Tombol Utilitas Desain Referensi (PRD Bagian 10.2 & 10.4)
+   ========================================================================== */
+
+/* Kartu Putih Utama (border-radius: 20px-24px, soft shadow) */
+.pulih-card {
+    background-color: var(--pulih-surface-card);
+    border: 1px solid var(--pulih-border-card);
+    border-radius: var(--pulih-radius-card);
+    box-shadow: var(--pulih-shadow-card);
+}
+
+.pulih-card-lg {
+    background-color: var(--pulih-surface-card);
+    border: 1px solid var(--pulih-border-card);
+    border-radius: var(--pulih-radius-card-lg);
+    box-shadow: var(--pulih-shadow-card);
+}
+
+/* Kartu Daftar Sekunder (#F1F5FF) */
+.pulih-card-list {
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card-sm);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+a.pulih-card-list:hover,
+.pulih-card-list--interactive:hover {
+    background-color: var(--pulih-surface-card);
+    box-shadow: var(--pulih-shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+/* Kartu Sorotan Gradien Primer (#4F46E5 -> #3B82F6) */
+.pulih-card-gradient {
+    position: relative;
+    overflow: hidden;
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    border: none;
+    border-radius: var(--pulih-radius-card-lg);
+    box-shadow: var(--pulih-shadow-primary);
+}
+
+.pulih-card-gradient::before,
+.pulih-card-gradient::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+}
+
+.pulih-card-gradient::before {
+    width: 170px;
+    height: 170px;
+    top: -55px;
+    right: -40px;
+}
+
+.pulih-card-gradient::after {
+    width: 120px;
+    height: 120px;
+    bottom: -45px;
+    right: 55px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Badge Ikon & Pill Lembut (Pink #FCE7F3/#EC4899 & Indigo #E0E7FF/#4F46E5) */
+.pulih-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--pulih-radius-icon);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.pulih-badge-pink,
+.pulih-icon-badge--pink {
+    background-color: var(--pulih-badge-pink-bg);
+    color: var(--pulih-badge-pink-fg);
+}
+
+.pulih-badge-indigo,
+.pulih-icon-badge--indigo {
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-badge-indigo-fg);
+}
+
+.pulih-badge-success {
+    background-color: var(--pulih-badge-success-bg);
+    color: var(--pulih-badge-success-fg);
+}
+
+.pulih-badge-warning {
+    background-color: var(--pulih-badge-warning-bg);
+    color: var(--pulih-badge-warning-fg);
+}
+
+.pulih-badge-danger {
+    background-color: var(--pulih-badge-danger-bg);
+    color: var(--pulih-badge-danger-fg);
+}
+
+.pulih-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--pulih-radius-pill);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Tombol & Kontrol Ramah Lansia (Target Sentuh >= 44px) */
+.pulih-touch-target {
+    min-width: var(--pulih-touch-min);
+    min-height: var(--pulih-touch-min);
+}
+
+.btn-pulih-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6875rem 1.5rem;
+    border: none;
+    border-radius: var(--pulih-radius-control);
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-pulih-primary:hover,
+.btn-pulih-primary:focus-visible {
+    background: var(--pulih-gradient-primary-hover);
+    color: var(--pulih-text-on-primary);
+    box-shadow: 0 14px 26px rgba(79, 70, 229, 0.32);
+}
+
+.btn-pulih-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-pulih-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--pulih-touch-min);
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba(79, 70, 229, 0.16);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-badge-indigo-fg);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-pulih-soft:hover,
+.btn-pulih-soft:focus-visible {
+    background-color: #C7D2FE;
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-form-control {
+    min-height: 48px;
+    padding: 0.6875rem 1rem;
+    border: 1.5px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-primary);
+    font-size: 1rem;
+}
+
+.pulih-form-control:focus {
+    border-color: var(--pulih-primary);
+    box-shadow: 0 0 0 4px var(--pulih-focus-ring);
+}
+
+/* Modal Profil & Info Footer */
+.pulih-modal-content {
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card-lg);
+    box-shadow: 0 24px 48px rgba(26, 29, 59, 0.16);
+    overflow: hidden;
+}
+
+.pulih-profile-detail-item {
+    padding: 0.875rem 1rem;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: 16px;
+}
+
+.pulih-footer {
+    border-top: 1px solid var(--pulih-border-subtle);
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 1.25rem 0;
+    color: var(--pulih-text-secondary);
+    font-size: 0.9375rem;
+}
