@@ -20,6 +20,14 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', '/admin/auth/google/callback'),
     ],
 
+    'emailjs' => [
+        'service_id' => env('EMAILJS_SERVICE_ID'),
+        'template_id' => env('EMAILJS_TEMPLATE_ID'),
+        'public_key' => env('EMAILJS_PUBLIC_KEY'),
+        'private_key' => env('EMAILJS_PRIVATE_KEY'),
+        'timeout' => (int) env('MAIL_TIMEOUT', 15),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

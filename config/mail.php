@@ -37,6 +37,11 @@ return [
 
     'mailers' => [
 
+        // Kredensialnya ada di config/services.php.
+        'emailjs' => [
+            'transport' => 'emailjs',
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),
