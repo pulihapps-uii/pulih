@@ -128,4 +128,20 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Keyboard ArrowLeft / ArrowRight navigation across Weekly Calendar Strip days
+    document.querySelectorAll('.pulih-week-strip').forEach((strip) => {
+        const dayLinks = Array.from(strip.querySelectorAll('.pulih-week-day'));
+        dayLinks.forEach((link, idx) => {
+            link.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight' && dayLinks[idx + 1]) {
+                    event.preventDefault();
+                    dayLinks[idx + 1].focus();
+                } else if (event.key === 'ArrowLeft' && dayLinks[idx - 1]) {
+                    event.preventDefault();
+                    dayLinks[idx - 1].focus();
+                }
+            });
+        });
+    });
 });

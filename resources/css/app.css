@@ -1528,3 +1528,655 @@ a.pulih-card-list:hover,
     font-size: 0.96875rem;
     line-height: 1.55;
 }
+
+/* ==========================================================================
+   FE-3: Halaman Jadwal Kontrol (Kalender Mingguan Layar 2), Riwayat & Detail
+   ========================================================================== */
+
+.pulih-page-title {
+    font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--pulih-text-primary);
+}
+
+/* Panel Kalender Mingguan (Mobile: 1 kolom penuh; Desktop >= 992px: Kolom Kiri Sticky) */
+.pulih-calendar-panel {
+    padding: 1.25rem 1rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-calendar-panel {
+        padding: 1.6rem 1.6rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .pulih-calendar-panel {
+        position: sticky;
+        top: 102px;
+    }
+}
+
+.pulih-month-heading {
+    font-size: clamp(1.375rem, 2.2vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--pulih-text-primary);
+}
+
+.pulih-week-range {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-week-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pulih-touch-min);
+    height: var(--pulih-touch-min);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: 13px;
+    background-color: var(--pulih-bg-page);
+    color: var(--pulih-text-primary);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.pulih-week-nav-btn:hover,
+.pulih-week-nav-btn:focus-visible {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.35);
+    color: var(--pulih-primary);
+}
+
+.pulih-week-nav-btn:active {
+    transform: scale(0.96);
+}
+
+.pulih-week-today-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--pulih-touch-min);
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: 13px;
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-primary);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-week-today-btn:hover,
+.pulih-week-today-btn:focus-visible {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.3);
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-week-today-btn.is-today-active {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.24);
+}
+
+/* Strip Kalender Mingguan Biru-Indigo (#4F46E5 -> #3B82F6 — Layar 2 Referensi) */
+.pulih-week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.625rem 0.45rem;
+    border-radius: var(--pulih-radius-card-lg);
+    background: var(--pulih-gradient-primary);
+    box-shadow: var(--pulih-shadow-primary);
+}
+
+@media (min-width: 576px) {
+    .pulih-week-strip {
+        gap: 0.375rem;
+        padding: 0.75rem 0.65rem;
+    }
+}
+
+.pulih-week-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    min-height: 82px;
+    padding: 0.55rem 0.15rem;
+    border-radius: var(--pulih-radius-pill);
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pulih-week-day:hover,
+.pulih-week-day:focus-visible {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+}
+
+.pulih-week-day.is-today:not(.is-active) {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+
+/* Kapsul Putih Menonjol untuk Tanggal Aktif (Layar 2 Referensi) */
+.pulih-week-day.is-active {
+    background-color: #FFFFFF;
+    color: var(--pulih-primary);
+    box-shadow: 0 10px 22px rgba(26, 29, 59, 0.22);
+    transform: translateY(-2px);
+}
+
+.pulih-week-day.is-active:hover,
+.pulih-week-day.is-active:focus-visible {
+    background-color: #FFFFFF;
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-week-day-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+}
+
+.pulih-week-day.is-active .pulih-week-day-name {
+    color: var(--pulih-primary);
+    font-weight: 700;
+}
+
+.pulih-week-day-number {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.pulih-week-day.is-active .pulih-week-day-number {
+    color: var(--pulih-text-primary);
+}
+
+/* Indikator Titik untuk Tanggal yang Ada Jadwalnya */
+.pulih-week-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pulih-week-dot.is-visible {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.pulih-week-day.is-active .pulih-week-dot.is-visible {
+    background-color: var(--pulih-primary);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.pulih-calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pulih-gradient-primary);
+    flex-shrink: 0;
+}
+
+.pulih-calendar-reset-link {
+    color: var(--pulih-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pulih-calendar-reset-link:hover {
+    color: var(--pulih-primary-dark);
+    text-decoration: underline;
+}
+
+.pulih-calendar-note {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 16px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.pulih-calendar-note i {
+    color: var(--pulih-primary);
+    font-size: 1.05rem;
+}
+
+/* Kartu Jadwal Kontrol Putih Mengambang (Layar 2 Referensi) */
+.pulih-schedule-float-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.3rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pulih-schedule-float-card:hover,
+.pulih-schedule-float-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--pulih-shadow-card-hover);
+    border-color: rgba(79, 70, 229, 0.32);
+}
+
+.pulih-schedule-float-card:hover .pulih-activity-action,
+.pulih-schedule-float-card:focus-visible .pulih-activity-action {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.3);
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-schedule-card-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.35rem;
+}
+
+.pulih-schedule-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    line-height: 1.35;
+}
+
+.pulih-schedule-time-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pulih-schedule-card-note {
+    color: var(--pulih-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   FE-3: Halaman Riwayat Kontrol (Kartu Selesai & Badge Status Hijau Lembut)
+   ========================================================================== */
+
+.pulih-history-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pulih-history-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pulih-shadow-card-hover);
+    border-color: rgba(79, 70, 229, 0.26);
+}
+
+@media (min-width: 576px) {
+    .pulih-history-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.4rem;
+    }
+}
+
+.pulih-history-card-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.35rem;
+}
+
+.pulih-card-title-link {
+    color: var(--pulih-text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.pulih-card-title-link:hover,
+.pulih-card-title-link:focus-visible {
+    color: var(--pulih-primary);
+}
+
+.pulih-history-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--pulih-radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.pulih-history-card-note {
+    color: var(--pulih-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.pulih-history-card-actions {
+    display: flex;
+    width: 100%;
+}
+
+.pulih-history-detail-btn {
+    width: 100%;
+    border-radius: var(--pulih-radius-pill);
+    padding: 0.55rem 1.15rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-history-card-actions {
+        width: auto;
+    }
+
+    .pulih-history-detail-btn {
+        width: auto;
+    }
+}
+
+/* ==========================================================================
+   FE-3: Halaman Detail Jadwal / Riwayat Kontrol (Adaptasi Bersih Layar 3)
+   ========================================================================== */
+
+.pulih-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.55rem 1.2rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-primary);
+    font-size: 0.96875rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--pulih-shadow-xs);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-back-btn:hover,
+.pulih-back-btn:focus-visible {
+    background-color: var(--pulih-surface-list);
+    border-color: rgba(79, 70, 229, 0.35);
+    color: var(--pulih-primary);
+}
+
+.pulih-detail-sheet {
+    overflow: hidden;
+}
+
+.pulih-detail-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 1.65rem 1.375rem;
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+}
+
+@media (min-width: 576px) {
+    .pulih-detail-hero {
+        padding: 2rem 2rem;
+    }
+}
+
+.pulih-detail-hero::before {
+    content: '';
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    top: -65px;
+    right: -45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+}
+
+.pulih-detail-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--pulih-radius-pill);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.pulih-detail-status-pill--success {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.pulih-detail-status-pill--danger {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+
+.pulih-detail-status-pill--scheduled {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-detail-title {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pulih-detail-subtitle {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.pulih-detail-body {
+    padding: 1.5rem 1.375rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-detail-body {
+        padding: 2rem 2rem;
+    }
+}
+
+.pulih-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+.pulih-detail-field {
+    padding: 1rem 1.15rem;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: 18px;
+}
+
+.pulih-detail-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-detail-value {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--pulih-text-primary);
+    line-height: 1.35;
+}
+
+.pulih-detail-section-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--pulih-text-secondary);
+}
+
+/* Chip Kategori Layanan (Layar 3 Referensi) */
+.pulih-service-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.pulih-service-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--pulih-radius-pill);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.pulih-service-chip--primary {
+    background: var(--pulih-gradient-primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+}
+
+/* Kotak Catatan Petugas Administrasi */
+.pulih-admin-note-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.15rem 1.2rem;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    border-left: 4px solid var(--pulih-primary);
+    border-radius: 18px;
+}
+
+.pulih-admin-note-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--pulih-text-primary);
+    white-space: pre-line;
+}
+
+/* Panel Status Pengiriman Email Reminder */
+.pulih-reminder-status-card {
+    padding: 1.1rem 1.15rem;
+    border-radius: 18px;
+    border: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-reminder-status-card--sent {
+    background-color: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+.pulih-reminder-status-card--queued {
+    background-color: #FFFBEB;
+    border-color: #FDE68A;
+}
+
+.pulih-reminder-status-card--failed {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+}
+
+.pulih-reminder-status-card--empty {
+    background-color: var(--pulih-surface-list);
+    border-color: var(--pulih-border-subtle);
+}
+
+.pulih-reminder-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(21, 128, 61, 0.14);
+}
+
+.pulih-reminder-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.9375rem;
+}
+
+.pulih-reminder-preview {
+    padding: 1.05rem 1.15rem;
+    border-radius: 18px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-reminder-message {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--pulih-text-secondary);
+    white-space: pre-line;
+}
+
+.pulih-detail-email-footnote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    background-color: var(--pulih-bg-page);
+    border: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.pulih-detail-email-footnote i {
+    color: var(--pulih-primary);
+    font-size: 1.05rem;
+}
