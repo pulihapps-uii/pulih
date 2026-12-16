@@ -18,4 +18,33 @@ return [
      */
     'local_oauth_simulator' => (bool) env('PULIH_LOCAL_OAUTH_SIMULATOR', false),
 
+    // Identitas faskes yang tercantum di email reminder.
+    'faskes' => [
+        'nama' => env('PULIH_FASKES_NAMA', 'Puskesmas PULIH'),
+        'alamat' => env('PULIH_FASKES_ALAMAT'),
+        'telepon' => env('PULIH_FASKES_TELEPON'),
+    ],
+
+    /*
+     * Template cepat untuk form reminder (FR-05). Sengaja tanpa poli atau diagnosis (BR-06).
+     * Tanggal dan jam jadwal ditambahkan otomatis oleh template email.
+     */
+    'reminder_templates' => [
+        [
+            'label' => 'Pengingat kontrol',
+            'subjek' => 'Pengingat Jadwal Kontrol',
+            'isi_pesan' => 'Kami mengingatkan jadwal kontrol Anda. Mohon datang 15 menit lebih awal dan membawa buku kontrol.',
+        ],
+        [
+            'label' => 'Bawa sisa obat',
+            'subjek' => 'Pengingat Kontrol dan Obat',
+            'isi_pesan' => 'Kami mengingatkan jadwal kontrol Anda. Mohon membawa sisa obat dan buku kontrol.',
+        ],
+        [
+            'label' => 'Jadwal berubah',
+            'subjek' => 'Perubahan Jadwal Kontrol',
+            'isi_pesan' => 'Jadwal kontrol Anda berubah. Mohon perhatikan tanggal dan jam yang baru.',
+        ],
+    ],
+
 ];

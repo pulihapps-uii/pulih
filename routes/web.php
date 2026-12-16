@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PatientController as AdminPatientController;
+use App\Http\Controllers\Admin\ReminderController as AdminReminderController;
 use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\PatientAuthController;
@@ -38,6 +39,12 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
     Route::patch('schedules/{schedule}/complete', [AdminScheduleController::class, 'complete'])
         ->whereNumber('schedule')
         ->name('schedules.complete');
+
+    Route::get('reminders', [AdminReminderController::class, 'index'])->name('reminders.index');
+    Route::post('reminders', [AdminReminderController::class, 'send'])->name('reminders.send');
+    Route::post('reminders/{reminder}/resend', [AdminReminderController::class, 'resend'])
+        ->whereNumber('reminder')
+        ->name('reminders.resend');
 });
 
 // Portal pasien hanya baca (BR-05): tidak ada route POST/PATCH di sini.
