@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\ControlScheduleFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -55,6 +56,50 @@ class ControlSchedule extends Model
             get: fn (?string $value) => $value === null ? null : Carbon::parse($value)->format('H:i'),
             set: fn (mixed $value) => $value === null ? null : Carbon::parse($value)->format('H:i:s'),
         );
+    }
+
+    /**
+     * Jadwal yang masih akan datang, termasuk hari ini, diurutkan dari yang terdekat.
+     *
+     * @param  Builder<ControlSchedule>  $query
+     */
+    public function scopeUpcoming(Builder $query): void
+    {
+        $query->where('status', self::STATUS_SCHEDULED)
+            ->whereDate('tanggal_kontrol', '>=', today())
+            ->orderBy('tanggal_kontrol')
+            ->orderBy('waktu_kontrol');
+    }
+
+    /**
+     * Riwayat kontrol, dari yang terbaru.
+     *
+     * @param  Builder<ControlSchedule>  $query
+     */
+    public function scopeHistory(Builder $query): void
+    {
+        $query->where('status', self::STATUS_COMPLETED)
+            ->orderByDesc('tanggal_kontrol')
+            ->orderByDesc('waktu_kontrol');
+    }
+
+    /**
+     * Pencarian pada poli/layanan dan catatan. Kata kosong berarti tanpa filter.
+     *
+     * @param  Builder<ControlSchedule>  $query
+     */
+    public function scopeSearch(Builder $query, string $term): void
+    {
+        if ($term === '') {
+            return;
+        }
+
+        // `%` dan `_` dari pengguna dicari apa adanya. Karakter escape `!` berlaku di MySQL dan SQLite.
+        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term).'%';
+
+        $query->where(fn (Builder $inner) => $inner
+            ->whereRaw("poli_layanan like ? escape '!'", [$like])
+            ->orWhereRaw("catatan like ? escape '!'", [$like]));
     }
 
     /** @return BelongsTo<Patient, $this> */

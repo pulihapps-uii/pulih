@@ -1,7 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PatientController as AdminPatientController;
+use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\PatientAuthController;
+use App\Http\Controllers\Patient\DashboardController as PatientDashboardController;
+use App\Http\Controllers\Patient\HistoryController as PatientHistoryController;
+use App\Http\Controllers\Patient\ScheduleController as PatientScheduleController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsurePatient;
 use Illuminate\Support\Facades\Route;
@@ -19,4 +25,27 @@ Route::name('patient.')->controller(PatientAuthController::class)->group(functio
     Route::get('login', 'showLogin')->name('login');
     Route::post('login', 'login')->name('login.submit');
     Route::post('logout', 'logout')->middleware(EnsurePatient::class)->name('logout');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
+
+    Route::get('patients', [AdminPatientController::class, 'index'])->name('patients.index');
+    Route::post('patients', [AdminPatientController::class, 'store'])->name('patients.store');
+
+    Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
+    Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');
+    Route::patch('schedules/{schedule}/complete', [AdminScheduleController::class, 'complete'])
+        ->whereNumber('schedule')
+        ->name('schedules.complete');
+});
+
+// Portal pasien hanya baca (BR-05): tidak ada route POST/PATCH di sini.
+Route::middleware(EnsurePatient::class)->name('patient.')->group(function () {
+    Route::get('/', PatientDashboardController::class)->name('dashboard');
+    Route::get('jadwal', [PatientScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('riwayat', [PatientHistoryController::class, 'index'])->name('history.index');
+    Route::get('kontrol/{schedule}', [PatientScheduleController::class, 'show'])
+        ->whereNumber('schedule')
+        ->name('schedules.show');
 });

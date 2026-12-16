@@ -17,6 +17,11 @@ class Patient extends Authenticatable
     // Login tanpa kata sandi dan tanpa "ingat saya", jadi tidak ada kolom remember_token.
     protected $rememberTokenName = '';
 
+    // Catatan administrasi hanya untuk petugas, jangan ikut saat data diubah ke JSON.
+    protected $hidden = [
+        'catatan_admin',
+    ];
+
     protected $fillable = [
         'id_admin',
         'nik',
