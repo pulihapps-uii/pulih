@@ -2180,3 +2180,590 @@ a.pulih-card-list:hover,
     color: var(--pulih-primary);
     font-size: 1.05rem;
 }
+
+/* ==========================================================================
+   FE-4: Panel Administrasi Faskes (Sidebar Desktop & Hamburger Offcanvas Mobile)
+   ========================================================================== */
+
+.pulih-admin-body {
+    min-height: 100vh;
+}
+
+.pulih-admin-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+@media (min-width: 992px) {
+    .pulih-admin-layout {
+        flex-direction: row;
+    }
+}
+
+.pulih-admin-sidebar {
+    width: 274px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+    padding: 1.35rem 1.15rem;
+    background-color: var(--pulih-surface-card);
+    border-right: 1px solid var(--pulih-border-subtle);
+    box-shadow: 4px 0 24px rgba(26, 29, 59, 0.04);
+    z-index: 1025;
+}
+
+.pulih-admin-sidebar-brand {
+    padding: 0.15rem 0.35rem 1.15rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-admin-sidebar-section-label {
+    padding: 0 0.75rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: var(--pulih-text-muted);
+}
+
+.pulih-admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pulih-admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.65rem 0.85rem;
+    border-radius: 15px;
+    color: var(--pulih-text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pulih-admin-nav-item:hover {
+    background-color: var(--pulih-surface-list);
+    color: var(--pulih-primary);
+}
+
+.pulih-admin-nav-item.is-active {
+    background: var(--pulih-gradient-primary);
+    color: var(--pulih-text-on-primary);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
+}
+
+.pulih-admin-nav-item.is-active:hover {
+    color: var(--pulih-text-on-primary);
+}
+
+.pulih-admin-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-badge-indigo-fg);
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-admin-nav-item.is-active .pulih-admin-nav-icon {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+}
+
+.pulih-admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--pulih-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.pulih-admin-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 16px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-admin-profile-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    line-height: 1.25;
+}
+
+.pulih-admin-profile-email {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-admin-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--pulih-border-subtle);
+    flex-shrink: 0;
+}
+
+.pulih-admin-avatar-img--lg {
+    width: 54px;
+    height: 54px;
+}
+
+.pulih-admin-workspace {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.pulih-admin-desktop-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    min-height: 68px;
+    align-items: center;
+    background-color: var(--pulih-surface-header);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-admin-content-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+@media (min-width: 576px) {
+    .pulih-admin-content-container {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .pulih-admin-content-container {
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+}
+
+.pulih-admin-main {
+    flex: 1 0 auto;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+@media (min-width: 992px) {
+    .pulih-admin-main {
+        padding-top: 2rem;
+        padding-bottom: 3.5rem;
+    }
+}
+
+/* ==========================================================================
+   FE-4: Login Admin (Google OAuth Faskes & Simulator Lokal)
+   ========================================================================== */
+
+.pulih-admin-auth-wrapper {
+    max-width: 540px;
+}
+
+.pulih-google-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    color: var(--pulih-text-primary);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(26, 29, 59, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.pulih-google-btn:hover,
+.pulih-google-btn:focus-visible {
+    background-color: #F8FAFF;
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.14);
+}
+
+.pulih-google-btn:active {
+    transform: translateY(1px);
+}
+
+.pulih-google-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.pulih-policy-callout {
+    padding: 1.05rem 1.15rem;
+    border-radius: 18px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+}
+
+.pulih-policy-text {
+    color: var(--pulih-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.pulih-domain-chip {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 7px;
+    background-color: var(--pulih-badge-indigo-bg);
+    color: var(--pulih-primary-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.pulih-policy-reject-note {
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    font-size: 0.8875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.pulih-simulator-panel {
+    padding: 1.15rem 1.2rem;
+    border-radius: 18px;
+    background-color: #FFFBEB;
+    border: 1.5px dashed #F59E0B;
+}
+
+.pulih-sim-quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--pulih-radius-pill);
+    font-size: 0.825rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+}
+
+.pulih-sim-quick-chip:hover {
+    filter: brightness(0.96);
+}
+
+.pulih-sim-quick-chip--valid {
+    background-color: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #166534;
+}
+
+.pulih-sim-quick-chip--invalid {
+    background-color: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
+}
+
+/* ==========================================================================
+   FE-4: Komponen Kartu Statistik, Panel, Tabel & Form Administrasi
+   ========================================================================== */
+
+.pulih-stat-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.35rem 1.4rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pulih-stat-card:hover,
+.pulih-stat-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--pulih-shadow-card-hover);
+    border-color: rgba(79, 70, 229, 0.3);
+}
+
+.pulih-stat-card--gradient:hover,
+.pulih-stat-card--gradient:focus-visible {
+    box-shadow: 0 18px 36px rgba(79, 70, 229, 0.34);
+}
+
+.pulih-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--pulih-text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.pulih-stat-value--white {
+    color: #FFFFFF;
+}
+
+.pulih-stat-label {
+    font-size: 0.96875rem;
+    font-weight: 700;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-stat-label--white {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulih-stat-footnote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding-top: 0.75rem;
+    margin-top: auto;
+    border-top: 1px solid var(--pulih-border-subtle);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--pulih-primary);
+}
+
+.pulih-stat-footnote--white {
+    border-top-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+.pulih-admin-panel {
+    overflow: hidden;
+}
+
+.pulih-admin-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    background-color: rgba(244, 247, 255, 0.55);
+}
+
+.pulih-admin-search-form {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Badge Info Pembuatan Akun Otomatis pada Registrasi Pasien */
+.pulih-auto-account-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(59, 130, 246, 0.12) 100%);
+    border: 1px solid rgba(79, 70, 229, 0.24);
+    color: var(--pulih-primary-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Tabel Administrasi Bersih & Rapi */
+.pulih-admin-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: #F8FAFF;
+}
+
+.pulih-admin-table thead th {
+    padding: 0.85rem 1.2rem;
+    background-color: #F4F7FF;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.pulih-admin-table tbody td {
+    padding: 0.95rem 1.2rem;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    font-size: 0.95rem;
+    color: var(--pulih-text-primary);
+}
+
+.pulih-admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pulih-admin-table tbody tr:hover td {
+    background-color: #F8FAFF;
+}
+
+.pulih-max-note {
+    max-width: 240px;
+}
+
+.pulih-table-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-list);
+    color: var(--pulih-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pulih-table-btn:hover,
+.pulih-table-btn:focus-visible {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.32);
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-table-btn--success {
+    background-color: #DCFCE7;
+    border-color: #86EFAC;
+    color: #166534;
+}
+
+.pulih-table-btn--success:hover,
+.pulih-table-btn--success:focus-visible {
+    background-color: #BBF7D0;
+    border-color: #4ADE80;
+    color: #14532D;
+}
+
+.pulih-table-btn--danger {
+    background-color: #FEE2E2;
+    border-color: #FCA5A5;
+    color: #B91C1C;
+}
+
+.pulih-table-btn--danger:hover,
+.pulih-table-btn--danger:focus-visible {
+    background-color: #FECACA;
+    border-color: #F87171;
+    color: #991B1B;
+}
+
+/* Chip Pengisian Cepat & Template Email Reminder */
+.pulih-quick-fill-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-list);
+    color: var(--pulih-text-secondary);
+    font-size: 0.825rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pulih-quick-fill-chip:hover,
+.pulih-quick-fill-chip:focus-visible {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: rgba(79, 70, 229, 0.3);
+    color: var(--pulih-primary);
+}
+
+.pulih-email-target-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    font-size: 0.8875rem;
+    color: var(--pulih-text-secondary);
+}
+
+.pulih-template-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(79, 70, 229, 0.22);
+    border-radius: 12px;
+    background-color: var(--pulih-surface-list);
+    color: var(--pulih-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.pulih-template-btn:hover,
+.pulih-template-btn:focus-visible {
+    background-color: var(--pulih-badge-indigo-bg);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
+}
+
+.pulih-template-btn.is-selected {
+    background: var(--pulih-gradient-primary);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+.pulih-privacy-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background-color: var(--pulih-surface-list);
+    border: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-text-secondary);
+    font-size: 0.8875rem;
+    line-height: 1.5;
+}
+
+.pulih-privacy-hint i {
+    color: var(--pulih-primary);
+}
