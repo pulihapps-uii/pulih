@@ -4,13 +4,16 @@ namespace App\Models;
 
 use Database\Factories\AdminFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Admin extends Model
+class Admin extends Authenticatable
 {
     /** @use HasFactory<AdminFactory> */
     use HasFactory;
+
+    // Login tanpa kata sandi dan tanpa "ingat saya", jadi tidak ada kolom remember_token.
+    protected $rememberTokenName = '';
 
     protected $fillable = [
         'google_id',

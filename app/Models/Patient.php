@@ -4,15 +4,18 @@ namespace App\Models;
 
 use Database\Factories\PatientFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Patient extends Model
+class Patient extends Authenticatable
 {
     /** @use HasFactory<PatientFactory> */
     use HasFactory;
+
+    // Login tanpa kata sandi dan tanpa "ingat saya", jadi tidak ada kolom remember_token.
+    protected $rememberTokenName = '';
 
     protected $fillable = [
         'id_admin',
