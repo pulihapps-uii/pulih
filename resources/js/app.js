@@ -57,4 +57,75 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof desktopMedia.addEventListener === 'function') {
         desktopMedia.addEventListener('change', handleViewportChange);
     }
+
+    // Prevent accidental double-tap submission on Patient Login form (ramah lansia)
+    document.querySelectorAll('[data-pulih-login-form]').forEach((form) => {
+        form.addEventListener('submit', () => {
+            const submitBtn = form.querySelector('[data-pulih-submit-btn]');
+            const submitLabel = form.querySelector('[data-pulih-submit-label]');
+            if (submitBtn && !submitBtn.disabled) {
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
+                if (submitLabel) {
+                    submitLabel.textContent = 'Memeriksa Data...';
+                }
+            }
+        });
+    });
+
+    // Sync mobile horizontal swipe carousel indicators for Kartu Sorotan Jadwal Terdekat
+    const highlightTrack = document.querySelector('[data-pulih-highlight-track]');
+    const dotsContainer = document.querySelector('[data-pulih-highlight-dots]');
+
+    if (highlightTrack && dotsContainer) {
+        const slides = Array.from(highlightTrack.querySelectorAll('[data-pulih-highlight-slide]'));
+        const dots = Array.from(dotsContainer.querySelectorAll('[data-pulih-dot-index]'));
+
+        const updateActiveDot = () => {
+            if (!slides.length || !dots.length) {
+                return;
+            }
+            const trackRect = highlightTrack.getBoundingClientRect();
+            let closestIndex = 0;
+            let minDistance = Number.POSITIVE_INFINITY;
+
+            slides.forEach((slide, index) => {
+                const distance = Math.abs(slide.getBoundingClientRect().left - trackRect.left);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('is-active', index === closestIndex);
+            });
+        };
+
+        let rafPending = false;
+        highlightTrack.addEventListener(
+            'scroll',
+            () => {
+                if (rafPending) {
+                    return;
+                }
+                rafPending = true;
+                window.requestAnimationFrame(() => {
+                    updateActiveDot();
+                    rafPending = false;
+                });
+            },
+            { passive: true }
+        );
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const index = Number.parseInt(dot.getAttribute('data-pulih-dot-index') || '0', 10);
+                const targetSlide = slides[index];
+                if (targetSlide) {
+                    targetSlide.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+                }
+            });
+        });
+    }
 });
