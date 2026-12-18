@@ -68,9 +68,35 @@ class AdminLoginTest extends TestCase
 
     public function test_email_umum_tetap_ditolak_walau_masuk_daftar_env(): void
     {
-        config(['pulih.admin_allowed_email_domains' => ['gmail.com']]);
+        config(['pulih.admin_allowed_email_domains' => ['pulih.my.id']]);
 
         $this->assertFalse((new HealthcareEmailPolicy)->allows('petugas@gmail.com'));
+    }
+
+    public function test_alamat_pengecualian_boleh_masuk(): void
+    {
+        config(['pulih.admin_allowed_emails' => ['pulihapps@gmail.com']]);
+
+        $this->loginWithGoogle('PulihApps@Gmail.com')->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticated('admin');
+    }
+
+    public function test_gmail_lain_tetap_ditolak_walau_ada_pengecualian(): void
+    {
+        config(['pulih.admin_allowed_emails' => ['pulihapps@gmail.com']]);
+
+        $this->loginWithGoogle('orang.lain@gmail.com')->assertSessionHasErrors('email');
+
+        $this->assertGuest('admin');
+    }
+
+    public function test_pengecualian_tidak_berlaku_untuk_email_belum_terverifikasi(): void
+    {
+        config(['pulih.admin_allowed_emails' => ['pulihapps@gmail.com']]);
+
+        $this->loginWithGoogle('pulihapps@gmail.com', verified: false)->assertSessionHasErrors('email');
+        $this->assertGuest('admin');
     }
 
     public function test_tanpa_daftar_domain_semua_ditolak(): void

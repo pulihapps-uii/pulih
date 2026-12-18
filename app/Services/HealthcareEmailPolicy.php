@@ -24,11 +24,25 @@ class HealthcareEmailPolicy
             return false;
         }
 
+        // Pengecualian yang disengaja untuk satu alamat tertentu (ADMIN_ALLOWED_EMAILS).
+        if (in_array($email, $this->allowedEmails(), true)) {
+            return true;
+        }
+
         $domain = substr($email, strrpos($email, '@') + 1);
 
         // Email umum ditolak walaupun domainnya tidak sengaja dimasukkan ke .env.
         return ! $this->isPublicDomain($domain)
             && in_array($domain, $this->allowedDomains(), true);
+    }
+
+    /** @return list<string> */
+    public function allowedEmails(): array
+    {
+        return array_values(array_filter(array_map(
+            fn (string $email) => strtolower(trim($email)),
+            config('pulih.admin_allowed_emails', []),
+        )));
     }
 
     /** @return list<string> */

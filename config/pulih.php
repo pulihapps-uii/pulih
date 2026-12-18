@@ -13,6 +13,16 @@ return [
     ))),
 
     /*
+     * Pengecualian per alamat: akun tertentu boleh menjadi Admin walau domainnya email umum
+     * (mis. akun proyek). Pisahkan dengan koma. Pencocokan persis satu alamat, bukan domain,
+     * jadi email lain di domain yang sama tetap ditolak.
+     */
+    'admin_allowed_emails' => array_values(array_filter(array_map(
+        fn (string $email) => strtolower(trim($email)),
+        explode(',', (string) env('ADMIN_ALLOWED_EMAILS', '')),
+    ))),
+
+    /*
      * Login Admin tanpa Google untuk uji di localhost.
      * Hanya berlaku bila APP_ENV=local/testing dan diakses dari komputer itu sendiri.
      */

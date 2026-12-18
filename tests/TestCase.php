@@ -20,7 +20,7 @@ abstract class TestCase extends BaseTestCase
 
         // Nilai tetap, agar hasil test tidak ikut berubah karena isi .env masing-masing laptop.
         config([
-            'pulih.admin_allowed_email_domains' => ['puskesmaspulih.go.id'],
+            'pulih.admin_allowed_email_domains' => ['pulih.my.id'],
             'pulih.local_oauth_simulator' => false,
             'pulih.faskes' => ['nama' => 'Puskesmas PULIH', 'alamat' => null, 'telepon' => null],
             'services.google.client_id' => 'test-client',
