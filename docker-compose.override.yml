@@ -9,6 +9,15 @@ services:
       - storage_data:/srv/laravel:ro
       - filebrowser_db:/database
 
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN}
+    depends_on:
+      - web
+
 volumes:
   server_files:
   filebrowser_db:
