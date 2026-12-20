@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!mq.matches) {
             return;
         }
-        ['patientMobileDrawer', 'adminMobileDrawer'].forEach((drawerId) => {
+        ['patientMobileDrawer', 'adminMobileDrawer', 'publicMobileDrawer'].forEach((drawerId) => {
             const drawerEl = document.getElementById(drawerId);
             if (drawerEl && drawerEl.classList.contains('show')) {
                 const instance = bootstrap.Offcanvas.getInstance(drawerEl);
@@ -264,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     subject: `Pengingat Kunjungan Kontrol Besok - ${dateLabel}`,
                     body:
                         `Yth. Bapak/Ibu ${patientName},\n\n` +
-                        `Kami mengingatkan dengan hormat bahwa jadwal kontrol kesehatan Anda di Fasilitas Kesehatan PULIH akan dilaksanakan pada ${dateLabel} pukul ${timeLabel} WIB.\n\n` +
+                        `Kami mengingatkan dengan hormat bahwa jadwal kontrol kesehatan Anda di UPTD Puskesmas Sukamaju (PULIH) akan dilaksanakan pada ${dateLabel} pukul ${timeLabel} WIB.\n\n` +
                         `Mohon hadir 15 menit lebih awal dengan membawa kartu identitas, buku kontrol, serta obat rutin yang masih tersisa.\n\n` +
                         `Terima kasih dan semoga sehat selalu.`,
                 };
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     subject: `Informasi Jadwal Kontrol Berikutnya - ${dateLabel}`,
                     body:
                         `Yth. Bapak/Ibu ${patientName},\n\n` +
-                        `Jadwal kontrol rutin Anda berikutnya telah tercatat pada ${dateLabel} pukul ${timeLabel} WIB di Fasilitas Kesehatan PULIH.\n\n` +
+                        `Jadwal kontrol rutin Anda berikutnya telah tercatat pada ${dateLabel} pukul ${timeLabel} WIB di UPTD Puskesmas Sukamaju (PULIH).\n\n` +
                         `Anda juga dapat melihat rincian jadwal dan riwayat kontrol kapan saja melalui website Portal Pasien PULIH menggunakan Nama Lengkap dan Tanggal Lahir.\n\n` +
                         `Terima kasih atas perhatian Bapak/Ibu.`,
                 };
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 subject: `Pengingat Jadwal Kontrol - ${dateLabel}`,
                 body:
                     `Yth. Bapak/Ibu ${patientName},\n\n` +
-                    `Kami mengingatkan jadwal kontrol Anda pada ${dateLabel} pukul ${timeLabel} WIB di Puskesmas PULIH. ` +
+                    `Kami mengingatkan jadwal kontrol Anda pada ${dateLabel} pukul ${timeLabel} WIB di UPTD Puskesmas Sukamaju. ` +
                     `Mohon datang 15 menit lebih awal dan membawa buku kontrol.\n\n` +
                     `Terima kasih dan semoga sehat selalu.`,
             };
@@ -306,6 +306,170 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 templateButtons.forEach((b) => b.classList.toggle('is-selected', b === btn));
             });
+        });
+    }
+
+    // =========================================================================
+    // Website Publik UPTD Puskesmas Sukamaju: Live Search & Category Filter
+    // =========================================================================
+    document.querySelectorAll('[data-pk-filter-scope]').forEach((scope) => {
+        const searchInput = scope.querySelector('[data-pk-filter-search]');
+        const filterButtons = Array.from(scope.querySelectorAll('[data-pk-filter-btn]'));
+        const filterCols = Array.from(scope.querySelectorAll('[data-pk-filter-col]'));
+        const emptyState = scope.querySelector('[data-pk-filter-empty]');
+        const resetBtn = scope.querySelector('[data-pk-filter-reset]');
+
+        let activeCategory = 'all';
+
+        const applyFilter = () => {
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            filterCols.forEach((col) => {
+                const item = col.querySelector('[data-pk-filter-item]');
+                if (!item) {
+                    return;
+                }
+                const itemCat = (item.getAttribute('data-pk-category') || '').toLowerCase();
+                const itemText = (item.getAttribute('data-pk-search') || '').toLowerCase();
+
+                const matchesCategory = activeCategory === 'all' || itemCat === activeCategory;
+                const matchesQuery = !query || itemText.includes(query);
+                const isVisible = matchesCategory && matchesQuery;
+
+                col.classList.toggle('pk-is-hidden', !isVisible);
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            if (emptyState) {
+                emptyState.classList.toggle('pk-is-hidden', visibleCount > 0);
+            }
+        };
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeCategory = (btn.getAttribute('data-pk-filter-btn') || 'all').toLowerCase();
+                filterButtons.forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('is-active', isActive);
+                    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+                applyFilter();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilter);
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                activeCategory = 'all';
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+                filterButtons.forEach((b) => {
+                    const isAll = (b.getAttribute('data-pk-filter-btn') || '') === 'all';
+                    b.classList.toggle('is-active', isAll);
+                    b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+                });
+                applyFilter();
+                if (searchInput) {
+                    searchInput.focus();
+                }
+            });
+        }
+    });
+
+    // =========================================================================
+    // Website Publik UPTD Puskesmas Sukamaju: Modal Baca Detail Berita & Info
+    // =========================================================================
+    const newsModalEl = document.getElementById('publicNewsDetailModal');
+    if (newsModalEl) {
+        const modalCategory = document.getElementById('publicNewsModalCategory');
+        const modalDate = document.getElementById('publicNewsModalDate');
+        const modalTitle = document.getElementById('publicNewsModalTitle');
+        const modalContent = document.getElementById('publicNewsModalContent');
+
+        document.querySelectorAll('[data-pk-news-trigger]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                if (modalCategory) {
+                    modalCategory.textContent = trigger.getAttribute('data-news-category') || 'Informasi';
+                }
+                if (modalDate) {
+                    modalDate.textContent = trigger.getAttribute('data-news-date') || '';
+                }
+                if (modalTitle) {
+                    modalTitle.textContent = trigger.getAttribute('data-news-title') || '';
+                }
+                if (modalContent) {
+                    modalContent.textContent = trigger.getAttribute('data-news-content') || '';
+                }
+
+                bootstrap.Modal.getOrCreateInstance(newsModalEl).show();
+            });
+        });
+    }
+
+    // =========================================================================
+    // Website Publik UPTD Puskesmas Sukamaju: Validasi Formulir Kontak
+    // =========================================================================
+    const contactForm = document.querySelector('[data-pk-contact-form]');
+    if (contactForm) {
+        const successAlert = document.getElementById('contactFormFeedback');
+        const errorAlert = document.getElementById('contactFormError');
+        const errorText = contactForm.closest('.pk-info-card')?.querySelector('[data-pk-contact-error-text]');
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const nameField = contactForm.querySelector('#contactName');
+            const emailField = contactForm.querySelector('#contactEmail');
+            const topicField = contactForm.querySelector('#contactTopic');
+            const messageField = contactForm.querySelector('#contactMessage');
+
+            const nameVal = (nameField?.value || '').trim();
+            const emailVal = (emailField?.value || '').trim();
+            const topicVal = (topicField?.value || '').trim();
+            const messageVal = (messageField?.value || '').trim();
+
+            let invalidMessage = '';
+            if (!nameVal) {
+                invalidMessage = 'Mohon isi Nama Lengkap Anda terlebih dahulu.';
+                nameField?.focus();
+            } else if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                invalidMessage = 'Format alamat email belum valid. Mohon periksa kembali atau kosongkan bila tidak diperlukan.';
+                emailField?.focus();
+            } else if (!topicVal) {
+                invalidMessage = 'Mohon pilih Topik Informasi yang ingin disampaikan.';
+                topicField?.focus();
+            } else if (messageVal.length < 10) {
+                invalidMessage = 'Mohon tuliskan pesan minimal 10 karakter agar petugas dapat memahami kebutuhan Anda.';
+                messageField?.focus();
+            }
+
+            if (invalidMessage) {
+                if (successAlert) {
+                    successAlert.classList.add('pk-is-hidden');
+                }
+                if (errorText) {
+                    errorText.textContent = invalidMessage;
+                }
+                if (errorAlert) {
+                    errorAlert.classList.remove('pk-is-hidden');
+                }
+                return;
+            }
+
+            if (errorAlert) {
+                errorAlert.classList.add('pk-is-hidden');
+            }
+            if (successAlert) {
+                successAlert.classList.remove('pk-is-hidden');
+            }
+            contactForm.reset();
         });
     }
 });

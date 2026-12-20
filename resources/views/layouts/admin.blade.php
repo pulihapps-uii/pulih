@@ -35,6 +35,7 @@
     $schedulesUrl = Route::has('admin.schedules.index') ? route('admin.schedules.index') : url('/admin/schedules');
     $remindersUrl = Route::has('admin.reminders.index') ? route('admin.reminders.index') : url('/admin/reminders');
     $logoutUrl = Route::has('admin.logout') ? route('admin.logout') : url('/admin/logout');
+    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
 
     $isDashboardActive = request()->routeIs('admin.dashboard') || request()->is('admin');
     $isPatientsActive = request()->routeIs('admin.patients.*') || request()->is('admin/patients*');
@@ -238,7 +239,7 @@
                     </span>
                     <span class="pulih-brand-text">
                         <span class="pulih-brand-title">PULIH</span>
-                        <span class="pulih-brand-subtitle">Administrasi Faskes</span>
+                        <span class="pulih-brand-subtitle">UPTD Puskesmas Sukamaju</span>
                     </span>
                 </a>
             </div>
@@ -360,10 +361,16 @@
                 <div class="pulih-admin-content-container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-hospital text-primary" aria-hidden="true"></i>
-                        <span>Panel Administrasi PULIH — Registrasi Pasien, Jadwal Kontrol &amp; Pengingat Email</span>
+                        <span>Panel Administrasi PULIH — UPTD Puskesmas Sukamaju</span>
                     </div>
-                    <div class="fw-semibold pulih-text-primary">
-                        &copy; {{ date('Y') }} PULIH
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                            <i class="bi bi-globe2" aria-hidden="true"></i>
+                            <span>Website Puskesmas</span>
+                        </a>
+                        <span class="fw-semibold pulih-text-primary">
+                            &copy; {{ date('Y') }} PULIH
+                        </span>
                     </div>
                 </div>
             </footer>

@@ -1,92 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
 /* ==========================================================================
-   PULIH v2.1 — Design System & Visual Tokens (PRD Bagian 10)
-   Adaptasi Referensi Visual Portal Pasien untuk Website Responsif Ramah Lansia
+   PULIH DESIGN SYSTEM — UPTD Puskesmas Sukamaju
+   Color Palette & UI Style Guide Resmi (Standar Seluruh Halaman)
    ========================================================================== */
 
 :root {
-    /* Latar Halaman (Soft Ice Lavender) */
-    --pulih-bg-page: #F4F7FF;
-    --pulih-bg-page-alt: #EEF2FF;
-    --pulih-bg-gradient: linear-gradient(180deg, #F4F7FF 0%, #EEF2FF 100%);
+    /* Primary Blues */
+    --pulih-primary: #2E6DA4;          /* Primary Brand / Active Button */
+    --pulih-primary-rgb: 46, 109, 164;
+    --pulih-primary-dark: #1C4B76;     /* Deep Navy / Links & Hero */
+    --pulih-primary-dark-rgb: 28, 75, 118;
+    --pulih-accent: #3B79B0;           /* Accent Blue */
+    --pulih-primary-blue: #3B79B0;     /* Alias kompatibilitas */
+    --pulih-supporting: #44749F;       /* Supporting Blue / Nested Panels */
 
-    /* Permukaan Kartu */
-    --pulih-surface-card: #FFFFFF;
-    --pulih-surface-list: #F1F5FF;
-    --pulih-surface-header: rgba(255, 255, 255, 0.92);
+    /* Solid brand surface tokens (tanpa gradient dekoratif berlebihan) */
+    --pulih-gradient-primary: #2E6DA4;
+    --pulih-gradient-primary-hover: #1C4B76;
+    --pulih-hero-bg: #1C4B76;
+    --pulih-hero-panel-bg: #44749F;
 
-    /* Warna Primer & Gradien (Royal Indigo -> Electric Blue) */
-    --pulih-primary: #4F46E5;
-    --pulih-primary-rgb: 79, 70, 229;
-    --pulih-primary-blue: #3B82F6;
-    --pulih-primary-dark: #4338CA;
-    --pulih-gradient-primary: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
-    --pulih-gradient-primary-hover: linear-gradient(135deg, #4338CA 0%, #2563EB 100%);
+    /* Neutrals & Surfaces */
+    --pulih-surface-card: #FFFFFF;     /* Base Surface / Cards */
+    --pulih-bg-page: #EFF5FA;          /* Background / Nav Bar */
+    --pulih-bg-page-alt: #E4EEF7;      /* Pill / Soft Surface */
+    --pulih-bg-gradient: none;
+    --pulih-surface-list: #E4EEF7;     /* Pill Badges / Secondary List Surface */
+    --pulih-pill-bg: #E4EEF7;
+    --pulih-surface-header: #EFF5FA;
 
-    /* Aksen Badge Lembut */
-    --pulih-badge-pink-bg: #FCE7F3;
-    --pulih-badge-pink-fg: #EC4899;
-    --pulih-badge-indigo-bg: #E0E7FF;
-    --pulih-badge-indigo-fg: #4F46E5;
+    /* Borders & Outlines */
+    --pulih-border-subtle: #BFD4E6;    /* Borders & Outlines */
+    --pulih-border-card: #BFD4E6;
+    --pulih-focus-ring: rgba(46, 109, 164, 0.28);
 
-    /* Status Semantik Pendukung */
-    --pulih-badge-success-bg: #DCFCE7;
-    --pulih-badge-success-fg: #15803D;
-    --pulih-badge-warning-bg: #FEF3C7;
-    --pulih-badge-warning-fg: #B45309;
-    --pulih-badge-danger-bg: #FEE2E2;
-    --pulih-badge-danger-fg: #DC2626;
-
-    /* Warna Teks (Kontras Tinggi Ramah Lansia) */
-    --pulih-text-primary: #1A1D3B;
-    --pulih-text-secondary: #64748B;
-    --pulih-text-muted: #94A3B8;
+    /* Typography Colors */
+    --pulih-text-primary: #102334;     /* Headings / Titles */
+    --pulih-text-secondary: #2E4459;   /* Body Copy / Secondary */
+    --pulih-text-muted: #5A7288;       /* Placeholders / Captions */
     --pulih-text-on-primary: #FFFFFF;
 
-    /* Garis Batas & Fokus */
-    --pulih-border-subtle: #E2E8F8;
-    --pulih-border-card: rgba(226, 232, 248, 0.85);
-    --pulih-focus-ring: rgba(79, 70, 229, 0.32);
+    /* Pill & Accent Badges (selaras palet biru resmi) */
+    --pulih-badge-indigo-bg: #E4EEF7;
+    --pulih-badge-indigo-fg: #1C4B76;
+    --pulih-badge-pink-bg: #E4EEF7;
+    --pulih-badge-pink-fg: #2E6DA4;
 
-    /* Radius & Bayangan Lembut (20px - 24px) */
-    --pulih-radius-card-sm: 20px;
-    --pulih-radius-card: 22px;
-    --pulih-radius-card-lg: 24px;
-    --pulih-radius-control: 14px;
-    --pulih-radius-icon: 16px;
+    /* Semantic Status — Success */
+    --pulih-badge-success-bg: #E5F5E7;
+    --pulih-badge-success-fg: #1E5631;
+    --pulih-badge-success-border: #BFD4E6;
+
+    /* Semantic Status — Warning */
+    --pulih-badge-warning-bg: #FFF3CC;
+    --pulih-badge-warning-border: #DEC370;
+    --pulih-badge-warning-fg: #523E00;
+
+    /* Semantic Status — Danger & Error */
+    --pulih-badge-danger-bg: #FBE8E7;
+    --pulih-badge-danger-primary: #D32F2F;
+    --pulih-badge-danger-fg: #7A1C1C;
+    --pulih-badge-danger-border: #F8D7DA;
+
+    /* Radius System (Seragam & Profesional) */
+    --pulih-radius-card-sm: 12px;
+    --pulih-radius-card: 16px;
+    --pulih-radius-card-lg: 16px;
+    --pulih-radius-control: 10px;
+    --pulih-radius-icon: 12px;
     --pulih-radius-pill: 9999px;
 
-    --pulih-shadow-xs: 0 2px 8px rgba(26, 29, 59, 0.04);
-    --pulih-shadow-header: 0 4px 20px rgba(26, 29, 59, 0.05);
-    --pulih-shadow-card: 0 10px 28px rgba(79, 70, 229, 0.07), 0 2px 8px rgba(26, 29, 59, 0.03);
-    --pulih-shadow-card-hover: 0 16px 36px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(26, 29, 59, 0.05);
-    --pulih-shadow-primary: 0 14px 28px rgba(79, 70, 229, 0.26);
+    /* Soft Subtle Shadows (berbasis #102334 / #1C4B76) */
+    --pulih-shadow-xs: 0 1px 3px rgba(16, 35, 52, 0.06);
+    --pulih-shadow-header: 0 2px 10px rgba(16, 35, 52, 0.06);
+    --pulih-shadow-card: 0 4px 14px rgba(16, 35, 52, 0.06);
+    --pulih-shadow-card-hover: 0 10px 24px rgba(28, 75, 118, 0.12);
+    --pulih-shadow-primary: 0 6px 18px rgba(28, 75, 118, 0.2);
 
-    /* Tipografi & Ukuran Aksesibilitas Lansia */
-    --pulih-font-sans: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    --pulih-font-readable: 'Atkinson Hyperlegible', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    /* Tipografi & Aksesibilitas Lintas Usia */
+    --pulih-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --pulih-font-readable: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --pulih-font-size-base: 1rem; /* Minimal 16px */
     --pulih-touch-min: 44px;      /* Target sentuh >= 44px */
     --pulih-container-max: 1200px;
 
     /* Sinkronisasi Variabel Bawaan Bootstrap 5 */
-    --bs-body-font-family: var(--pulih-font-sans);
+    --bs-body-font-family: var(--pulih-font-readable);
     --bs-body-font-size: var(--pulih-font-size-base);
-    --bs-body-line-height: 1.6;
-    --bs-body-color: var(--pulih-text-primary);
+    --bs-body-line-height: 1.65;
+    --bs-body-color: var(--pulih-text-secondary);
     --bs-body-bg: var(--pulih-bg-page);
-    --bs-secondary-color: var(--pulih-text-secondary);
+    --bs-secondary-color: var(--pulih-text-muted);
     --bs-primary: var(--pulih-primary);
     --bs-primary-rgb: var(--pulih-primary-rgb);
     --bs-border-color: var(--pulih-border-subtle);
     --bs-border-radius: var(--pulih-radius-control);
     --bs-border-radius-lg: var(--pulih-radius-card-sm);
     --bs-border-radius-xl: var(--pulih-radius-card-lg);
-    --bs-link-color: var(--pulih-primary);
-    --bs-link-hover-color: var(--pulih-primary-dark);
+    --bs-link-color: var(--pulih-primary-dark);
+    --bs-link-hover-color: var(--pulih-accent);
 }
 
 /* ==========================================================================
@@ -102,18 +117,17 @@ html {
 body {
     min-height: 100vh;
     background-color: var(--pulih-bg-page);
-    background-image: var(--pulih-bg-gradient);
-    background-attachment: fixed;
-    color: var(--pulih-text-primary);
-    font-family: var(--pulih-font-sans);
+    color: var(--pulih-text-secondary);
+    font-family: var(--pulih-font-readable);
     font-size: var(--pulih-font-size-base);
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--pulih-font-sans);
     color: var(--pulih-text-primary);
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -269,8 +283,8 @@ p, li, label, input, select, textarea, button {
 .pulih-hamburger-btn:hover,
 .pulih-hamburger-btn:focus-visible {
     background-color: var(--pulih-bg-page-alt);
-    border-color: rgba(79, 70, 229, 0.35);
-    color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
 }
 
 .pulih-hamburger-btn:active {
@@ -297,10 +311,10 @@ p, li, label, input, select, textarea, button {
     justify-content: center;
     width: 42px;
     height: 42px;
-    border-radius: 13px;
-    background: var(--pulih-gradient-primary);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    box-shadow: var(--pulih-shadow-xs);
     flex-shrink: 0;
 }
 
@@ -350,14 +364,14 @@ p, li, label, input, select, textarea, button {
 }
 
 .pulih-nav-link:hover {
-    color: var(--pulih-text-primary);
-    background-color: rgba(224, 231, 255, 0.55);
+    color: var(--pulih-primary-dark);
+    background-color: var(--pulih-pill-bg);
 }
 
 .pulih-nav-link.is-active {
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+    box-shadow: var(--pulih-shadow-xs);
 }
 
 .pulih-nav-link.is-active:hover {
@@ -385,7 +399,7 @@ p, li, label, input, select, textarea, button {
 .pulih-avatar-btn:hover,
 .pulih-avatar-btn:focus-visible {
     background-color: var(--pulih-surface-list);
-    border-color: rgba(79, 70, 229, 0.35);
+    border-color: var(--pulih-primary);
     color: var(--pulih-text-primary);
 }
 
@@ -453,10 +467,10 @@ p, li, label, input, select, textarea, button {
     gap: 0.5rem;
     min-height: var(--pulih-touch-min);
     padding: 0.5rem 1rem;
-    border: 1px solid #FECDD3;
+    border: 1px solid var(--pulih-badge-danger-border);
     border-radius: var(--pulih-radius-pill);
-    background-color: #FFF1F2;
-    color: #BE123C;
+    background-color: var(--pulih-badge-danger-bg);
+    color: var(--pulih-badge-danger-fg);
     font-size: 0.95rem;
     font-weight: 700;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -464,9 +478,9 @@ p, li, label, input, select, textarea, button {
 
 .pulih-logout-btn:hover,
 .pulih-logout-btn:focus-visible {
-    background-color: #FFE4E6;
-    border-color: #FDA4AF;
-    color: #9F1239;
+    background-color: var(--pulih-badge-danger-border);
+    border-color: var(--pulih-badge-danger-primary);
+    color: var(--pulih-badge-danger-fg);
 }
 
 /* ==========================================================================
@@ -477,7 +491,7 @@ p, li, label, input, select, textarea, button {
     width: min(330px, 88vw) !important;
     background-color: var(--pulih-surface-card);
     border-right: 1px solid var(--pulih-border-subtle);
-    box-shadow: 16px 0 40px rgba(26, 29, 59, 0.14);
+    box-shadow: 12px 0 32px rgba(16, 35, 52, 0.14);
 }
 
 .pulih-offcanvas .offcanvas-header {
@@ -545,9 +559,9 @@ p, li, label, input, select, textarea, button {
 }
 
 .pulih-drawer-link.is-active {
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+    box-shadow: var(--pulih-shadow-xs);
 }
 
 .pulih-drawer-link.is-active .pulih-drawer-link-icon {
@@ -587,19 +601,19 @@ p, li, label, input, select, textarea, button {
     width: 100%;
     min-height: 50px;
     padding: 0.75rem 1.25rem;
-    border: 1px solid #FECDD3;
-    border-radius: 16px;
-    background-color: #FFF1F2;
-    color: #BE123C;
+    border: 1px solid var(--pulih-badge-danger-border);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-badge-danger-bg);
+    color: var(--pulih-badge-danger-fg);
     font-size: 1.0625rem;
     font-weight: 700;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pulih-drawer-logout-btn:hover {
-    background-color: #FFE4E6;
-    border-color: #FDA4AF;
-    color: #9F1239;
+    background-color: var(--pulih-badge-danger-border);
+    border-color: var(--pulih-badge-danger-primary);
+    color: var(--pulih-badge-danger-fg);
 }
 
 /* ==========================================================================
@@ -621,7 +635,7 @@ p, li, label, input, select, textarea, button {
     box-shadow: var(--pulih-shadow-card);
 }
 
-/* Kartu Daftar Sekunder (#F1F5FF) */
+/* Kartu Daftar Sekunder (#E4EEF7) */
 .pulih-card-list {
     background-color: var(--pulih-surface-list);
     border: 1px solid var(--pulih-border-subtle);
@@ -636,13 +650,13 @@ a.pulih-card-list:hover,
     transform: translateY(-2px);
 }
 
-/* Kartu Sorotan Gradien Primer (#4F46E5 -> #3B82F6) */
+/* Kartu Sorotan Deep Navy (#1C4B76) sesuai PULIH Design System */
 .pulih-card-gradient {
     position: relative;
     overflow: hidden;
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-hero-bg);
     color: var(--pulih-text-on-primary);
-    border: none;
+    border: 1px solid var(--pulih-primary-dark);
     border-radius: var(--pulih-radius-card-lg);
     box-shadow: var(--pulih-shadow-primary);
 }
@@ -652,7 +666,7 @@ a.pulih-card-list:hover,
     content: '';
     position: absolute;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.07);
     pointer-events: none;
 }
 
@@ -668,10 +682,10 @@ a.pulih-card-list:hover,
     height: 120px;
     bottom: -45px;
     right: 55px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
 }
 
-/* Badge Ikon & Pill Lembut (Pink #FCE7F3/#EC4899 & Indigo #E0E7FF/#4F46E5) */
+/* Badge Ikon & Pill Lembut (#E4EEF7 / #2E6DA4 / #1C4B76) */
 .pulih-icon-badge {
     display: inline-flex;
     align-items: center;
@@ -734,25 +748,54 @@ a.pulih-card-list:hover,
     gap: 0.5rem;
     min-height: 48px;
     padding: 0.6875rem 1.5rem;
-    border: none;
+    border: 1px solid var(--pulih-primary);
     border-radius: var(--pulih-radius-control);
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
     font-size: 1rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
-    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: var(--pulih-shadow-xs);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .btn-pulih-primary:hover,
 .btn-pulih-primary:focus-visible {
-    background: var(--pulih-gradient-primary-hover);
+    background-color: var(--pulih-primary-dark);
+    border-color: var(--pulih-primary-dark);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 14px 26px rgba(79, 70, 229, 0.32);
+    box-shadow: var(--pulih-shadow-primary);
 }
 
 .btn-pulih-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-pulih-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6875rem 1.5rem;
+    border: 1.5px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-primary-dark);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-pulih-secondary:hover,
+.btn-pulih-secondary:focus-visible {
+    background-color: var(--pulih-pill-bg);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
+}
+
+.btn-pulih-secondary:active {
     transform: translateY(1px);
 }
 
@@ -763,20 +806,21 @@ a.pulih-card-list:hover,
     gap: 0.5rem;
     min-height: var(--pulih-touch-min);
     padding: 0.625rem 1.25rem;
-    border: 1px solid rgba(79, 70, 229, 0.16);
+    border: 1px solid var(--pulih-border-subtle);
     border-radius: var(--pulih-radius-control);
-    background-color: var(--pulih-badge-indigo-bg);
-    color: var(--pulih-badge-indigo-fg);
+    background-color: var(--pulih-pill-bg);
+    color: var(--pulih-primary-dark);
     font-size: 1rem;
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-pulih-soft:hover,
 .btn-pulih-soft:focus-visible {
-    background-color: #C7D2FE;
-    color: var(--pulih-primary-dark);
+    background-color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-text-on-primary);
 }
 
 .pulih-form-control {
@@ -798,7 +842,7 @@ a.pulih-card-list:hover,
 .pulih-modal-content {
     border: 1px solid var(--pulih-border-subtle);
     border-radius: var(--pulih-radius-card-lg);
-    box-shadow: 0 24px 48px rgba(26, 29, 59, 0.16);
+    box-shadow: 0 20px 44px rgba(16, 35, 52, 0.16);
     overflow: hidden;
 }
 
@@ -806,12 +850,12 @@ a.pulih-card-list:hover,
     padding: 0.875rem 1rem;
     background-color: var(--pulih-surface-list);
     border: 1px solid var(--pulih-border-subtle);
-    border-radius: 16px;
+    border-radius: var(--pulih-radius-card-sm);
 }
 
 .pulih-footer {
     border-top: 1px solid var(--pulih-border-subtle);
-    background-color: rgba(255, 255, 255, 0.65);
+    background-color: var(--pulih-surface-card);
     padding: 1.25rem 0;
     color: var(--pulih-text-secondary);
     font-size: 0.9375rem;
@@ -823,7 +867,7 @@ a.pulih-card-list:hover,
 }
 
 /* ==========================================================================
-   FE-2: Halaman Login Pasien (Kartu Putih Membulat Tengah Layar — Layar 3)
+   FE-2: Halaman Login Pasien & Admin (Kartu Putih Bersih Tengah Layar)
    ========================================================================== */
 
 .pulih-auth-body {
@@ -831,11 +875,6 @@ a.pulih-card-list:hover,
     flex-direction: column;
     min-height: 100vh;
     background-color: var(--pulih-bg-page);
-    background-image:
-        radial-gradient(circle at 12% 16%, rgba(79, 70, 229, 0.1) 0%, transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.1) 0%, transparent 45%),
-        var(--pulih-bg-gradient);
-    background-attachment: fixed;
 }
 
 .pulih-auth-shell {
@@ -881,7 +920,7 @@ a.pulih-card-list:hover,
 
 .pulih-auth-card {
     padding: 1.75rem 1.375rem;
-    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.09), 0 4px 12px rgba(26, 29, 59, 0.04);
+    box-shadow: var(--pulih-shadow-card);
 }
 
 @media (min-width: 576px) {
@@ -935,13 +974,13 @@ a.pulih-card-list:hover,
 }
 
 .pulih-form-control--with-icon.is-invalid {
-    border-color: var(--pulih-badge-danger-fg);
+    border-color: var(--pulih-badge-danger-primary);
     background-image: none;
 }
 
 .pulih-form-control--with-icon.is-invalid:focus {
-    border-color: var(--pulih-badge-danger-fg);
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+    border-color: var(--pulih-badge-danger-primary);
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.18);
 }
 
 .pulih-field-error {
@@ -959,20 +998,26 @@ a.pulih-card-list:hover,
     align-items: flex-start;
     gap: 0.875rem;
     padding: 1rem 1.125rem;
-    border-radius: 18px;
+    border-radius: var(--pulih-radius-card-sm);
     border: 1px solid transparent;
 }
 
 .pulih-alert--success {
-    background-color: #F0FDF4;
-    border-color: #BBF7D0;
-    color: #166534;
+    background-color: var(--pulih-badge-success-bg);
+    border-color: var(--pulih-badge-success-fg);
+    color: var(--pulih-badge-success-fg);
+}
+
+.pulih-alert--warning {
+    background-color: var(--pulih-badge-warning-bg);
+    border-color: var(--pulih-badge-warning-border);
+    color: var(--pulih-badge-warning-fg);
 }
 
 .pulih-alert--danger {
-    background-color: #FEF2F2;
-    border-color: #FECACA;
-    color: #991B1B;
+    background-color: var(--pulih-badge-danger-bg);
+    border-color: var(--pulih-badge-danger-border);
+    color: var(--pulih-badge-danger-fg);
 }
 
 .pulih-alert-text {
@@ -1137,8 +1182,8 @@ a.pulih-card-list:hover,
 
 .pulih-filter-pill:hover {
     background-color: var(--pulih-surface-list);
-    color: var(--pulih-primary);
-    border-color: rgba(79, 70, 229, 0.3);
+    color: var(--pulih-primary-dark);
+    border-color: var(--pulih-primary);
 }
 
 .pulih-filter-dot {
@@ -1151,10 +1196,10 @@ a.pulih-card-list:hover,
 }
 
 .pulih-filter-pill.is-active {
-    background: var(--pulih-gradient-primary);
-    border-color: transparent;
+    background-color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+    box-shadow: var(--pulih-shadow-xs);
 }
 
 .pulih-filter-pill.is-active:hover {
@@ -1174,7 +1219,7 @@ a.pulih-card-list:hover,
 }
 
 /* ==========================================================================
-   Kartu Sorotan Jadwal Terdekat (Layar 1 Gradient #4F46E5 -> #3B82F6)
+   Kartu Sorotan Jadwal Terdekat (Deep Navy #1C4B76)
    - Mobile (< 768px): swipe horizontal rapi (atau 100% penuh bila 1 kartu)
    - Tablet (>= 768px): Grid 2 kolom
    - Desktop (>= 992px): Grid 2-3 kolom proporsional sesuai jumlah kartu
@@ -1209,7 +1254,7 @@ a.pulih-card-list:hover,
 .pulih-highlight-card:hover,
 .pulih-highlight-card:focus-visible {
     transform: translateY(-3px);
-    box-shadow: 0 18px 36px rgba(79, 70, 229, 0.34);
+    box-shadow: var(--pulih-shadow-card-hover);
     color: var(--pulih-text-on-primary);
 }
 
@@ -1413,17 +1458,17 @@ a.pulih-card-list:hover,
     padding: 0;
     border: none;
     border-radius: var(--pulih-radius-pill);
-    background-color: #CBD5E1;
+    background-color: var(--pulih-border-subtle);
     transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .pulih-carousel-dot.is-active {
     width: 26px;
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
 }
 
 /* ==========================================================================
-   Daftar Riwayat & Jadwal Terbaru (Kartu Lembut #F1F5FF / #FFFFFF)
+   Daftar Riwayat & Jadwal Terbaru (Kartu Lembut #E4EEF7 / #FFFFFF)
    ========================================================================== */
 
 .pulih-activity-item {
@@ -1507,7 +1552,7 @@ a.pulih-card-list:hover,
 .pulih-activity-item:hover .pulih-activity-action,
 .pulih-activity-item:focus-visible .pulih-activity-action {
     background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: var(--pulih-primary);
     color: var(--pulih-primary-dark);
 }
 
@@ -1590,8 +1635,8 @@ a.pulih-card-list:hover,
 .pulih-week-nav-btn:hover,
 .pulih-week-nav-btn:focus-visible {
     background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.35);
-    color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
 }
 
 .pulih-week-nav-btn:active {
@@ -1618,23 +1663,23 @@ a.pulih-card-list:hover,
 .pulih-week-today-btn:hover,
 .pulih-week-today-btn:focus-visible {
     background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: var(--pulih-primary);
     color: var(--pulih-primary-dark);
 }
 
 .pulih-week-today-btn.is-today-active {
     background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.24);
+    border-color: var(--pulih-primary);
 }
 
-/* Strip Kalender Mingguan Biru-Indigo (#4F46E5 -> #3B82F6 — Layar 2 Referensi) */
+/* Strip Kalender Mingguan Deep Navy (#1C4B76) */
 .pulih-week-strip {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0.25rem;
     padding: 0.625rem 0.45rem;
     border-radius: var(--pulih-radius-card-lg);
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-hero-bg);
     box-shadow: var(--pulih-shadow-primary);
 }
 
@@ -1672,8 +1717,8 @@ a.pulih-card-list:hover,
 /* Kapsul Putih Menonjol untuk Tanggal Aktif (Layar 2 Referensi) */
 .pulih-week-day.is-active {
     background-color: #FFFFFF;
-    color: var(--pulih-primary);
-    box-shadow: 0 10px 22px rgba(26, 29, 59, 0.22);
+    color: var(--pulih-primary-dark);
+    box-shadow: 0 8px 18px rgba(16, 35, 52, 0.22);
     transform: translateY(-2px);
 }
 
@@ -1721,7 +1766,7 @@ a.pulih-card-list:hover,
 
 .pulih-week-day.is-active .pulih-week-dot.is-visible {
     background-color: var(--pulih-primary);
-    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 0 0 2px rgba(46, 109, 164, 0.22);
 }
 
 .pulih-calendar-legend {
@@ -1787,13 +1832,13 @@ a.pulih-card-list:hover,
 .pulih-schedule-float-card:focus-visible {
     transform: translateY(-3px);
     box-shadow: var(--pulih-shadow-card-hover);
-    border-color: rgba(79, 70, 229, 0.32);
+    border-color: var(--pulih-primary);
 }
 
 .pulih-schedule-float-card:hover .pulih-activity-action,
 .pulih-schedule-float-card:focus-visible .pulih-activity-action {
     background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: var(--pulih-primary);
     color: var(--pulih-primary-dark);
 }
 
@@ -1844,7 +1889,7 @@ a.pulih-card-list:hover,
 .pulih-history-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--pulih-shadow-card-hover);
-    border-color: rgba(79, 70, 229, 0.26);
+    border-color: var(--pulih-primary);
 }
 
 @media (min-width: 576px) {
@@ -1935,8 +1980,8 @@ a.pulih-card-list:hover,
 .pulih-back-btn:hover,
 .pulih-back-btn:focus-visible {
     background-color: var(--pulih-surface-list);
-    border-color: rgba(79, 70, 229, 0.35);
-    color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
 }
 
 .pulih-detail-sheet {
@@ -1947,7 +1992,7 @@ a.pulih-card-list:hover,
     position: relative;
     overflow: hidden;
     padding: 1.65rem 1.375rem;
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-hero-bg);
     color: var(--pulih-text-on-primary);
 }
 
@@ -1980,13 +2025,13 @@ a.pulih-card-list:hover,
 }
 
 .pulih-detail-status-pill--success {
-    background-color: #DCFCE7;
-    color: #15803D;
+    background-color: var(--pulih-badge-success-bg);
+    color: var(--pulih-badge-success-fg);
 }
 
 .pulih-detail-status-pill--danger {
-    background-color: #FEE2E2;
-    color: #DC2626;
+    background-color: var(--pulih-badge-danger-bg);
+    color: var(--pulih-badge-danger-fg);
 }
 
 .pulih-detail-status-pill--scheduled {
@@ -2083,9 +2128,9 @@ a.pulih-card-list:hover,
 }
 
 .pulih-service-chip--primary {
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+    box-shadow: var(--pulih-shadow-xs);
 }
 
 /* Kotak Catatan Petugas Administrasi */
@@ -2115,18 +2160,18 @@ a.pulih-card-list:hover,
 }
 
 .pulih-reminder-status-card--sent {
-    background-color: #F0FDF4;
-    border-color: #BBF7D0;
+    background-color: var(--pulih-badge-success-bg);
+    border-color: var(--pulih-badge-success-fg);
 }
 
 .pulih-reminder-status-card--queued {
-    background-color: #FFFBEB;
-    border-color: #FDE68A;
+    background-color: var(--pulih-badge-warning-bg);
+    border-color: var(--pulih-badge-warning-border);
 }
 
 .pulih-reminder-status-card--failed {
-    background-color: #FEF2F2;
-    border-color: #FECACA;
+    background-color: var(--pulih-badge-danger-bg);
+    border-color: var(--pulih-badge-danger-border);
 }
 
 .pulih-reminder-status-card--empty {
@@ -2139,7 +2184,7 @@ a.pulih-card-list:hover,
     flex-direction: column;
     gap: 0.5rem;
     padding-top: 0.65rem;
-    border-top: 1px solid rgba(21, 128, 61, 0.14);
+    border-top: 1px solid rgba(30, 86, 49, 0.18);
 }
 
 .pulih-reminder-meta-row {
@@ -2212,7 +2257,7 @@ a.pulih-card-list:hover,
     padding: 1.35rem 1.15rem;
     background-color: var(--pulih-surface-card);
     border-right: 1px solid var(--pulih-border-subtle);
-    box-shadow: 4px 0 24px rgba(26, 29, 59, 0.04);
+    box-shadow: 2px 0 14px rgba(16, 35, 52, 0.04);
     z-index: 1025;
 }
 
@@ -2257,9 +2302,9 @@ a.pulih-card-list:hover,
 }
 
 .pulih-admin-nav-item.is-active {
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     color: var(--pulih-text-on-primary);
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
+    box-shadow: var(--pulih-shadow-xs);
 }
 
 .pulih-admin-nav-item.is-active:hover {
@@ -2402,23 +2447,23 @@ a.pulih-card-list:hover,
     gap: 0.75rem;
     min-height: 56px;
     padding: 0.75rem 1.5rem;
-    border: 1.5px solid #CBD5E1;
-    border-radius: 16px;
+    border: 1.5px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
     background-color: #FFFFFF;
     color: var(--pulih-text-primary);
     font-size: 1.0625rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 8px 20px rgba(26, 29, 59, 0.06);
+    box-shadow: var(--pulih-shadow-xs);
     transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .pulih-google-btn:hover,
 .pulih-google-btn:focus-visible {
-    background-color: #F8FAFF;
+    background-color: var(--pulih-bg-page);
     border-color: var(--pulih-primary);
     color: var(--pulih-primary-dark);
-    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.14);
+    box-shadow: var(--pulih-shadow-card);
 }
 
 .pulih-google-btn:active {
@@ -2459,10 +2504,10 @@ a.pulih-card-list:hover,
 
 .pulih-policy-reject-note {
     padding: 0.65rem 0.85rem;
-    border-radius: 12px;
-    background-color: #FEF2F2;
-    border: 1px solid #FECACA;
-    color: #991B1B;
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-badge-danger-bg);
+    border: 1px solid var(--pulih-badge-danger-border);
+    color: var(--pulih-badge-danger-fg);
     font-size: 0.8875rem;
     font-weight: 600;
     line-height: 1.45;
@@ -2470,9 +2515,10 @@ a.pulih-card-list:hover,
 
 .pulih-simulator-panel {
     padding: 1.15rem 1.2rem;
-    border-radius: 18px;
-    background-color: #FFFBEB;
-    border: 1.5px dashed #F59E0B;
+    border-radius: var(--pulih-radius-card-sm);
+    background-color: var(--pulih-badge-warning-bg);
+    border: 1.5px dashed var(--pulih-badge-warning-border);
+    color: var(--pulih-badge-warning-fg);
 }
 
 .pulih-sim-quick-chip {
@@ -2493,15 +2539,15 @@ a.pulih-card-list:hover,
 }
 
 .pulih-sim-quick-chip--valid {
-    background-color: #DCFCE7;
-    border: 1px solid #86EFAC;
-    color: #166534;
+    background-color: var(--pulih-badge-success-bg);
+    border: 1px solid var(--pulih-badge-success-fg);
+    color: var(--pulih-badge-success-fg);
 }
 
 .pulih-sim-quick-chip--invalid {
-    background-color: #FEE2E2;
-    border: 1px solid #FCA5A5;
-    color: #991B1B;
+    background-color: var(--pulih-badge-danger-bg);
+    border: 1px solid var(--pulih-badge-danger-border);
+    color: var(--pulih-badge-danger-fg);
 }
 
 /* ==========================================================================
@@ -2520,12 +2566,12 @@ a.pulih-card-list:hover,
 .pulih-stat-card:focus-visible {
     transform: translateY(-3px);
     box-shadow: var(--pulih-shadow-card-hover);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: var(--pulih-primary);
 }
 
 .pulih-stat-card--gradient:hover,
 .pulih-stat-card--gradient:focus-visible {
-    box-shadow: 0 18px 36px rgba(79, 70, 229, 0.34);
+    box-shadow: var(--pulih-shadow-card-hover);
 }
 
 .pulih-stat-value {
@@ -2579,7 +2625,7 @@ a.pulih-card-list:hover,
     gap: 1rem;
     padding: 1.25rem 1.4rem;
     border-bottom: 1px solid var(--pulih-border-subtle);
-    background-color: rgba(244, 247, 255, 0.55);
+    background-color: var(--pulih-bg-page);
 }
 
 .pulih-admin-search-form {
@@ -2593,9 +2639,9 @@ a.pulih-card-list:hover,
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.95rem;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(59, 130, 246, 0.12) 100%);
-    border: 1px solid rgba(79, 70, 229, 0.24);
+    border-radius: var(--pulih-radius-control);
+    background-color: var(--pulih-pill-bg);
+    border: 1px solid var(--pulih-border-subtle);
     color: var(--pulih-primary-dark);
     font-size: 0.9rem;
     font-weight: 700;
@@ -2604,12 +2650,12 @@ a.pulih-card-list:hover,
 /* Tabel Administrasi Bersih & Rapi */
 .pulih-admin-table {
     --bs-table-bg: transparent;
-    --bs-table-hover-bg: #F8FAFF;
+    --bs-table-hover-bg: var(--pulih-bg-page);
 }
 
 .pulih-admin-table thead th {
     padding: 0.85rem 1.2rem;
-    background-color: #F4F7FF;
+    background-color: var(--pulih-bg-page);
     border-bottom: 1px solid var(--pulih-border-subtle);
     color: var(--pulih-text-secondary);
     font-size: 0.8125rem;
@@ -2631,7 +2677,7 @@ a.pulih-card-list:hover,
 }
 
 .pulih-admin-table tbody tr:hover td {
-    background-color: #F8FAFF;
+    background-color: var(--pulih-bg-page);
 }
 
 .pulih-max-note {
@@ -2648,7 +2694,7 @@ a.pulih-card-list:hover,
     border: 1px solid var(--pulih-border-subtle);
     border-radius: var(--pulih-radius-pill);
     background-color: var(--pulih-surface-list);
-    color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
     font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
@@ -2658,35 +2704,35 @@ a.pulih-card-list:hover,
 
 .pulih-table-btn:hover,
 .pulih-table-btn:focus-visible {
-    background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.32);
-    color: var(--pulih-primary-dark);
+    background-color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-text-on-primary);
 }
 
 .pulih-table-btn--success {
-    background-color: #DCFCE7;
-    border-color: #86EFAC;
-    color: #166534;
+    background-color: var(--pulih-badge-success-bg);
+    border-color: var(--pulih-badge-success-fg);
+    color: var(--pulih-badge-success-fg);
 }
 
 .pulih-table-btn--success:hover,
 .pulih-table-btn--success:focus-visible {
-    background-color: #BBF7D0;
-    border-color: #4ADE80;
-    color: #14532D;
+    background-color: var(--pulih-badge-success-fg);
+    border-color: var(--pulih-badge-success-fg);
+    color: #FFFFFF;
 }
 
 .pulih-table-btn--danger {
-    background-color: #FEE2E2;
-    border-color: #FCA5A5;
-    color: #B91C1C;
+    background-color: var(--pulih-badge-danger-bg);
+    border-color: var(--pulih-badge-danger-border);
+    color: var(--pulih-badge-danger-fg);
 }
 
 .pulih-table-btn--danger:hover,
 .pulih-table-btn--danger:focus-visible {
-    background-color: #FECACA;
-    border-color: #F87171;
-    color: #991B1B;
+    background-color: var(--pulih-badge-danger-primary);
+    border-color: var(--pulih-badge-danger-primary);
+    color: #FFFFFF;
 }
 
 /* Chip Pengisian Cepat & Template Email Reminder */
@@ -2706,9 +2752,9 @@ a.pulih-card-list:hover,
 
 .pulih-quick-fill-chip:hover,
 .pulih-quick-fill-chip:focus-visible {
-    background-color: var(--pulih-badge-indigo-bg);
-    border-color: rgba(79, 70, 229, 0.3);
-    color: var(--pulih-primary);
+    background-color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: #FFFFFF;
 }
 
 .pulih-email-target-preview {
@@ -2716,7 +2762,7 @@ a.pulih-card-list:hover,
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem 0.85rem;
-    border-radius: 12px;
+    border-radius: var(--pulih-radius-control);
     background-color: var(--pulih-surface-list);
     border: 1px solid var(--pulih-border-subtle);
     font-size: 0.8875rem;
@@ -2729,10 +2775,10 @@ a.pulih-card-list:hover,
     gap: 0.4rem;
     min-height: 40px;
     padding: 0.45rem 0.9rem;
-    border: 1px solid rgba(79, 70, 229, 0.22);
-    border-radius: 12px;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-control);
     background-color: var(--pulih-surface-list);
-    color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
     font-size: 0.875rem;
     font-weight: 700;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
@@ -2740,13 +2786,13 @@ a.pulih-card-list:hover,
 
 .pulih-template-btn:hover,
 .pulih-template-btn:focus-visible {
-    background-color: var(--pulih-badge-indigo-bg);
+    background-color: var(--pulih-pill-bg);
     border-color: var(--pulih-primary);
     color: var(--pulih-primary-dark);
 }
 
 .pulih-template-btn.is-selected {
-    background: var(--pulih-gradient-primary);
+    background-color: var(--pulih-primary);
     border-color: transparent;
     color: #FFFFFF;
 }
@@ -2766,4 +2812,713 @@ a.pulih-card-list:hover,
 
 .pulih-privacy-hint i {
     color: var(--pulih-primary);
+}
+
+
+/* ==========================================================================
+   WEBSITE PUBLIK UPTD PUSKESMAS SUKAMAJU — UI COMPONENT SYSTEM
+   Mengikuti 100% PULIH Design System (#2E6DA4, #1C4B76, #3B79B0, #44749F,
+   #FFFFFF, #EFF5FA, #E4EEF7, #BFD4E6, #102334, #2E4459, #5A7288)
+   ========================================================================== */
+
+.pk-body {
+    background-color: var(--pulih-bg-page);
+    color: var(--pulih-text-secondary);
+}
+
+/* Top Utility Bar (Desktop) */
+.pk-utility-bar {
+    background-color: var(--pulih-primary-dark);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pk-utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 40px;
+    padding: 0.35rem 0;
+}
+
+.pk-utility-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.92;
+    transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.pk-utility-link:hover,
+.pk-utility-link:focus-visible {
+    color: #FFFFFF;
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Public Sticky Navbar */
+.pk-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--pulih-bg-page);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    box-shadow: var(--pulih-shadow-header);
+}
+
+.pk-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 76px;
+}
+
+.pk-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: var(--pulih-surface-card);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+}
+
+.pk-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: var(--pulih-touch-min);
+    padding: 0.45rem 1rem;
+    border-radius: var(--pulih-radius-pill);
+    color: var(--pulih-text-secondary);
+    font-family: var(--pulih-font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pk-nav-link:hover,
+.pk-nav-link:focus-visible {
+    background-color: var(--pulih-pill-bg);
+    color: var(--pulih-primary-dark);
+}
+
+.pk-nav-link.is-active {
+    background-color: var(--pulih-primary);
+    color: #FFFFFF;
+}
+
+.pk-nav-link.is-active:hover {
+    background-color: var(--pulih-primary-dark);
+    color: #FFFFFF;
+}
+
+/* Hero Section (Deep Navy #1C4B76 + Nested Supporting Blue #44749F) */
+.pk-hero {
+    background-color: var(--pulih-hero-bg);
+    color: #FFFFFF;
+    padding: 3.25rem 0 3.75rem;
+    border-bottom: 1px solid var(--pulih-primary-dark);
+}
+
+@media (min-width: 992px) {
+    .pk-hero {
+        padding: 4.25rem 0 4.75rem;
+    }
+}
+
+.pk-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-supporting);
+    color: #FFFFFF;
+    font-family: var(--pulih-font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.pk-hero-title {
+    color: #FFFFFF;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.15rem;
+}
+
+.pk-hero-lead {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 1.85rem;
+}
+
+.pk-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.pk-hero-btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.45rem;
+    border: 1.5px solid #FFFFFF;
+    border-radius: var(--pulih-radius-control);
+    background-color: #FFFFFF;
+    color: var(--pulih-primary-dark);
+    font-family: var(--pulih-font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pk-hero-btn-light:hover,
+.pk-hero-btn-light:focus-visible {
+    background-color: var(--pulih-pill-bg);
+    border-color: var(--pulih-pill-bg);
+    color: var(--pulih-text-primary);
+}
+
+.pk-hero-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.45rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--pulih-radius-control);
+    background-color: transparent;
+    color: #FFFFFF;
+    font-family: var(--pulih-font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pk-hero-btn-outline:hover,
+.pk-hero-btn-outline:focus-visible {
+    background-color: var(--pulih-supporting);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.pk-hero-panel {
+    background-color: var(--pulih-hero-panel-bg);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--pulih-radius-card);
+    padding: 1.5rem;
+    color: #FFFFFF;
+}
+
+.pk-hero-panel-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--pulih-radius-card-sm);
+    background-color: rgba(28, 75, 118, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pk-hero-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--pulih-radius-control);
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+/* Sub-Page Banner & Breadcrumb */
+.pk-page-banner {
+    background-color: var(--pulih-hero-bg);
+    color: #FFFFFF;
+    padding: 2.5rem 0 2.75rem;
+    border-bottom: 1px solid var(--pulih-primary-dark);
+}
+
+.pk-page-banner-title {
+    color: #FFFFFF;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 800;
+    margin-bottom: 0.65rem;
+}
+
+.pk-page-banner-desc {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.03125rem;
+    max-width: 64ch;
+    margin-bottom: 0;
+}
+
+.pk-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pk-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pk-breadcrumb-item a {
+    color: #FFFFFF;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.pk-breadcrumb-item a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.pk-breadcrumb-item.is-current {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* Section Layout & Heading */
+.pk-section {
+    padding: 3.5rem 0;
+}
+
+@media (min-width: 992px) {
+    .pk-section {
+        padding: 4.5rem 0;
+    }
+}
+
+.pk-section--white {
+    background-color: var(--pulih-surface-card);
+    border-top: 1px solid var(--pulih-border-subtle);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+}
+
+.pk-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .pk-section-header--split {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+}
+
+.pk-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-pill-bg);
+    color: var(--pulih-primary-dark);
+    font-family: var(--pulih-font-sans);
+    font-size: 0.84375rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.pk-section-title {
+    color: var(--pulih-text-primary);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+.pk-section-desc {
+    color: var(--pulih-text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 64ch;
+    margin-bottom: 0;
+}
+
+/* Reusable Cards: Service Card, Information Card, News Card */
+.pk-service-card,
+.pk-info-card,
+.pk-news-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--pulih-surface-card);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card);
+    box-shadow: var(--pulih-shadow-xs);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pk-service-card {
+    padding: 1.5rem;
+}
+
+.pk-service-card:hover,
+.pk-news-card:hover {
+    border-color: var(--pulih-primary);
+    box-shadow: var(--pulih-shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.pk-service-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--pulih-radius-icon);
+    background-color: var(--pulih-pill-bg);
+    color: var(--pulih-primary);
+    font-size: 1.35rem;
+    margin-bottom: 1.1rem;
+    flex-shrink: 0;
+}
+
+.pk-service-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.pk-service-card-desc {
+    color: var(--pulih-text-secondary);
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    margin-bottom: 1.15rem;
+}
+
+.pk-service-card-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pulih-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pk-info-card {
+    padding: 1.5rem;
+}
+
+.pk-info-card--tinted {
+    background-color: var(--pulih-pill-bg);
+}
+
+.pk-info-card--accent {
+    border-left: 4px solid var(--pulih-primary);
+}
+
+.pk-news-card {
+    overflow: hidden;
+}
+
+.pk-news-card-media {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.4rem;
+    background-color: var(--pulih-pill-bg);
+    border-bottom: 1px solid var(--pulih-border-subtle);
+}
+
+.pk-news-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 1.35rem 1.4rem 1.45rem;
+}
+
+.pk-news-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--pulih-text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+}
+
+.pk-news-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    line-height: 1.4;
+    margin-bottom: 0.65rem;
+}
+
+.pk-news-card-excerpt {
+    color: var(--pulih-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.15rem;
+}
+
+/* Official Placeholder Notice Badge (No Fictitious Data) */
+.pk-placeholder-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-badge-warning-bg);
+    border: 1px solid var(--pulih-badge-warning-border);
+    color: var(--pulih-badge-warning-fg);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.pk-placeholder-value {
+    color: var(--pulih-text-muted);
+    font-style: italic;
+}
+
+/* Filter Bar & Search Controls */
+.pk-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pk-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--pulih-touch-min);
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-pill);
+    background-color: var(--pulih-surface-card);
+    color: var(--pulih-text-secondary);
+    font-family: var(--pulih-font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pk-filter-chip:hover,
+.pk-filter-chip:focus-visible {
+    background-color: var(--pulih-pill-bg);
+    border-color: var(--pulih-primary);
+    color: var(--pulih-primary-dark);
+}
+
+.pk-filter-chip.is-active {
+    background-color: var(--pulih-primary);
+    border-color: var(--pulih-primary);
+    color: #FFFFFF;
+}
+
+/* Schedule Table */
+.pk-schedule-table {
+    margin-bottom: 0;
+}
+
+.pk-schedule-table thead th {
+    background-color: var(--pulih-pill-bg);
+    color: var(--pulih-text-primary);
+    font-family: var(--pulih-font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    white-space: nowrap;
+}
+
+.pk-schedule-table tbody td {
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--pulih-border-subtle);
+    color: var(--pulih-text-secondary);
+    vertical-align: middle;
+}
+
+.pk-schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pk-schedule-table tbody tr:hover td {
+    background-color: var(--pulih-bg-page);
+}
+
+/* Organization Structure Nodes */
+.pk-org-node {
+    background-color: var(--pulih-surface-card);
+    border: 1px solid var(--pulih-border-subtle);
+    border-top: 4px solid var(--pulih-primary);
+    border-radius: var(--pulih-radius-card-sm);
+    padding: 1.15rem 1.25rem;
+    height: 100%;
+}
+
+.pk-org-node--head {
+    background-color: var(--pulih-hero-bg);
+    border-color: var(--pulih-hero-bg);
+    border-top-color: var(--pulih-accent);
+    color: #FFFFFF;
+}
+
+.pk-org-node--head .pk-org-role,
+.pk-org-node--head .pk-org-holder {
+    color: #FFFFFF;
+}
+
+.pk-org-role {
+    font-family: var(--pulih-font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pulih-text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.pk-org-holder {
+    font-size: 0.9rem;
+    color: var(--pulih-text-muted);
+    margin-bottom: 0;
+}
+
+/* Contact & Map Container */
+.pk-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    background-color: var(--pulih-bg-page);
+    border: 1px solid var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card-sm);
+}
+
+.pk-map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 320px;
+    padding: 2rem;
+    background-color: var(--pulih-pill-bg);
+    border: 1.5px dashed var(--pulih-border-subtle);
+    border-radius: var(--pulih-radius-card);
+}
+
+/* Link with Arrow */
+.pk-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--pulih-primary-dark);
+    font-family: var(--pulih-font-sans);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.pk-text-link:hover,
+.pk-text-link:focus-visible {
+    color: var(--pulih-accent);
+    gap: 0.6rem;
+}
+
+/* Public Footer */
+.pk-footer {
+    background-color: var(--pulih-primary-dark);
+    color: rgba(255, 255, 255, 0.88);
+    padding-top: 3.5rem;
+    border-top: 4px solid var(--pulih-primary);
+}
+
+.pk-footer-heading {
+    color: #FFFFFF;
+    font-family: var(--pulih-font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.pk-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.pk-footer-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.pk-footer-link:hover,
+.pk-footer-link:focus-visible {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.pk-footer-bottom {
+    margin-top: 2.75rem;
+    padding: 1.35rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* Semantic badge borders */
+.pulih-badge-warning {
+    border: 1px solid var(--pulih-badge-warning-border);
+}
+
+.pulih-badge-danger {
+    border: 1px solid var(--pulih-badge-danger-border);
+}
+
+.pulih-badge-success {
+    border: 1px solid var(--pulih-badge-success-bg);
+}
+
+/* Hidden utility for JS live filter */
+.pk-is-hidden {
+    display: none !important;
 }

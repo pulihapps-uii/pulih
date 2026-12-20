@@ -45,6 +45,7 @@
     $dashboardUrl = Route::has('patient.dashboard') ? route('patient.dashboard') : url('/');
     $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
     $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
+    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
     $hasProfileRoute = Route::has('patient.profile');
     $profileUrl = $hasProfileRoute ? route('patient.profile') : '#patientProfileModal';
     $logoutUrl = Route::has('patient.logout') ? route('patient.logout') : url('/logout');
@@ -154,7 +155,7 @@
                         </span>
                         <span class="pulih-brand-text">
                             <span class="pulih-brand-title">PULIH</span>
-                            <span class="pulih-brand-subtitle">Portal Kontrol Pasien</span>
+                            <span class="pulih-brand-subtitle">UPTD Puskesmas Sukamaju</span>
                         </span>
                     </a>
 
@@ -400,8 +401,14 @@
                     <i class="bi bi-envelope-check-fill text-primary" aria-hidden="true"></i>
                     <span>Pengingat jadwal kontrol dikirimkan langsung ke email terdaftar Anda.</span>
                 </div>
-                <div class="fw-semibold pulih-text-primary">
-                    &copy; {{ date('Y') }} PULIH
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                        <i class="bi bi-hospital" aria-hidden="true"></i>
+                        <span>Website UPTD Puskesmas Sukamaju</span>
+                    </a>
+                    <span class="fw-semibold pulih-text-primary">
+                        &copy; {{ date('Y') }} PULIH
+                    </span>
                 </div>
             </div>
         </footer>

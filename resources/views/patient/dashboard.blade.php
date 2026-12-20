@@ -271,7 +271,7 @@
     </section>
 
     {{-- ==================================================================
-         2. KARTU SOROTAN JADWAL TERDEKAT (GRADIEN #4F46E5 -> #3B82F6)
+         2. KARTU SOROTAN JADWAL TERDEKAT (DEEP NAVY #1C4B76)
          - Mobile: tersusun / swipe horizontal rapi dengan indikator slide
          - Desktop: tampil dalam grid 2-3 kolom yang proporsional
          ================================================================== --}}
@@ -421,8 +421,8 @@
     @endif
 
     {{-- ==================================================================
-         3. DAFTAR RIWAYAT & JADWAL TERBARU (KARTU LEMBUT #F1F5FF / #FFFFFF)
-         - Badge ikon di kiri (Soft Indigo / Soft Blush Pink)
+         3. DAFTAR RIWAYAT & JADWAL TERBARU (KARTU LEMBUT #E4EEF7 / #FFFFFF)
+         - Badge ikon di kiri (Pill Blue #E4EEF7 / #2E6DA4)
          - Nama poli + tanggal/jam di tengah
          - Tautan ke detail route('patient.schedules.show', ...) di kanan
          ================================================================== --}}

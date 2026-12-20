@@ -4,6 +4,7 @@
     $googleRedirectUrl = Route::has('admin.google.redirect')
         ? route('admin.google.redirect')
         : url('/admin/auth/google');
+    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
 
     $isSimulatorActive = isset($simulator)
         ? (bool) $simulator
@@ -47,7 +48,7 @@
                 </span>
                 <div>
                     <div class="pulih-auth-brand-title">PULIH</div>
-                    <div class="pulih-auth-brand-subtitle">Panel Administrasi Layanan Kesehatan</div>
+                    <div class="pulih-auth-brand-subtitle">UPTD Puskesmas Sukamaju — Administrasi</div>
                 </div>
             </div>
 
@@ -204,6 +205,13 @@
                     </div>
                 @endif
             </section>
+
+            <div class="text-center mt-4">
+                <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
+                </a>
+            </div>
         </div>
     </main>
 </body>

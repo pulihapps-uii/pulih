@@ -2,6 +2,7 @@
     use Illuminate\Support\Facades\Route;
 
     $loginAction = Route::has('patient.login.submit') ? route('patient.login.submit') : url('/login');
+    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
 
     $hasErrors = $errors->any();
     $hasNameError = $errors->has('nama_lengkap');
@@ -51,7 +52,7 @@
                 </span>
                 <div>
                     <div class="pulih-auth-brand-title">PULIH</div>
-                    <div class="pulih-auth-brand-subtitle">Portal Kontrol Kesehatan Pasien</div>
+                    <div class="pulih-auth-brand-subtitle">UPTD Puskesmas Sukamaju — Portal Pasien</div>
                 </div>
             </div>
 
@@ -181,7 +182,7 @@
                         </div>
                     </div>
 
-                    {{-- Tombol Utama Biru-Indigo Penuh --}}
+                    {{-- Tombol Utama Primary Brand (#2E6DA4) --}}
                     <button type="submit" class="btn-pulih-primary w-100 pulih-btn-lg" data-pulih-submit-btn>
                         <span data-pulih-submit-label>Masuk</span>
                         <i class="bi bi-arrow-right-short fs-4" aria-hidden="true"></i>
@@ -196,6 +197,13 @@
                     </div>
                 </div>
             </section>
+
+            <div class="text-center mt-4">
+                <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
+                </a>
+            </div>
         </div>
     </main>
 </body>
