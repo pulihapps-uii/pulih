@@ -15,7 +15,7 @@ use Throwable;
  *
  * Dipanggil dari server, sehingga Private Key tidak pernah sampai ke browser dan status
  * `sent`/`failed` tetap dicatat oleh backend. Template di dashboard EmailJS memakai
- * {{to_email}}, {{subject}}, dan {{{message_html}}}.
+ * {{to_email}}, {{subject}}, {{{message_html}}}, ditambah isian dari header X-EmailJS-Params.
  */
 class EmailJsTransport extends AbstractTransport
 {
@@ -45,6 +45,9 @@ class EmailJsTransport extends AbstractTransport
         // Email teks polos diubah menjadi HTML agar memakai template yang sama.
         $html = $email->getHtmlBody() ?? nl2br(e((string) $email->getTextBody()));
 
+        // Isian tambahan untuk template EmailJS, dikirim lewat header oleh Mailable (mis. ControlReminderMail).
+        $extra = json_decode((string) $email->getHeaders()->getHeaderBody('X-EmailJS-Params'), true) ?: [];
+
         foreach ($message->getEnvelope()->getRecipients() as $recipient) {
             $response = Http::timeout((int) ($this->config['timeout'] ?? 15))
                 // EmailJS membatasi 1 permintaan per detik; coba sekali lagi bila terkena batas itu.
@@ -55,7 +58,7 @@ class EmailJsTransport extends AbstractTransport
                     'template_id' => $this->config['template_id'],
                     'user_id' => $this->config['public_key'],
                     'accessToken' => $this->config['private_key'],
-                    'template_params' => [
+                    'template_params' => $extra + [
                         'to_email' => $recipient->getAddress(),
                         'subject' => (string) $email->getSubject(),
                         'message_html' => $html,
