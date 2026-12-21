@@ -58,7 +58,10 @@ class EmailJsTransportTest extends TestCase
             && $request['accessToken'] === 'private_x'
             && $request['template_params']['to_email'] === 'siti@example.com'
             && $request['template_params']['subject'] === 'Pengingat Jadwal Kontrol'
-            && str_contains($request['template_params']['message_html'], 'Siti Aminah'));
+            && str_contains($request['template_params']['message_html'], 'Siti Aminah')
+            && $request['template_params']['to_name'] === 'Siti Aminah'
+            && $request['template_params']['message'] === 'Mohon datang tepat waktu.'
+            && $request['template_params']['schedule_poli'] === 'Lihat di web PULIH');
     }
 
     public function test_penolakan_emailjs_tercatat_gagal(): void

@@ -33,6 +33,7 @@ return [
         'nama' => env('PULIH_FASKES_NAMA', 'Puskesmas PULIH'),
         'alamat' => env('PULIH_FASKES_ALAMAT'),
         'telepon' => env('PULIH_FASKES_TELEPON'),
+        'jam' => env('PULIH_FASKES_JAM'),
     ],
 
     /*
