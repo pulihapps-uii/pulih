@@ -26,8 +26,15 @@ class AdminAuthController
 
     public function __construct(private readonly HealthcareEmailPolicy $policy) {}
 
-    public function showLogin(Request $request): View|Response
+    public function showLogin(Request $request): View|Response|RedirectResponse
     {
+        // Admin yang masih login tidak perlu melihat tombol Google lagi (refresh / tombol back).
+        $admin = Auth::guard('admin')->user();
+
+        if ($admin && $this->policy->allows($admin->email)) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return $this->loginPage($request, 'admin.auth.login', [
             'simulator' => $this->simulatorEnabled($request),
         ]);
