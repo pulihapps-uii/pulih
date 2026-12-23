@@ -1,8 +1,11 @@
 import * as bootstrap from 'bootstrap';
+import { initDashboard } from './dashboard';
 
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initDashboard();
+
     // Dialog admin: buka lagi bila validasi gagal, dan minta konfirmasi sebelum aksi yang berdampak.
     // Konfirmasi didaftarkan paling awal agar bisa menghentikan penanda "sedang diproses".
     document.querySelectorAll('[data-pulih-confirm]').forEach((form) => {
