@@ -3,6 +3,20 @@ import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Dialog admin: buka lagi bila validasi gagal, dan minta konfirmasi sebelum aksi yang berdampak.
+    // Konfirmasi didaftarkan paling awal agar bisa menghentikan penanda "sedang diproses".
+    document.querySelectorAll('[data-pulih-confirm]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (!window.confirm(form.getAttribute('data-pulih-confirm'))) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        });
+    });
+    document.querySelectorAll('.modal[data-pulih-open]').forEach((el) => {
+        bootstrap.Modal.getOrCreateInstance(el).show();
+    });
+
     // Initialize optional Bootstrap tooltips across portal views
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
         bootstrap.Tooltip.getOrCreateInstance(el);

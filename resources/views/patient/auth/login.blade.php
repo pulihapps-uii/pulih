@@ -40,40 +40,34 @@
 <body class="pulih-auth-body">
     <a href="#patient-login-card" class="pulih-skip-link">Lewati ke formulir masuk</a>
 
-    <main class="pulih-auth-shell">
-        <div class="pulih-auth-wrapper">
-            {{-- Identitas Brand PULIH --}}
-            <div class="pulih-auth-brand">
-                <span class="pulih-brand-mark pulih-auth-brand-mark" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                    </svg>
-                </span>
-                <div>
-                    <div class="pulih-auth-brand-title">PULIH</div>
-                    <div class="pulih-auth-brand-subtitle">UPTD Puskesmas Sukamaju — Portal Pasien</div>
-                </div>
+    <main class="pulih-login">
+        <section class="pulih-login-hero" aria-hidden="true">
+            <div class="pulih-login-hero-brand">PULIH</div>
+            <div>
+                <h2 class="mb-3">Jadwal kontrol Anda, mudah dilihat kapan saja.</h2>
+                <p class="mb-0">Lihat tanggal kontrol berikutnya dan catatan kontrol yang sudah selesai.</p>
             </div>
+            <div class="pulih-login-week">
+                @foreach (range(0, 6) as $offset)
+                    @php $day = now()->startOfWeek(\Illuminate\Support\Carbon::MONDAY)->addDays($offset)->locale('id'); @endphp
+                    <span class="{{ $day->isToday() ? 'is-today' : '' }}">{{ $day->isoFormat('ddd') }}<b>{{ $day->day }}</b></span>
+                @endforeach
+            </div>
+        </section>
 
-            {{-- Kartu Putih Membulat di Tengah Layar (Adaptasi Bersih Layar 3 Referensi) --}}
-            <section id="patient-login-card" class="pulih-card-lg pulih-auth-card" aria-labelledby="patientLoginHeading">
+        <div class="pulih-login-main">
+            <section id="patient-login-card" class="pulih-login-form" aria-labelledby="patientLoginHeading">
+                <div class="pulih-brand">
+                    <span class="pulih-brand-mark" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
+                        </svg>
+                    </span>
+                    <span class="pulih-brand-title">PULIH</span>
+                </div>
                 <div class="mb-4">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="pulih-pill-badge pulih-badge-indigo">
-                            <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
-                            <span>Portal Pasien</span>
-                        </span>
-                        <span class="pulih-pill-badge pulih-badge-pink">
-                            <i class="bi bi-calendar2-check-fill" aria-hidden="true"></i>
-                            <span>Jadwal &amp; Riwayat</span>
-                        </span>
-                    </div>
-
-                    <h1 id="patientLoginHeading" class="pulih-auth-heading mb-2">Masuk ke Akun Anda</h1>
-                    <p class="pulih-text-secondary mb-0">
-                        Cukup masukkan <strong>Nama Lengkap</strong> dan <strong>Tanggal Lahir</strong> sesuai data pendaftaran di fasilitas kesehatan.
-                    </p>
+                    <h1 id="patientLoginHeading" class="pulih-page-title mb-2">Masuk ke PULIH</h1>
+                    <p class="pulih-text-secondary mb-0">Cukup isi nama dan tanggal lahir Anda.</p>
                 </div>
 
                 @if (session('status') || session('success'))
@@ -146,7 +140,7 @@
                             </div>
                         @endif
                         <div id="namaLengkapHint" class="pulih-field-hint mt-1">
-                            Tuliskan nama sesuai kartu identitas saat mendaftar kontrol.
+                            Tulis sesuai nama saat didaftarkan petugas.
                         </div>
                     </div>
 
@@ -182,28 +176,21 @@
                         </div>
                     </div>
 
-                    {{-- Tombol Utama Primary Brand (#2E6DA4) --}}
+                    {{-- Tombol Utama Primary Brand (#0D47A1) --}}
                     <button type="submit" class="btn-pulih-primary w-100 pulih-btn-lg" data-pulih-submit-btn>
                         <span data-pulih-submit-label>Masuk</span>
-                        <i class="bi bi-arrow-right-short fs-4" aria-hidden="true"></i>
+                        
                     </button>
                 </form>
 
-                {{-- Catatan Ramah Registrasi Faskes & Pengingat Email (Tanpa Form Daftar Mandiri / Tanpa Link Admin) --}}
-                <div class="pulih-auth-help mt-4">
-                    <i class="bi bi-shield-check flex-shrink-0 mt-1" aria-hidden="true"></i>
-                    <div>
-                        Akun pasien dibuatkan langsung oleh petugas administrasi saat kunjungan kontrol awal, dan pengingat jadwal resmi dikirimkan melalui email terdaftar Anda. Bila ada kendala masuk, silakan hubungi petugas faskes.
-                    </div>
-                </div>
-            </section>
-
-            <div class="text-center mt-4">
+                <p class="small pulih-text-secondary mt-3 mb-4">
+                    Belum bisa masuk? Hubungi petugas administrasi di tempat Anda kontrol.
+                </p>
                 <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
                     <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
                 </a>
-            </div>
+            </section>
         </div>
     </main>
 </body>

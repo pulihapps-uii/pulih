@@ -52,19 +52,19 @@
             'active' => $isDashboardActive,
         ],
         [
-            'label' => 'Data & Registrasi Pasien',
+            'label' => 'Data Pasien',
             'url' => $patientsUrl,
             'icon' => 'bi-people-fill',
             'active' => $isPatientsActive,
         ],
         [
-            'label' => 'Jadwal & Riwayat Kontrol',
+            'label' => 'Jadwal Kontrol',
             'url' => $schedulesUrl,
             'icon' => 'bi-calendar2-check-fill',
             'active' => $isSchedulesActive,
         ],
         [
-            'label' => 'Kirim Reminder Email',
+            'label' => 'Reminder Email',
             'url' => $remindersUrl,
             'icon' => 'bi-envelope-paper-heart-fill',
             'active' => $isRemindersActive,

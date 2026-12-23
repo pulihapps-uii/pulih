@@ -185,384 +185,133 @@
 @endphp
 
 @section('content')
-    {{-- ==================================================================
-         1. HEADER SAPAAN PERSONAL, SEARCH BAR ROUNDED & FILTER PILL
-         (Adaptasi Responsif Layar 1 Referensi untuk Website)
-         ================================================================== --}}
-    <section class="pulih-hero-header mb-4" aria-labelledby="patientGreetingHeading">
-        <div class="row align-items-lg-end g-3 g-lg-4">
-            <div class="col-12 col-lg-7">
-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
-                    <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
-                    <span>Ringkasan Kontrol Pasien</span>
-                </span>
-                <h1 id="patientGreetingHeading" class="pulih-greeting-title mb-1">
-                    Halo, {{ $patient->nama_lengkap ?? $patientDisplayName }}!
-                </h1>
-                <p class="pulih-greeting-subtitle pulih-text-secondary mb-0">
-                    Semoga Anda senantiasa sehat. Berikut jadwal kontrol terdekat dan riwayat kunjungan Anda.
-                </p>
-            </div>
+    @php
+        $next = $upcomingCollection->first();
+        $after = $upcomingCollection->skip(1)->first();
+        $nextRelative = $next ? $relativeDayLabel($next->tanggal_kontrol ?? null) : null;
+        // Saat mencari, tampilkan semua yang cocok. Selain itu cukup 3 riwayat terbaru.
+        $historyRows = $searchQuery === '' ? $historyCollection->take(3) : $historyCollection;
+        $iconFor = static fn ($poli) => Str::contains(Str::lower((string) $poli), ['tensi', 'jantung'])
+            ? ['bi-heart-pulse', 'pulih-tile--aksen']
+            : ['bi-hospital', ''];
+    @endphp
 
-            <div class="col-12 col-lg-5">
-                <form method="GET" action="{{ $dashboardUrl }}" role="search" aria-label="Cari jadwal atau riwayat kontrol">
-                    @if ($activeFilter !== 'all')
-                        <input type="hidden" name="filter" value="{{ $activeFilter }}">
-                    @endif
-                    <div class="pulih-search-box">
-                        <span class="pulih-search-icon" aria-hidden="true">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input
-                            type="search"
-                            name="search"
-                            value="{{ $searchQuery }}"
-                            class="form-control pulih-search-input"
-                            placeholder="Cari jadwal atau riwayat kontrol..."
-                            aria-label="Cari jadwal atau riwayat kontrol"
-                        >
-                        @if ($searchQuery !== '')
-                            <a
-                                href="{{ $buildFilterUrl($activeFilter) === $dashboardUrl ? $dashboardUrl : ($activeFilter !== 'all' ? $dashboardUrl . '?filter=' . urlencode($activeFilter) : $dashboardUrl) }}"
-                                class="pulih-search-clear"
-                                aria-label="Hapus kata kunci pencarian"
-                                title="Hapus pencarian"
-                            >
-                                <i class="bi bi-x-lg" aria-hidden="true"></i>
-                            </a>
-                        @endif
-                        <button type="submit" class="btn-pulih-primary pulih-search-submit">
-                            Cari
-                        </button>
-                    </div>
-                </form>
-            </div>
+    <section class="row align-items-center g-3 mb-4" aria-labelledby="patientGreetingHeading">
+        <div class="col-12 col-lg-7">
+            <h1 id="patientGreetingHeading" class="pulih-page-title mb-1">Halo, {{ $patient->nama_lengkap ?? $patientDisplayName }}!</h1>
+            <p class="pulih-text-secondary mb-0">
+                @if ($next)
+                    Jadwal kontrol Anda {{ $nextRelative ? Str::lower($nextRelative) : 'sudah tercatat' }}.
+                @else
+                    Belum ada jadwal kontrol mendatang.
+                @endif
+            </p>
         </div>
-
-        {{-- Filter Pill Horizontal: • Semua | Jadwal Kontrol | Riwayat Kontrol --}}
-        <nav class="pulih-filter-pills mt-3 pt-1" aria-label="Filter kategori jadwal dan riwayat">
-            <a
-                href="{{ $buildFilterUrl('all') }}"
-                class="pulih-filter-pill {{ $activeFilter === 'all' ? 'is-active' : '' }}"
-                @if ($activeFilter === 'all') aria-current="page" @endif
-            >
-                <span class="pulih-filter-dot" aria-hidden="true"></span>
-                <span>Semua</span>
-            </a>
-
-            <a
-                href="{{ $buildFilterUrl('scheduled') }}"
-                class="pulih-filter-pill {{ $activeFilter === 'scheduled' ? 'is-active' : '' }}"
-                @if ($activeFilter === 'scheduled') aria-current="page" @endif
-            >
-                <span class="pulih-filter-dot" aria-hidden="true"></span>
-                <span>Jadwal Kontrol</span>
-            </a>
-
-            <a
-                href="{{ $buildFilterUrl('completed') }}"
-                class="pulih-filter-pill {{ $activeFilter === 'completed' ? 'is-active' : '' }}"
-                @if ($activeFilter === 'completed') aria-current="page" @endif
-            >
-                <span class="pulih-filter-dot" aria-hidden="true"></span>
-                <span>Riwayat Kontrol</span>
-            </a>
-        </nav>
+        <div class="col-12 col-lg-5">
+            <form method="GET" action="{{ $dashboardUrl }}" role="search">
+                <div class="pulih-search-box">
+                    <span class="pulih-search-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+                    <input type="search" name="search" value="{{ $searchQuery }}" class="form-control pulih-search-input"
+                        placeholder="Cari jadwal atau riwayat" aria-label="Cari jadwal atau riwayat kontrol">
+                    @if ($searchQuery !== '')
+                        <a href="{{ $dashboardUrl }}" class="pulih-search-clear" aria-label="Hapus pencarian"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
+                    @endif
+                    <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
+                </div>
+            </form>
+        </div>
     </section>
 
-    {{-- ==================================================================
-         2. KARTU SOROTAN JADWAL TERDEKAT (DEEP NAVY #1C4B76)
-         - Mobile: tersusun / swipe horizontal rapi dengan indikator slide
-         - Desktop: tampil dalam grid 2-3 kolom yang proporsional
-         ================================================================== --}}
-    @if ($activeFilter !== 'completed')
-        <section class="mb-4 mb-lg-5" aria-labelledby="upcomingHighlightHeading">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div>
-                    <h2 id="upcomingHighlightHeading" class="h4 fw-bold mb-0">Jadwal Kontrol Terdekat</h2>
-                    <p class="pulih-section-subtitle pulih-text-secondary mb-0">
-                        Pilih kartu untuk melihat detail jadwal dan catatan persiapan
-                    </p>
+    @if ($next)
+        <section class="pulih-next-grid mb-4 {{ $after ? 'has-side' : '' }}" aria-label="Jadwal kontrol terdekat">
+            <div class="pulih-card-gradient pulih-next-card">
+                <div class="pulih-next-date">
+                    <span>{{ $formatDate($next->tanggal_kontrol, 'l') }}</span>
+                    <strong>{{ $formatDate($next->tanggal_kontrol, 'j') }}</strong>
+                    <span>{{ $formatDate($next->tanggal_kontrol, 'F') }}</span>
                 </div>
-                <a href="{{ $schedulesUrl }}" class="btn-pulih-soft pulih-link-pill">
-                    <i class="bi bi-calendar2-week" aria-hidden="true"></i>
-                    <span>Lihat Kalender</span>
-                </a>
+                <div class="min-w-0">
+                    <div class="small fw-semibold mb-1">Jadwal terdekat{{ $nextRelative ? ', '.Str::lower($nextRelative) : '' }}</div>
+                    <h3 class="mb-2">{{ $next->poli_layanan }}</h3>
+                    <div class="fw-bold mb-2"><i class="bi bi-clock me-1" aria-hidden="true"></i>Pukul {{ $formatTime($next->waktu_kontrol) }}</div>
+                    @if (! empty($next->catatan))
+                        <p class="small mb-2">{{ Str::limit($next->catatan, 110) }}</p>
+                    @endif
+                    <a href="{{ $detailUrl($next) }}" class="btn-next">Lihat Detail</a>
+                </div>
             </div>
 
-            @if ($highlightSchedules->isNotEmpty())
-                <div
-                    class="pulih-highlight-grid {{ $highlightGridModifier }}"
-                    @if ($highlightCount > 1) data-pulih-highlight-track @endif
-                >
-                    @foreach ($highlightSchedules as $index => $scheduleItem)
-                        @php
-                            $isNearest = $index === 0;
-                            $poliName = $scheduleItem->poli_layanan ?? 'Kontrol Kesehatan';
-                            $dayName = $formatDate($scheduleItem->tanggal_kontrol ?? null, 'l');
-                            $shortDate = $formatDate($scheduleItem->tanggal_kontrol ?? null, 'd F Y');
-                            $timeLabel = $formatTime($scheduleItem->waktu_kontrol ?? null);
-                            $relativeBadge = $relativeDayLabel($scheduleItem->tanggal_kontrol ?? null);
-                        @endphp
-                        <a
-                            href="{{ $detailUrl($scheduleItem) }}"
-                            class="pulih-card-gradient pulih-highlight-card text-decoration-none"
-                            data-pulih-highlight-slide="{{ $index }}"
-                        >
-                            <div class="pulih-highlight-card-inner">
-                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                                        <span class="pulih-highlight-icon" aria-hidden="true">
-                                            <i class="bi {{ $isNearest ? 'bi-calendar2-heart-fill' : 'bi-calendar2-check-fill' }}"></i>
-                                        </span>
-                                        <span class="pulih-highlight-badge">
-                                            {{ $isNearest ? 'Jadwal Terdekat' : 'Jadwal Berikutnya' }}
-                                        </span>
-                                        @if ($relativeBadge)
-                                            <span class="pulih-highlight-countdown">{{ $relativeBadge }}</span>
-                                        @endif
-                                    </div>
-
-                                    <span class="pulih-highlight-arrow" aria-hidden="true">
-                                        <i class="bi bi-arrow-up-right"></i>
-                                    </span>
-                                </div>
-
-                                <h3 class="pulih-highlight-title mb-2">{{ $poliName }}</h3>
-
-                                <p class="pulih-highlight-note mb-3">
-                                    @if (! empty($scheduleItem->catatan))
-                                        {{ Str::limit($scheduleItem->catatan, 84) }}
-                                    @else
-                                        Mohon hadir 15 menit lebih awal dan membawa kartu identitas serta buku kontrol.
-                                    @endif
-                                </p>
-
-                                <div class="pulih-highlight-meta mt-auto">
-                                    <div class="pulih-highlight-meta-item">
-                                        <i class="bi bi-calendar-event-fill" aria-hidden="true"></i>
-                                        <span class="pulih-font-readable">{{ $dayName }}, {{ $shortDate }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between gap-2">
-                                        <div class="pulih-highlight-meta-item">
-                                            <i class="bi bi-clock-fill" aria-hidden="true"></i>
-                                            <span class="pulih-font-readable">{{ $timeLabel }}</span>
-                                        </div>
-                                        <span class="pulih-highlight-cta">
-                                            Detail <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </a>
-                    @endforeach
-
-                    {{-- Kartu Pendamping Ringkasan pada Layar Tablet/Desktop bila hanya ada 1 jadwal terdekat, agar grid 2 kolom tetap seimbang --}}
-                    @if ($highlightCount === 1)
-                        <div class="pulih-card pulih-companion-card d-none d-md-flex">
-                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                                <span class="pulih-pill-badge pulih-badge-indigo">
-                                    <i class="bi bi-clipboard2-pulse-fill" aria-hidden="true"></i>
-                                    <span>Ringkasan Kunjungan</span>
-                                </span>
-                                <span class="pulih-icon-badge pulih-icon-badge--pink pulih-icon-badge--sm" aria-hidden="true">
-                                    <i class="bi bi-heart-fill"></i>
-                                </span>
-                            </div>
-
-                            <h3 class="h5 fw-bold pulih-text-primary mb-2">Persiapan Kontrol Rutin</h3>
-                            <p class="pulih-text-secondary mb-3">
-                                Pastikan membawa kartu identitas, buku kontrol, dan catatan obat rutin Anda saat datang ke fasilitas kesehatan.
-                            </p>
-
-                            <div class="pulih-companion-stats mt-auto">
-                                <div class="pulih-companion-stat">
-                                    <span class="pulih-companion-stat-value pulih-font-readable">{{ $upcomingCollection->count() }}</span>
-                                    <span class="pulih-companion-stat-label">Jadwal Aktif</span>
-                                </div>
-                                <div class="pulih-companion-stat">
-                                    <span class="pulih-companion-stat-value pulih-font-readable">{{ $historyCollection->count() }}</span>
-                                    <span class="pulih-companion-stat-label">Riwayat Selesai</span>
-                                </div>
-                            </div>
+            @if ($after)
+                <a href="{{ $detailUrl($after) }}" class="pulih-card pulih-side-card">
+                    <div class="d-flex gap-3">
+                        <span class="pulih-tile {{ $iconFor($after->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($after->poli_layanan)[0] }}"></i></span>
+                        <div>
+                            <div class="small pulih-text-secondary">Jadwal setelahnya</div>
+                            <div class="fw-bold">{{ $after->poli_layanan }}</div>
                         </div>
-                    @endif
-                </div>
-
-                {{-- Indikator Pill Carousel Mobile (seperti titik/pill di bawah kartu sorotan Layar 1 Referensi) --}}
-                @if ($highlightCount > 1)
-                    <div class="pulih-carousel-dots d-flex d-md-none mt-2" data-pulih-highlight-dots aria-hidden="true">
-                        @foreach ($highlightSchedules as $index => $unusedSlide)
-                            <button
-                                type="button"
-                                class="pulih-carousel-dot {{ $index === 0 ? 'is-active' : '' }}"
-                                data-pulih-dot-index="{{ $index }}"
-                                tabindex="-1"
-                            ></button>
-                        @endforeach
                     </div>
-                @endif
-            @else
-                <div class="pulih-card p-4 p-lg-5 text-center">
-                    <div class="pulih-icon-badge pulih-icon-badge--indigo mx-auto mb-3">
-                        <i class="bi bi-calendar2-heart" aria-hidden="true"></i>
+                    <div class="pulih-side-meta small fw-semibold">
+                        <div><i class="bi bi-calendar3 me-2" aria-hidden="true"></i>{{ $formatDate($after->tanggal_kontrol, 'l, j F Y') }}</div>
+                        <div><i class="bi bi-clock me-2" aria-hidden="true"></i>Pukul {{ $formatTime($after->waktu_kontrol) }}</div>
                     </div>
-                    <h3 class="h5 fw-bold mb-1">Belum ada jadwal kontrol mendatang</h3>
-                    <p class="pulih-text-secondary mb-0">
-                        @if ($searchQuery !== '')
-                            Tidak ditemukan jadwal kontrol yang cocok dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
-                        @else
-                            Jadwal kontrol berikutnya akan tampil di sini setelah dicatat oleh petugas administrasi faskes.
-                        @endif
-                    </p>
-                </div>
+                </a>
             @endif
+        </section>
+    @else
+        <div class="pulih-card p-4 text-center mb-4">
+            <span class="pulih-tile mb-3" aria-hidden="true"><i class="bi bi-calendar2-heart"></i></span>
+            <h2 class="h5 fw-bold mb-1">Belum ada jadwal kontrol mendatang</h2>
+            <p class="pulih-text-secondary mb-0">
+                @if ($searchQuery !== '')
+                    Tidak ada jadwal yang cocok dengan "{{ $searchQuery }}".
+                @else
+                    Jadwal berikutnya akan tampil di sini setelah dicatat oleh petugas.
+                @endif
+            </p>
+        </div>
+    @endif
+
+    {{-- Jadwal mendatang lain yang cocok dengan pencarian --}}
+    @if ($searchQuery !== '' && $upcomingCollection->count() > 2)
+        <section class="d-flex flex-column gap-3 mb-4" aria-label="Jadwal mendatang lainnya">
+            @foreach ($upcomingCollection->skip(2) as $item)
+                <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
+                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
+                        <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
+                    </span>
+                    <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
+                </a>
+            @endforeach
         </section>
     @endif
 
-    {{-- ==================================================================
-         3. DAFTAR RIWAYAT & JADWAL TERBARU (KARTU LEMBUT #E4EEF7 / #FFFFFF)
-         - Badge ikon di kiri (Pill Blue #E4EEF7 / #2E6DA4)
-         - Nama poli + tanggal/jam di tengah
-         - Tautan ke detail route('patient.schedules.show', ...) di kanan
-         ================================================================== --}}
     <section class="mb-4" aria-labelledby="recentActivityHeading">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div>
-                <h2 id="recentActivityHeading" class="h4 fw-bold mb-0">
-                    @if ($activeFilter === 'scheduled')
-                        Daftar Jadwal Kontrol
-                    @elseif ($activeFilter === 'completed')
-                        Riwayat Kontrol Terbaru
-                    @else
-                        Riwayat &amp; Jadwal Terbaru
-                    @endif
-                </h2>
-                <p class="pulih-section-subtitle pulih-text-secondary mb-0">
-                    Ketuk salah satu kartu untuk membuka rincian kunjungan kontrol Anda
-                </p>
-            </div>
-
-            @if ($activeFilter === 'scheduled')
-                <a href="{{ $schedulesUrl }}" class="btn-pulih-soft pulih-link-pill">
-                    <span>Buka Jadwal</span>
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </a>
-            @else
-                <a href="{{ $historyUrl }}" class="btn-pulih-soft pulih-link-pill">
-                    <span>Semua Riwayat</span>
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </a>
-            @endif
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 id="recentActivityHeading" class="h4 fw-bold mb-0">Riwayat Terbaru</h2>
+            <a href="{{ $historyUrl }}" class="fw-bold text-decoration-none">Lihat Semua</a>
         </div>
 
-        @if ($combinedRecent->isNotEmpty())
-            <div class="d-flex flex-column gap-3">
-                @foreach ($combinedRecent as $item)
-                    @php
-                        $status = (string) ($item->status ?? 'scheduled');
-                        $isCompleted = $status === 'completed';
-                        $isCancelled = $status === 'cancelled';
-                        $poliName = $item->poli_layanan ?? 'Kontrol Kesehatan';
-                        $dateFormatted = $formatDate($item->tanggal_kontrol ?? null, 'l, d F Y');
-                        $timeFormatted = $formatTime($item->waktu_kontrol ?? null);
-                    @endphp
-                    <a
-                        href="{{ $detailUrl($item) }}"
-                        class="pulih-card-list pulih-activity-item {{ $loop->even ? 'pulih-activity-item--white' : '' }} text-decoration-none"
-                    >
-                        <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
-                            {{-- Badge Ikon di Kiri (Pink untuk Riwayat Selesai, Indigo untuk Jadwal) --}}
-                            <span
-                                class="pulih-icon-badge pulih-activity-icon {{ $isCompleted ? 'pulih-icon-badge--pink' : 'pulih-icon-badge--indigo' }}"
-                                aria-hidden="true"
-                            >
-                                <i class="bi {{ $isCompleted ? 'bi-clipboard2-check-fill' : ($isCancelled ? 'bi-calendar2-x-fill' : 'bi-calendar2-week-fill') }}"></i>
-                            </span>
-
-                            {{-- Nama Poli + Tanggal/Jam di Tengah --}}
-                            <div class="min-w-0 flex-grow-1">
-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                    <h3 class="pulih-activity-title mb-0 text-truncate">{{ $poliName }}</h3>
-                                    @if ($isCompleted)
-                                        <span class="pulih-status-chip pulih-badge-success">Selesai</span>
-                                    @elseif ($isCancelled)
-                                        <span class="pulih-status-chip pulih-badge-danger">Dibatalkan</span>
-                                    @else
-                                        <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
-                                    @endif
-                                </div>
-
-                                <div class="pulih-activity-meta pulih-font-readable">
-                                    <span class="pulih-activity-meta-item">
-                                        <i class="bi bi-calendar3" aria-hidden="true"></i>
-                                        <span>{{ $dateFormatted }}</span>
-                                    </span>
-                                    <span class="pulih-activity-meta-item">
-                                        <i class="bi bi-clock" aria-hidden="true"></i>
-                                        <span>{{ $timeFormatted }}</span>
-                                    </span>
-                                </div>
-
-                                @if (! empty($item->catatan))
-                                    <p class="pulih-activity-note d-none d-md-block mb-0 mt-1 text-truncate">
-                                        {{ $item->catatan }}
-                                    </p>
-                                @endif
-                            </div>
-                        </div>
-
-                        {{-- Tautan / Indikator Detail di Kanan --}}
-                        <span class="pulih-activity-action flex-shrink-0">
-                            <span class="d-none d-sm-inline">Lihat Detail</span>
-                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                        </span>
-                    </a>
-                @endforeach
-            </div>
-        @else
-            <div class="pulih-card p-4 p-lg-5 text-center">
-                <div class="pulih-icon-badge pulih-icon-badge--pink mx-auto mb-3">
-                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <div class="d-flex flex-column gap-3">
+            @forelse ($historyRows as $item)
+                <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
+                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
+                        <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
+                    </span>
+                    @if (! empty($item->catatan))
+                        <span class="d-none d-lg-block small pulih-text-secondary text-truncate col-5">{{ $item->catatan }}</span>
+                    @endif
+                    <span class="pulih-status-chip pulih-badge-indigo">Selesai</span>
+                    <i class="bi bi-chevron-right pulih-text-secondary" aria-hidden="true"></i>
+                </a>
+            @empty
+                <div class="pulih-card p-4 text-center pulih-text-secondary">
+                    {{ $searchQuery !== '' ? 'Tidak ada riwayat yang cocok dengan "'.$searchQuery.'".' : 'Riwayat kontrol yang sudah selesai akan muncul di sini.' }}
                 </div>
-                <h3 class="h5 fw-bold mb-1">Belum ada data kontrol yang ditampilkan</h3>
-                <p class="pulih-text-secondary mb-0">
-                    @if ($searchQuery !== '')
-                        Tidak ditemukan jadwal maupun riwayat kontrol dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
-                    @elseif ($activeFilter === 'completed')
-                        Riwayat kunjungan kontrol yang telah selesai akan muncul di bagian ini.
-                    @else
-                        Jadwal dan riwayat kontrol Anda akan muncul di sini setelah dicatat oleh petugas kesehatan.
-                    @endif
-                </p>
-                @if ($searchQuery !== '' || $activeFilter !== 'all')
-                    <div class="mt-3">
-                        <a href="{{ $dashboardUrl }}" class="btn-pulih-soft">
-                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
-                            <span>Tampilkan Semua Kontrol</span>
-                        </a>
-                    </div>
-                @endif
-            </div>
-        @endif
-    </section>
-
-    {{-- ==================================================================
-         4. CATATAN INFO HALUS PENGINGAT RESMI VIA EMAIL PASIEN
-         ================================================================== --}}
-    <aside class="pulih-info-banner" aria-label="Informasi pengiriman pengingat email">
-        <span class="pulih-icon-badge pulih-badge-indigo pulih-icon-badge--sm flex-shrink-0" aria-hidden="true">
-            <i class="bi bi-envelope-check-fill"></i>
-        </span>
-        <div class="pulih-info-banner-text">
-            <strong class="pulih-text-primary">Pengingat Resmi Dikirim ke Email:</strong>
-            Seluruh pengingat jadwal kontrol dikirimkan langsung oleh petugas administrasi ke email Anda
-            @if ($patientEmail)
-                (<span class="fw-semibold pulih-text-primary">{{ $patientEmail }}</span>).
-            @else
-                yang terdaftar di fasilitas kesehatan.
-            @endif
-            Silakan periksa kotak masuk email Anda secara berkala menjelang hari kontrol.
+            @endforelse
         </div>
-    </aside>
+    </section>
 @endsection

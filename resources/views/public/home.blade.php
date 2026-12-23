@@ -15,7 +15,7 @@
 
 @section('content')
     {{-- ==============================================================
-         1. HERO SECTION (Deep Navy #1C4B76 + Nested Panel #44749F)
+         1. HERO SECTION (Deep Navy #0D47A1 + Nested Panel #1565C0)
          ============================================================== --}}
     <section class="pk-hero" aria-labelledby="heroHeading">
         <div class="pulih-container">

@@ -318,6 +318,35 @@
                     @endforeach
                 </nav>
 
+                {{-- Kalender ringkas di atas; kalender sebulan penuh dibuka lewat tombol --}}
+                @php
+                    $monthAnchor = \Illuminate\Support\Carbon::parse($selectedDate ?? now())->startOfMonth();
+                    $monthDates = collect($monthDates ?? []);
+                    $selectedString = \Illuminate\Support\Carbon::parse($selectedDate ?? now())->toDateString();
+                @endphp
+                <button type="button" class="btn-pulih-soft w-100 mt-3" data-bs-toggle="collapse"
+                    data-bs-target="#fullMonth" aria-expanded="false" aria-controls="fullMonth">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    <span>Kalender lengkap {{ $monthAnchor->locale('id')->translatedFormat('F Y') }}</span>
+                </button>
+                <div class="collapse" id="fullMonth">
+                    <div class="pulih-month-grid mt-3">
+                        @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $head)
+                            <span class="is-head">{{ $head }}</span>
+                        @endforeach
+                        @for ($blank = 1; $blank < $monthAnchor->dayOfWeekIso; $blank++)
+                            <span></span>
+                        @endfor
+                        @for ($number = 1; $number <= $monthAnchor->daysInMonth; $number++)
+                            @php $iso = $monthAnchor->copy()->day($number)->toDateString(); @endphp
+                            <a href="{{ $schedulesUrl }}?date={{ $iso }}"
+                                class="{{ $monthDates->contains($iso) ? 'has-schedule' : '' }} {{ $iso === $selectedString ? 'is-selected' : '' }}"
+                                @if ($monthDates->contains($iso)) aria-label="Tanggal {{ $number }}, ada jadwal kontrol" @endif
+                            >{{ $number }}</a>
+                        @endfor
+                    </div>
+                </div>
+
                 {{-- Keterangan Legenda Indikator & Aksi Lihat Minggu Ini --}}
                 <div class="pulih-calendar-legend mt-3">
                     <div class="d-flex align-items-center gap-2">
