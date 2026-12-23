@@ -36,40 +36,29 @@
 <body class="pulih-auth-body">
     <a href="#admin-login-card" class="pulih-skip-link">Lewati ke panel login administrasi</a>
 
-    <main class="pulih-auth-shell">
-        <div class="pulih-auth-wrapper pulih-admin-auth-wrapper">
-            {{-- Identitas Brand PULIH --}}
-            <div class="pulih-auth-brand">
-                <span class="pulih-brand-mark pulih-auth-brand-mark" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                    </svg>
-                </span>
-                <div>
-                    <div class="pulih-auth-brand-title">PULIH</div>
-                    <div class="pulih-auth-brand-subtitle">UPTD Puskesmas Sukamaju — Administrasi</div>
-                </div>
+    <main class="pulih-login">
+        <section class="pulih-login-hero" aria-hidden="true">
+            <div class="pulih-login-hero-brand">PULIH</div>
+            <div>
+                <h2 class="mb-3">Catat pasien, atur jadwal, kirim pengingat.</h2>
+                <p class="mb-0">Halaman kerja petugas administrasi.</p>
             </div>
+            <div class="fw-bold">UPTD Puskesmas Sukamaju</div>
+        </section>
 
-            {{-- Kartu Login Admin (Google OAuth Faskes) --}}
-            <section id="admin-login-card" class="pulih-card-lg pulih-auth-card" aria-labelledby="adminLoginHeading">
+        <div class="pulih-login-main">
+            <section id="admin-login-card" class="pulih-login-form" aria-labelledby="adminLoginHeading">
+                <div class="pulih-brand">
+                    <span class="pulih-brand-mark" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
+                        </svg>
+                    </span>
+                    <span class="pulih-brand-title">PULIH</span>
+                </div>
                 <div class="mb-4">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="pulih-pill-badge pulih-badge-indigo">
-                            <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
-                            <span>Akses Petugas Administrasi</span>
-                        </span>
-                        <span class="pulih-pill-badge pulih-badge-pink">
-                            <i class="bi bi-hospital-fill" aria-hidden="true"></i>
-                            <span>Khusus Email Faskes</span>
-                        </span>
-                    </div>
-
-                    <h1 id="adminLoginHeading" class="pulih-auth-heading mb-2">Masuk Panel Administrasi</h1>
-                    <p class="pulih-text-secondary mb-0">
-                        Kelola registrasi awal pasien PTM, jadwal &amp; riwayat kontrol, serta pengiriman pengingat email resmi.
-                    </p>
+                    <h1 id="adminLoginHeading" class="pulih-page-title mb-2">Masuk sebagai Petugas</h1>
+                    <p class="pulih-text-secondary mb-0">Gunakan akun Google dengan email resmi layanan kesehatan.</p>
                 </div>
 
                 @if (session('status') || session('success'))
@@ -116,35 +105,12 @@
                     <span>Masuk dengan Google</span>
                 </a>
 
-                {{-- Keterangan Tegas Kebijakan Email Resmi Layanan Kesehatan (BR-01) --}}
-                <div class="pulih-policy-callout">
-                    <div class="d-flex align-items-start gap-3">
-                        <span class="pulih-icon-badge pulih-icon-badge--indigo pulih-icon-badge--sm flex-shrink-0" aria-hidden="true">
-                            <i class="bi bi-building-lock"></i>
-                        </span>
-                        <div class="min-w-0">
-                            <div class="fw-bold pulih-text-primary mb-1">
-                                Khusus Email Resmi Layanan Kesehatan
-                            </div>
-                            <p class="pulih-policy-text mb-2">
-                                Sistem <strong>hanya mengizinkan akun Google berdomain resmi fasilitas kesehatan</strong>
-                                @if ($allowedDomains->isNotEmpty())
-                                    (seperti
-                                    @foreach ($allowedDomains as $domain)
-                                        <code class="pulih-domain-chip">{{ '@' . $domain }}</code>{{ ! $loop->last ? ', ' : '' }}
-                                    @endforeach
-                                    ).
-                                @else
-                                    yang terdaftar pada konfigurasi instansi.
-                                @endif
-                            </p>
-                            <div class="pulih-policy-reject-note">
-                                <i class="bi bi-x-octagon-fill me-1" aria-hidden="true"></i>
-                                <span>Akun email umum atau pribadi (seperti <strong>@gmail.com</strong>, <strong>@yahoo.com</strong>, dan sejenisnya) otomatis ditolak.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p class="small pulih-text-secondary mb-0">
+                    Email umum seperti @gmail.com tidak bisa dipakai.
+                    @if ($allowedDomains->isNotEmpty())
+                        Pakai email {{ $allowedDomains->map(fn ($d) => '@'.$d)->implode(', ') }}.
+                    @endif
+                </p>
 
                 {{-- Panel Simulator OAuth Lokal (Hanya Tampil bila Mode Simulator Lokal Aktif) --}}
                 @if ($isSimulatorActive)
@@ -204,14 +170,13 @@
                         </div>
                     </div>
                 @endif
-            </section>
-
-            <div class="text-center mt-4">
-                <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                <div class="mt-4">
+                    <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
                     <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
                 </a>
-            </div>
+                </div>
+            </section>
         </div>
     </main>
 </body>

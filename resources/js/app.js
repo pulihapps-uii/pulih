@@ -13,6 +13,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+    // Pratinjau email mengikuti isian subjek dan isi pesan.
+    const previewForm = document.querySelector('[data-pulih-reminder-form]');
+    if (previewForm) {
+        const pairs = [['subject', '[data-pulih-reminder-subject]'], ['body', '[data-pulih-reminder-body]']];
+        const refresh = () => pairs.forEach(([name, selector]) => {
+            const input = previewForm.querySelector(selector);
+            const target = document.querySelector(`[data-pulih-preview-${name}]`);
+            if (input && target) {
+                target.textContent = input.value || (name === 'subject' ? 'Subjek pesan' : 'Isi pesan akan tampil di sini.');
+            }
+        });
+        previewForm.addEventListener('input', refresh);
+        // Tombol template mengisi nilai lewat skrip, jadi segarkan setelah klik.
+        previewForm.addEventListener('click', () => setTimeout(refresh, 0));
+        setTimeout(refresh, 0);
+    }
     document.querySelectorAll('.modal[data-pulih-open]').forEach((el) => {
         bootstrap.Modal.getOrCreateInstance(el).show();
     });

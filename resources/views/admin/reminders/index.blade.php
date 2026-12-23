@@ -97,32 +97,24 @@
 @endphp
 
 @section('content')
-    {{-- Header Halaman --}}
-    <section class="mb-4" aria-labelledby="remindersAdminHeading">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div>
-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
-                    <i class="bi bi-envelope-paper-heart-fill" aria-hidden="true"></i>
-                    <span>Kanal Pengingat Tunggal via SMTP Email</span>
-                </span>
-                <h1 id="remindersAdminHeading" class="pulih-page-title mb-1">Kirim Reminder Email Pasien</h1>
-                <p class="pulih-text-secondary mb-0">
-                    Tulis dan kirimkan pengingat jadwal kontrol langsung ke email pasien, serta pantau status pengiriman atau kirim ulang bila gagal.
-                </p>
-            </div>
+    @php $showHistory = request()->hasAny(['status', 'page', 'search']) && ! $errors->any(); @endphp
 
-            <span class="pulih-pill-badge pulih-badge-indigo pulih-font-readable">
-                <i class="bi bi-journal-check" aria-hidden="true"></i>
-                <span>{{ $totalRemindersCount }} Log Pengiriman</span>
-            </span>
+    <section class="mb-4" aria-labelledby="remindersAdminHeading">
+        <h1 id="remindersAdminHeading" class="pulih-page-title mb-1">Reminder Email</h1>
+        <p class="pulih-text-secondary mb-3">Pengingat dikirim langsung ke email pasien.</p>
+        <div class="nav pulih-tabs" role="tablist">
+            <button type="button" class="nav-link {{ $showHistory ? '' : 'active' }}" data-bs-toggle="tab" data-bs-target="#tabWrite" role="tab">Tulis Reminder</button>
+            <button type="button" class="nav-link {{ $showHistory ? 'active' : '' }}" data-bs-toggle="tab" data-bs-target="#tabHistory" role="tab">Riwayat Pengiriman ({{ $totalRemindersCount }})</button>
         </div>
     </section>
 
+    <div class="tab-content">
+    <div class="tab-pane {{ $showHistory ? '' : 'show active' }}" id="tabWrite" role="tabpanel">
     <div class="row g-4 align-items-start">
         {{-- ==================================================================
              1. FORM TULIS & KIRIM REMINDER EMAIL + TEMPLATE PESAN CEPAT
              ================================================================== --}}
-        <div class="col-12 col-xl-5">
+        <div class="col-12 col-xl-8">
             <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="sendReminderFormHeading">
                 <div class="pulih-admin-panel-header">
                     <div>
@@ -316,10 +308,22 @@
             </section>
         </div>
 
-        {{-- ==================================================================
-             2. TABEL RIWAYAT PENGIRIMAN EMAIL & TOMBOL KIRIM ULANG
-             ================================================================== --}}
-        <div class="col-12 col-xl-7">
+        <div class="col-12 col-xl-4">
+            <h2 class="h6 fw-bold mb-2">Yang diterima pasien</h2>
+            <div class="pulih-card overflow-hidden">
+                <div class="pulih-mail-head"><b>PULIH</b><span>UPTD Puskesmas Sukamaju</span></div>
+                <div class="p-3">
+                    <div class="fw-bold mb-2" data-pulih-preview-subject>Subjek pesan</div>
+                    <div class="small" style="white-space: pre-line" data-pulih-preview-body>Isi pesan akan tampil di sini.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="tab-pane {{ $showHistory ? 'show active' : '' }}" id="tabHistory" role="tabpanel">
+    <div class="row">
+        <div class="col-12">
             <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="reminderLogsHeading">
                 <div class="pulih-admin-panel-header flex-column align-items-stretch gap-3">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -457,5 +461,6 @@
                 @endif
             </section>
         </div>
+    </div>
     </div>
 @endsection
