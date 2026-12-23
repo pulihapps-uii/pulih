@@ -1,0 +1,782 @@
+ Image pulih-frontend Building 
+ Image pulih-storage Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.29kB done
+#1 DONE 0.0s
+
+#2 [storage internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.32kB done
+#2 DONE 0.0s
+
+#3 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#3 ...
+
+#4 [frontend internal] load metadata for docker.io/library/composer:2
+#4 DONE 0.8s
+
+#5 [storage internal] load metadata for docker.io/library/nginx:alpine
+#5 DONE 0.8s
+
+#6 [frontend internal] load metadata for docker.io/library/php:8.4-fpm
+#6 ...
+
+#7 [auth] library/node:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [auth] library/php:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#3 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 2.8s
+
+#9 [storage internal] load .dockerignore
+#9 transferring context: 103B done
+#9 DONE 0.0s
+
+#10 [storage assets 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#10 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#10 DONE 0.0s
+
+#11 [storage storage 1/5] FROM docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+#11 resolve docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 0.0s done
+#11 DONE 0.0s
+
+#12 [storage internal] load build context
+#12 transferring context: 724B done
+#12 DONE 0.0s
+
+#13 [storage internal] load git source https://github.com/pulihapps-uii/pulih.git#frontend
+#13 ...
+
+#6 [frontend internal] load metadata for docker.io/library/php:8.4-fpm
+#6 DONE 3.5s
+
+#9 [frontend internal] load .dockerignore
+#9 transferring context: 103B done
+#9 DONE 0.0s
+
+#10 [frontend assets 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#10 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#10 DONE 0.0s
+
+#14 [frontend] FROM docker.io/library/composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646
+#14 resolve docker.io/library/composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646 0.0s done
+#14 CACHED
+
+#15 [frontend frontend  1/10] FROM docker.io/library/php:8.4-fpm@sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7
+#15 resolve docker.io/library/php:8.4-fpm@sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7 0.0s done
+#15 DONE 0.0s
+
+#16 [frontend internal] load build context
+#16 transferring context: 829.99kB 0.0s done
+#16 DONE 0.1s
+
+#17 [frontend frontend  2/10] RUN apt-get update && apt-get install -y nginx git unzip     && docker-php-ext-install pdo_mysql     && rm /etc/nginx/sites-enabled/default
+#17 0.677 Hit:1 http://deb.debian.org/debian trixie InRelease
+#17 0.697 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#17 0.760 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#17 0.798 Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+#17 ...
+
+#13 [frontend internal] load git source https://github.com/pulihapps-uii/pulih.git#frontend
+#13 0.944 a84c92d6c944ca278f57660bce673312753c479d	refs/heads/frontend
+#13 0.991 From https://github.com/pulihapps-uii/pulih
+#13 0.991  t [tag update]      frontend   -> frontend
+#13 0.992  + 78d8bec...a84c92d frontend   -> origin/frontend  (forced update)
+#13 0.995 a84c92d6c944ca278f57660bce673312753c479d
+#13 DONE 2.0s
+
+#18 [frontend assets 2/4] WORKDIR /fe
+#18 CACHED
+
+#19 [storage assets 3/4] COPY --from=frontend_src . .
+#19 DONE 0.1s
+
+#20 [storage assets 4/4] RUN npm install && npm run build
+#20 ...
+
+#17 [frontend frontend  2/10] RUN apt-get update && apt-get install -y nginx git unzip     && docker-php-ext-install pdo_mysql     && rm /etc/nginx/sites-enabled/default
+#17 8.943 Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+#17 8.971 Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [322 kB]
+#17 9.801 Fetched 10.0 MB in 9s (1087 kB/s)
+#17 9.801 Reading package lists...
+#17 10.22 Reading package lists...
+#17 10.63 Building dependency tree...
+#17 10.72 Reading state information...
+#17 10.84 The following additional packages will be installed:
+#17 10.84   git-man iproute2 less libbpf1 libcap2-bin libcbor0.10 libcurl3t64-gnutls
+#17 10.84   libedit2 libelf1t64 liberror-perl libexpat1 libfido2-1 libmnl0 libngtcp2-16
+#17 10.84   libngtcp2-crypto-gnutls8 libpam-cap libtirpc-common libtirpc3t64 libx11-6
+#17 10.84   libx11-data libxau6 libxcb1 libxdmcp6 libxext6 libxmuu1 libxtables12
+#17 10.84   nginx-common openssh-client xauth
+#17 10.84 Suggested packages:
+#17 10.84   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#17 10.84   git-svn python3:any fcgiwrap nginx-doc ssl-cert keychain libpam-ssh
+#17 10.84   monkeysphere ssh-askpass zip
+#17 10.94 The following NEW packages will be installed:
+#17 10.94   git git-man iproute2 less libbpf1 libcap2-bin libcbor0.10 libcurl3t64-gnutls
+#17 10.94   libedit2 libelf1t64 liberror-perl libexpat1 libfido2-1 libmnl0 libngtcp2-16
+#17 10.94   libngtcp2-crypto-gnutls8 libpam-cap libtirpc-common libtirpc3t64 libx11-6
+#17 10.94   libx11-data libxau6 libxcb1 libxdmcp6 libxext6 libxmuu1 libxtables12 nginx
+#17 10.94   nginx-common openssh-client unzip xauth
+#17 11.04 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+#17 11.04 Need to get 16.7 MB of archives.
+#17 11.04 After this operation, 75.5 MB of additional disk space will be used.
+#17 11.04 Get:1 http://deb.debian.org/debian trixie/main arm64 libexpat1 arm64 2.9.0-1~deb13u1 [114 kB]
+#17 11.17 Get:2 http://deb.debian.org/debian trixie/main arm64 libelf1t64 arm64 0.192-4 [189 kB]
+#17 11.26 Get:3 http://deb.debian.org/debian trixie/main arm64 libbpf1 arm64 1:1.5.0-3 [159 kB]
+#17 11.32 Get:4 http://deb.debian.org/debian trixie/main arm64 libmnl0 arm64 1.0.5-3 [11.9 kB]
+#17 11.33 Get:5 http://deb.debian.org/debian trixie/main arm64 libtirpc-common all 1.3.6+ds-1 [11.0 kB]
+#17 11.33 Get:6 http://deb.debian.org/debian trixie/main arm64 libtirpc3t64 arm64 1.3.6+ds-1 [79.1 kB]
+#17 11.36 Get:7 http://deb.debian.org/debian trixie/main arm64 libxtables12 arm64 1.8.11-2 [30.6 kB]
+#17 11.36 Get:8 http://deb.debian.org/debian trixie/main arm64 libcap2-bin arm64 1:2.75-10+deb13u1+b3 [35.6 kB]
+#17 11.38 Get:9 http://deb.debian.org/debian trixie/main arm64 iproute2 arm64 6.15.0-1 [1050 kB]
+#17 11.86 Get:10 http://deb.debian.org/debian trixie/main arm64 less arm64 668-1 [156 kB]
+#17 11.88 Get:11 http://deb.debian.org/debian trixie/main arm64 libedit2 arm64 3.1-20250104-1 [89.3 kB]
+#17 11.88 Get:12 http://deb.debian.org/debian trixie/main arm64 libcbor0.10 arm64 0.10.2-2 [27.4 kB]
+#17 11.88 Get:13 http://deb.debian.org/debian trixie/main arm64 libfido2-1 arm64 1.15.0-1+b1 [74.3 kB]
+#17 11.93 Get:14 http://deb.debian.org/debian trixie/main arm64 openssh-client arm64 1:10.0p1-7+deb13u4 [927 kB]
+#17 12.12 Get:15 http://deb.debian.org/debian trixie/main arm64 libngtcp2-16 arm64 1.11.0-1+deb13u1 [121 kB]
+#17 12.36 Get:16 http://deb.debian.org/debian trixie/main arm64 libngtcp2-crypto-gnutls8 arm64 1.11.0-1+deb13u1 [28.4 kB]
+#17 12.37 Get:17 http://deb.debian.org/debian trixie/main arm64 libcurl3t64-gnutls arm64 8.14.1-2+deb13u7 [354 kB]
+#17 12.40 Get:18 http://deb.debian.org/debian trixie/main arm64 liberror-perl all 0.17030-1 [26.9 kB]
+#17 12.40 Get:19 http://deb.debian.org/debian trixie/main arm64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#17 12.77 Get:20 http://deb.debian.org/debian trixie/main arm64 git arm64 1:2.47.3-0+deb13u1 [8666 kB]
+#17 ...
+
+#20 [storage assets 4/4] RUN npm install && npm run build
+#20 11.05 
+#20 11.05 added 19 packages, and audited 20 packages in 11s
+#20 11.05 
+#20 11.05 9 packages are looking for funding
+#20 11.05   run `npm fund` for details
+#20 11.05 
+#20 11.05 found 0 vulnerabilities
+#20 11.06 npm notice
+#20 11.06 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#20 11.06 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#20 11.06 npm notice To update run: npm install -g npm@12.2.3
+#20 11.06 npm notice
+#20 11.14 
+#20 11.14 > build
+#20 11.14 > vite build
+#20 11.14 
+#20 11.29 vite v6.4.6 building for production...
+#20 11.32 transforming...
+#20 11.71 ✓ 60 modules transformed.
+#20 11.77 rendering chunks...
+#20 11.78 computing gzip size...
+#20 11.79 public/build/manifest.json                            0.68 kB │ gzip:  0.22 kB
+#20 11.79 public/build/assets/bootstrap-icons-DJdhg9lH.woff2  134.01 kB
+#20 11.79 public/build/assets/bootstrap-icons-BHUGvtHM.woff   180.29 kB
+#20 11.79 public/build/assets/app-BlboqXh_.css                381.64 kB │ gzip: 55.21 kB
+#20 11.79 public/build/assets/app-CXRuh_nY.js                  91.25 kB │ gzip: 27.60 kB
+#20 11.79 ✓ built in 476ms
+#20 DONE 12.0s
+
+#21 [storage storage 2/5] COPY docker/nginx/storage.conf /etc/nginx/conf.d/default.conf
+#21 CACHED
+
+#22 [storage storage 3/5] COPY docker/icons /files/icons
+#22 CACHED
+
+#23 [storage storage 4/5] COPY --from=assets /fe/public/build/assets /files/build/assets
+#23 DONE 0.0s
+
+#24 [storage storage 5/5] RUN mkdir /files/storage && chown 33:33 /files/storage
+#24 DONE 0.2s
+
+#17 [frontend frontend  2/10] RUN apt-get update && apt-get install -y nginx git unzip     && docker-php-ext-install pdo_mysql     && rm /etc/nginx/sites-enabled/default
+#17 ...
+
+#25 [storage] exporting to image
+#25 exporting layers 0.0s done
+#25 exporting manifest sha256:c7c4c33317b0d9b9832ff224784bd1726ffbdd7e54b7e7d16047b47a0263a1f1 0.0s done
+#25 exporting config sha256:dccaa84f10617182c365cdfda12d8423ef2dcd288c2b9717068f4cd774271d1e done
+#25 exporting attestation manifest sha256:43be3d0ba3accb2284864c8eb1f4e70f4734b21d42ac8bf2bbf58d2de365a00a done
+#25 exporting manifest list sha256:3a76e800e603688fcab7bbca9a1b11b30be99b2365d6b8f9b1bb9e9d73c9b478 done
+#25 naming to docker.io/library/pulih-storage:latest done
+#25 unpacking to docker.io/library/pulih-storage:latest 0.0s done
+#25 DONE 0.1s
+
+#26 [storage] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#17 [frontend frontend  2/10] RUN apt-get update && apt-get install -y nginx git unzip     && docker-php-ext-install pdo_mysql     && rm /etc/nginx/sites-enabled/default
+#17 14.65 Get:21 http://deb.debian.org/debian trixie/main arm64 libpam-cap arm64 1:2.75-10+deb13u1+b3 [16.6 kB]
+#17 14.65 Get:22 http://deb.debian.org/debian trixie/main arm64 libxau6 arm64 1:1.0.11-1 [20.6 kB]
+#17 14.66 Get:23 http://deb.debian.org/debian trixie/main arm64 libxdmcp6 arm64 1:1.1.5-1 [27.8 kB]
+#17 14.69 Get:24 http://deb.debian.org/debian trixie/main arm64 libxcb1 arm64 1.17.0-2+b1 [143 kB]
+#17 14.71 Get:25 http://deb.debian.org/debian trixie/main arm64 libx11-data all 2:1.8.12-1 [343 kB]
+#17 14.79 Get:26 http://deb.debian.org/debian trixie/main arm64 libx11-6 arm64 2:1.8.12-1 [795 kB]
+#17 15.02 Get:27 http://deb.debian.org/debian trixie/main arm64 libxext6 arm64 2:1.3.4-1+b3 [49.2 kB]
+#17 15.02 Get:28 http://deb.debian.org/debian trixie/main arm64 libxmuu1 arm64 2:1.1.3-3+b4 [22.0 kB]
+#17 15.03 Get:29 http://deb.debian.org/debian-security trixie-security/main arm64 nginx-common all 1.26.3-3+deb13u12 [112 kB]
+#17 15.06 Get:30 http://deb.debian.org/debian-security trixie-security/main arm64 nginx arm64 1.26.3-3+deb13u12 [574 kB]
+#17 15.16 Get:31 http://deb.debian.org/debian trixie/main arm64 unzip arm64 6.0-29+deb13u1 [164 kB]
+#17 15.17 Get:32 http://deb.debian.org/debian trixie/main arm64 xauth arm64 1:1.1.2-1.1 [35.4 kB]
+#17 15.30 debconf: unable to initialize frontend: Dialog
+#17 15.30 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#17 15.30 debconf: falling back to frontend: Readline
+#17 15.31 debconf: unable to initialize frontend: Readline
+#17 15.31 debconf: (This frontend requires a controlling tty.)
+#17 15.31 debconf: falling back to frontend: Teletype
+#17 15.31 debconf: unable to initialize frontend: Teletype
+#17 15.31 debconf: (This frontend requires a controlling tty.)
+#17 15.31 debconf: falling back to frontend: Noninteractive
+#17 15.97 Preconfiguring packages ...
+#17 16.00 Fetched 16.7 MB in 4s (3953 kB/s)
+#17 16.02 Selecting previously unselected package libexpat1:arm64.
+#17 16.02 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14764 files and directories currently installed.)
+#17 16.04 Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_arm64.deb ...
+#17 16.05 Unpacking libexpat1:arm64 (2.9.0-1~deb13u1) ...
+#17 16.06 Selecting previously unselected package libelf1t64:arm64.
+#17 16.06 Preparing to unpack .../01-libelf1t64_0.192-4_arm64.deb ...
+#17 16.06 Unpacking libelf1t64:arm64 (0.192-4) ...
+#17 16.08 Selecting previously unselected package libbpf1:arm64.
+#17 16.08 Preparing to unpack .../02-libbpf1_1%3a1.5.0-3_arm64.deb ...
+#17 16.09 Unpacking libbpf1:arm64 (1:1.5.0-3) ...
+#17 16.10 Selecting previously unselected package libmnl0:arm64.
+#17 16.10 Preparing to unpack .../03-libmnl0_1.0.5-3_arm64.deb ...
+#17 16.10 Unpacking libmnl0:arm64 (1.0.5-3) ...
+#17 16.11 Selecting previously unselected package libtirpc-common.
+#17 16.11 Preparing to unpack .../04-libtirpc-common_1.3.6+ds-1_all.deb ...
+#17 16.12 Unpacking libtirpc-common (1.3.6+ds-1) ...
+#17 16.13 Selecting previously unselected package libtirpc3t64:arm64.
+#17 16.13 Preparing to unpack .../05-libtirpc3t64_1.3.6+ds-1_arm64.deb ...
+#17 16.13 Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3 to /lib/aarch64-linux-gnu/libtirpc.so.3.usr-is-merged by libtirpc3t64'
+#17 16.13 Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3.0.0 to /lib/aarch64-linux-gnu/libtirpc.so.3.0.0.usr-is-merged by libtirpc3t64'
+#17 16.13 Unpacking libtirpc3t64:arm64 (1.3.6+ds-1) ...
+#17 16.15 Selecting previously unselected package libxtables12:arm64.
+#17 16.15 Preparing to unpack .../06-libxtables12_1.8.11-2_arm64.deb ...
+#17 16.15 Unpacking libxtables12:arm64 (1.8.11-2) ...
+#17 16.16 Selecting previously unselected package libcap2-bin.
+#17 16.16 Preparing to unpack .../07-libcap2-bin_1%3a2.75-10+deb13u1+b3_arm64.deb ...
+#17 16.16 Unpacking libcap2-bin (1:2.75-10+deb13u1+b3) ...
+#17 16.18 Selecting previously unselected package iproute2.
+#17 16.18 Preparing to unpack .../08-iproute2_6.15.0-1_arm64.deb ...
+#17 16.20 Unpacking iproute2 (6.15.0-1) ...
+#17 16.26 Selecting previously unselected package less.
+#17 16.26 Preparing to unpack .../09-less_668-1_arm64.deb ...
+#17 16.26 Unpacking less (668-1) ...
+#17 16.28 Selecting previously unselected package libedit2:arm64.
+#17 16.28 Preparing to unpack .../10-libedit2_3.1-20250104-1_arm64.deb ...
+#17 16.28 Unpacking libedit2:arm64 (3.1-20250104-1) ...
+#17 16.29 Selecting previously unselected package libcbor0.10:arm64.
+#17 16.29 Preparing to unpack .../11-libcbor0.10_0.10.2-2_arm64.deb ...
+#17 16.29 Unpacking libcbor0.10:arm64 (0.10.2-2) ...
+#17 16.30 Selecting previously unselected package libfido2-1:arm64.
+#17 16.31 Preparing to unpack .../12-libfido2-1_1.15.0-1+b1_arm64.deb ...
+#17 16.31 Unpacking libfido2-1:arm64 (1.15.0-1+b1) ...
+#17 16.32 Selecting previously unselected package openssh-client.
+#17 16.32 Preparing to unpack .../13-openssh-client_1%3a10.0p1-7+deb13u4_arm64.deb ...
+#17 16.32 Unpacking openssh-client (1:10.0p1-7+deb13u4) ...
+#17 16.38 Selecting previously unselected package libngtcp2-16:arm64.
+#17 16.38 Preparing to unpack .../14-libngtcp2-16_1.11.0-1+deb13u1_arm64.deb ...
+#17 16.38 Unpacking libngtcp2-16:arm64 (1.11.0-1+deb13u1) ...
+#17 16.40 Selecting previously unselected package libngtcp2-crypto-gnutls8:arm64.
+#17 16.40 Preparing to unpack .../15-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_arm64.deb ...
+#17 16.40 Unpacking libngtcp2-crypto-gnutls8:arm64 (1.11.0-1+deb13u1) ...
+#17 16.41 Selecting previously unselected package libcurl3t64-gnutls:arm64.
+#17 16.41 Preparing to unpack .../16-libcurl3t64-gnutls_8.14.1-2+deb13u7_arm64.deb ...
+#17 16.41 Unpacking libcurl3t64-gnutls:arm64 (8.14.1-2+deb13u7) ...
+#17 16.44 Selecting previously unselected package liberror-perl.
+#17 16.44 Preparing to unpack .../17-liberror-perl_0.17030-1_all.deb ...
+#17 16.44 Unpacking liberror-perl (0.17030-1) ...
+#17 16.45 Selecting previously unselected package git-man.
+#17 16.45 Preparing to unpack .../18-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#17 16.45 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#17 16.52 Selecting previously unselected package git.
+#17 16.52 Preparing to unpack .../19-git_1%3a2.47.3-0+deb13u1_arm64.deb ...
+#17 16.53 Unpacking git (1:2.47.3-0+deb13u1) ...
+#17 16.85 Selecting previously unselected package libpam-cap:arm64.
+#17 16.85 Preparing to unpack .../20-libpam-cap_1%3a2.75-10+deb13u1+b3_arm64.deb ...
+#17 16.85 Unpacking libpam-cap:arm64 (1:2.75-10+deb13u1+b3) ...
+#17 16.86 Selecting previously unselected package libxau6:arm64.
+#17 16.86 Preparing to unpack .../21-libxau6_1%3a1.0.11-1_arm64.deb ...
+#17 16.86 Unpacking libxau6:arm64 (1:1.0.11-1) ...
+#17 16.87 Selecting previously unselected package libxdmcp6:arm64.
+#17 16.87 Preparing to unpack .../22-libxdmcp6_1%3a1.1.5-1_arm64.deb ...
+#17 16.87 Unpacking libxdmcp6:arm64 (1:1.1.5-1) ...
+#17 16.89 Selecting previously unselected package libxcb1:arm64.
+#17 16.89 Preparing to unpack .../23-libxcb1_1.17.0-2+b1_arm64.deb ...
+#17 16.89 Unpacking libxcb1:arm64 (1.17.0-2+b1) ...
+#17 16.90 Selecting previously unselected package libx11-data.
+#17 16.90 Preparing to unpack .../24-libx11-data_2%3a1.8.12-1_all.deb ...
+#17 16.90 Unpacking libx11-data (2:1.8.12-1) ...
+#17 16.94 Selecting previously unselected package libx11-6:arm64.
+#17 16.94 Preparing to unpack .../25-libx11-6_2%3a1.8.12-1_arm64.deb ...
+#17 16.94 Unpacking libx11-6:arm64 (2:1.8.12-1) ...
+#17 16.98 Selecting previously unselected package libxext6:arm64.
+#17 16.98 Preparing to unpack .../26-libxext6_2%3a1.3.4-1+b3_arm64.deb ...
+#17 16.99 Unpacking libxext6:arm64 (2:1.3.4-1+b3) ...
+#17 17.00 Selecting previously unselected package libxmuu1:arm64.
+#17 17.00 Preparing to unpack .../27-libxmuu1_2%3a1.1.3-3+b4_arm64.deb ...
+#17 17.00 Unpacking libxmuu1:arm64 (2:1.1.3-3+b4) ...
+#17 17.01 Selecting previously unselected package nginx-common.
+#17 17.01 Preparing to unpack .../28-nginx-common_1.26.3-3+deb13u12_all.deb ...
+#17 17.02 Unpacking nginx-common (1.26.3-3+deb13u12) ...
+#17 17.03 Selecting previously unselected package nginx.
+#17 17.04 Preparing to unpack .../29-nginx_1.26.3-3+deb13u12_arm64.deb ...
+#17 17.04 Unpacking nginx (1.26.3-3+deb13u12) ...
+#17 17.07 Selecting previously unselected package unzip.
+#17 17.07 Preparing to unpack .../30-unzip_6.0-29+deb13u1_arm64.deb ...
+#17 17.07 Unpacking unzip (6.0-29+deb13u1) ...
+#17 17.09 Selecting previously unselected package xauth.
+#17 17.09 Preparing to unpack .../31-xauth_1%3a1.1.2-1.1_arm64.deb ...
+#17 17.09 Unpacking xauth (1:1.1.2-1.1) ...
+#17 17.11 Setting up libexpat1:arm64 (2.9.0-1~deb13u1) ...
+#17 17.11 Setting up libxau6:arm64 (1:1.0.11-1) ...
+#17 17.11 Setting up libxdmcp6:arm64 (1:1.1.5-1) ...
+#17 17.11 Setting up libxcb1:arm64 (1.17.0-2+b1) ...
+#17 17.12 Setting up libcbor0.10:arm64 (0.10.2-2) ...
+#17 17.12 Setting up libtirpc-common (1.3.6+ds-1) ...
+#17 17.12 Setting up unzip (6.0-29+deb13u1) ...
+#17 17.13 Setting up libedit2:arm64 (3.1-20250104-1) ...
+#17 17.13 Setting up less (668-1) ...
+#17 17.14 Setting up nginx-common (1.26.3-3+deb13u12) ...
+#17 17.18 debconf: unable to initialize frontend: Dialog
+#17 17.18 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#17 17.18 debconf: falling back to frontend: Readline
+#17 17.19 debconf: unable to initialize frontend: Readline
+#17 17.19 debconf: (This frontend requires a controlling tty.)
+#17 17.19 debconf: falling back to frontend: Teletype
+#17 17.19 debconf: unable to initialize frontend: Teletype
+#17 17.19 debconf: (This frontend requires a controlling tty.)
+#17 17.19 debconf: falling back to frontend: Noninteractive
+#17 17.27 Setting up libelf1t64:arm64 (0.192-4) ...
+#17 17.27 Setting up libcap2-bin (1:2.75-10+deb13u1+b3) ...
+#17 17.28 Setting up liberror-perl (0.17030-1) ...
+#17 17.28 Setting up libx11-data (2:1.8.12-1) ...
+#17 17.28 Setting up libmnl0:arm64 (1.0.5-3) ...
+#17 17.29 Setting up libxtables12:arm64 (1.8.11-2) ...
+#17 17.29 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#17 17.30 Setting up libx11-6:arm64 (2:1.8.12-1) ...
+#17 17.30 Setting up libngtcp2-16:arm64 (1.11.0-1+deb13u1) ...
+#17 17.31 Setting up libfido2-1:arm64 (1.15.0-1+b1) ...
+#17 17.31 Setting up libpam-cap:arm64 (1:2.75-10+deb13u1+b3) ...
+#17 17.34 debconf: unable to initialize frontend: Dialog
+#17 17.34 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#17 17.34 debconf: falling back to frontend: Readline
+#17 17.35 debconf: unable to initialize frontend: Readline
+#17 17.35 debconf: (This frontend requires a controlling tty.)
+#17 17.35 debconf: falling back to frontend: Teletype
+#17 17.35 debconf: unable to initialize frontend: Teletype
+#17 17.35 debconf: (This frontend requires a controlling tty.)
+#17 17.35 debconf: falling back to frontend: Noninteractive
+#17 17.38 Setting up libxmuu1:arm64 (2:1.1.3-3+b4) ...
+#17 17.38 Setting up libbpf1:arm64 (1:1.5.0-3) ...
+#17 17.39 Setting up libngtcp2-crypto-gnutls8:arm64 (1.11.0-1+deb13u1) ...
+#17 17.40 Setting up libtirpc3t64:arm64 (1.3.6+ds-1) ...
+#17 17.40 Setting up iproute2 (6.15.0-1) ...
+#17 17.43 debconf: unable to initialize frontend: Dialog
+#17 17.43 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#17 17.43 debconf: falling back to frontend: Readline
+#17 17.44 debconf: unable to initialize frontend: Readline
+#17 17.44 debconf: (This frontend requires a controlling tty.)
+#17 17.44 debconf: falling back to frontend: Teletype
+#17 17.44 debconf: unable to initialize frontend: Teletype
+#17 17.44 debconf: (This frontend requires a controlling tty.)
+#17 17.44 debconf: falling back to frontend: Noninteractive
+#17 17.47 Setting up openssh-client (1:10.0p1-7+deb13u4) ...
+#17 17.58 Setting up libcurl3t64-gnutls:arm64 (8.14.1-2+deb13u7) ...
+#17 17.59 Setting up libxext6:arm64 (2:1.3.4-1+b3) ...
+#17 17.59 Setting up git (1:2.47.3-0+deb13u1) ...
+#17 17.60 Setting up xauth (1:1.1.2-1.1) ...
+#17 17.60 Setting up nginx (1.26.3-3+deb13u12) ...
+#17 17.61 invoke-rc.d: could not determine current runlevel
+#17 17.61 invoke-rc.d: policy-rc.d denied execution of start.
+#17 17.61 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#17 18.60 Configuring for:
+#17 18.60 PHP Version:             8.4
+#17 18.60 PHP Api Version:         20240924
+#17 18.60 Zend Module Api No:      20240924
+#17 18.60 Zend Extension Api No:   420240924
+#17 18.96 checking for grep that handles long lines and -e... /usr/bin/grep
+#17 18.96 checking for egrep... /usr/bin/grep -E
+#17 18.96 checking for a sed that does not truncate output... /usr/bin/sed
+#17 18.98 checking build system type... aarch64-unknown-linux-gnu
+#17 18.98 checking host system type... aarch64-unknown-linux-gnu
+#17 18.98 checking target system type... aarch64-unknown-linux-gnu
+#17 19.00 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#17 19.02 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#17 19.02 checking for gawk... no
+#17 19.02 checking for nawk... nawk
+#17 19.02 checking if nawk is broken... no
+#17 19.03 checking for pkg-config... /usr/bin/pkg-config
+#17 19.03 checking pkg-config is at least version 0.9.0... yes
+#17 19.03 checking for cc... cc
+#17 19.04 checking whether the C compiler works... yes
+#17 19.10 checking for C compiler default output file name... a.out
+#17 19.10 checking for suffix of executables... 
+#17 19.12 checking whether we are cross compiling... no
+#17 19.15 checking for suffix of object files... o
+#17 19.16 checking whether the compiler supports GNU C... yes
+#17 19.17 checking whether cc accepts -g... yes
+#17 19.18 checking for cc option to enable C11 features... none needed
+#17 19.21 checking how to run the C preprocessor... cc -E
+#17 19.25 checking for egrep -e... (cached) /usr/bin/grep -E
+#17 19.25 checking for icc... no
+#17 19.25 checking for suncc... no
+#17 19.26 checking for system library directory... lib
+#17 19.26 checking if compiler supports -Wl,-rpath,... yes
+#17 19.29 checking for PHP prefix... /usr/local
+#17 19.29 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#17 19.29 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#17 19.29 checking for PHP installed headers prefix... /usr/local/include/php
+#17 19.29 checking if debugging is enabled... no
+#17 19.30 checking if PHP is built with thread safety (ZTS)... no
+#17 19.31 
+#17 19.31 Configuring extension
+#17 19.31 checking for MySQL support for PDO... yes, shared
+#17 19.31 checking for MySQL Unix socket location... 
+#17 19.31 checking for PDO includes... /usr/local/include/php/ext
+#17 19.32 
+#17 19.32 Configuring libtool
+#17 19.32 checking for a sed that does not truncate output... /usr/bin/sed
+#17 19.32 checking for ld used by cc... /usr/bin/ld
+#17 19.32 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#17 19.32 checking for /usr/bin/ld option to reload object files... -r
+#17 19.32 checking for BSD-compatible nm... /usr/bin/nm -B
+#17 19.33 checking whether ln -s works... yes
+#17 19.33 checking how to recognize dependent libraries... pass_all
+#17 19.33 checking for stdio.h... yes
+#17 19.34 checking for stdlib.h... yes
+#17 19.35 checking for string.h... yes
+#17 19.37 checking for inttypes.h... yes
+#17 19.39 checking for stdint.h... yes
+#17 19.40 checking for strings.h... yes
+#17 19.42 checking for sys/stat.h... yes
+#17 19.44 checking for sys/types.h... yes
+#17 19.45 checking for unistd.h... yes
+#17 19.47 checking for dlfcn.h... yes
+#17 19.48 checking the maximum length of command line arguments... 1572864
+#17 19.48 checking command to parse /usr/bin/nm -B output from cc object... ok
+#17 19.52 checking for objdir... .libs
+#17 19.52 checking for ar... ar
+#17 19.52 checking for ranlib... ranlib
+#17 19.52 checking for strip... strip
+#17 19.55 checking if cc supports -fno-rtti -fno-exceptions... no
+#17 19.56 checking for cc option to produce PIC... -fPIC
+#17 19.56 checking if cc PIC flag -fPIC works... yes
+#17 19.57 checking if cc static flag -static works... yes
+#17 19.62 checking if cc supports -c -o file.o... yes
+#17 19.64 checking whether the cc linker (/usr/bin/ld) supports shared libraries... yes
+#17 19.64 checking whether -lc should be explicitly linked in... no
+#17 19.66 checking dynamic linker characteristics... GNU/Linux ld.so
+#17 19.67 checking how to hardcode library paths into programs... immediate
+#17 19.67 checking whether stripping libraries is possible... yes
+#17 19.67 checking if libtool supports shared libraries... yes
+#17 19.67 checking whether to build shared libraries... yes
+#17 19.67 checking whether to build static libraries... no
+#17 19.75 
+#17 19.75 creating libtool
+#17 19.76 appending configuration tag "CXX" to libtool
+#17 19.76 
+#17 19.76 Generating files
+#17 19.77 configure: creating build directories
+#17 19.78 configure: creating Makefile
+#17 19.78 configure: patching config.h.in
+#17 19.78 configure: creating ./config.status
+#17 19.81 config.status: creating config.h
+#17 19.83 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -o pdo_mysql.lo  -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo
+#17 19.87 mkdir .libs
+#17 19.88  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo  -fPIC -DPIC -o .libs/pdo_mysql.o
+#17 20.19 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -o mysql_driver.lo  -MMD -MF mysql_driver.dep -MT mysql_driver.lo
+#17 20.23  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -MMD -MF mysql_driver.dep -MT mysql_driver.lo  -fPIC -DPIC -o .libs/mysql_driver.o
+#17 20.60 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -o mysql_statement.lo  -MMD -MF mysql_statement.dep -MT mysql_statement.lo
+#17 20.65  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -MMD -MF mysql_statement.dep -MT mysql_statement.lo  -fPIC -DPIC -o .libs/mysql_statement.o
+#17 20.90 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -o mysql_sql_parser.lo  -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo
+#17 20.94  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo  -fPIC -DPIC -o .libs/mysql_sql_parser.o
+#17 21.16 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_mysql.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_mysql/modules  pdo_mysql.lo mysql_driver.lo mysql_statement.lo mysql_sql_parser.lo 
+#17 21.20 cc -shared  .libs/pdo_mysql.o .libs/mysql_driver.o .libs/mysql_statement.o .libs/mysql_sql_parser.o   -Wl,-O1 -Wl,-soname -Wl,pdo_mysql.so -o .libs/pdo_mysql.so
+#17 21.21 creating pdo_mysql.la
+#17 21.21 (cd .libs && rm -f pdo_mysql.la && ln -s ../pdo_mysql.la pdo_mysql.la)
+#17 21.21 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=install cp ./pdo_mysql.la /usr/src/php/ext/pdo_mysql/modules
+#17 21.23 cp ./.libs/pdo_mysql.so /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.so
+#17 21.23 cp ./.libs/pdo_mysql.lai /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.la
+#17 21.24 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_mysql/modules
+#17 21.24 ----------------------------------------------------------------------
+#17 21.24 Libraries have been installed in:
+#17 21.24    /usr/src/php/ext/pdo_mysql/modules
+#17 21.24 
+#17 21.24 If you ever happen to want to link against installed libraries
+#17 21.24 in a given directory, LIBDIR, you must either use libtool, and
+#17 21.24 specify the full pathname of the library, or use the `-LLIBDIR'
+#17 21.24 flag during linking and do at least one of the following:
+#17 21.24    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#17 21.24      during execution
+#17 21.24    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#17 21.24      during linking
+#17 21.24    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#17 21.24    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#17 21.24 
+#17 21.24 See any operating system documentation about shared libraries for
+#17 21.24 more information, such as the ld(1) and ld.so(8) manual pages.
+#17 21.24 ----------------------------------------------------------------------
+#17 21.24 
+#17 21.24 Build complete.
+#17 21.24 Don't forget to run 'make test'.
+#17 21.24 
+#17 21.27 + strip --strip-all modules/pdo_mysql.so
+#17 21.29 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#17 21.33 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#17 21.33 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#17 21.33 find . -name \*.la -o -name \*.a | xargs rm -f
+#17 21.33 find . -name \*.so | xargs rm -f
+#17 21.33 find . -name .libs -a -type d|xargs rm -rf
+#17 21.34 rm -f libphp.la      modules/* libs/*
+#17 21.34 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#17 21.34 rm -f ext/opcache/jit/ir/minilua
+#17 21.34 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#17 21.34 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#17 21.34 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#17 DONE 21.7s
+
+#27 [frontend frontend  3/10] COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+#27 DONE 0.1s
+
+#28 [frontend frontend  4/10] WORKDIR /var/www
+#28 DONE 0.0s
+
+#29 [frontend frontend  5/10] COPY . .
+#29 DONE 0.0s
+
+#30 [frontend frontend  6/10] COPY --from=frontend_src resources/views resources/views
+#30 DONE 0.0s
+
+#31 [frontend frontend  7/10] COPY --from=assets /fe/public/build public/build
+#31 DONE 0.0s
+
+#32 [frontend frontend  8/10] COPY docker/nginx/frontend.conf /etc/nginx/conf.d/default.conf
+#32 DONE 0.0s
+
+#33 [frontend frontend  9/10] RUN find resources/views -name '*.php' -exec perl -0pi -e     's{(brand-mark[^>]*>\s*)<svg.*?</svg>}{$1<img src="/icons/logo.svg" width="24" alt="Logo">}gs' {} +
+#33 DONE 0.1s
+
+#34 [frontend frontend 10/10] RUN composer install --no-dev --optimize-autoloader && chown -R www-data storage bootstrap/cache
+#34 0.189 Installing dependencies from lock file
+#34 0.193 Verifying lock file contents can be installed on current platform.
+#34 0.483 Package operations: 82 installs, 0 updates, 0 removals
+#34 0.486   - Downloading doctrine/inflector (2.1.1)
+#34 0.486   - Downloading doctrine/lexer (3.0.3)
+#34 0.487   - Downloading dragonmantank/cron-expression (v3.6.1)
+#34 0.487   - Downloading symfony/polyfill-mbstring (v1.44.1)
+#34 0.487   - Downloading symfony/polyfill-deepclone (v1.44.1)
+#34 0.488   - Downloading symfony/deprecation-contracts (v3.8.1)
+#34 0.488   - Downloading symfony/http-foundation (v8.2.2)
+#34 0.488   - Downloading fruitcake/php-cors (v1.4.0)
+#34 0.489   - Downloading guzzlehttp/promises (3.2.0)
+#34 0.489   - Downloading symfony/polyfill-php80 (v1.43.0)
+#34 0.489   - Downloading guzzlehttp/uri-template (v2.0.1)
+#34 0.489   - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+#34 0.490   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+#34 0.490   - Downloading symfony/polyfill-ctype (v1.37.0)
+#34 0.490   - Downloading symfony/string (v8.2.2)
+#34 0.490   - Downloading psr/container (2.0.2)
+#34 0.490   - Downloading symfony/service-contracts (v3.8.1)
+#34 0.491   - Downloading symfony/polyfill-php85 (v1.44.0)
+#34 0.491   - Downloading symfony/console (v8.2.2)
+#34 0.491   - Downloading laravel/prompts (v0.3.29)
+#34 0.492   - Downloading laravel/serializable-closure (v2.2.0)
+#34 0.492   - Downloading symfony/polyfill-php82 (v1.43.0)
+#34 0.492   - Downloading paragonie/constant_time_encoding (v3.1.5)
+#34 0.493   - Downloading phpseclib/phpseclib (4.0.4)
+#34 0.493   - Downloading psr/http-message (2.0)
+#34 0.493   - Downloading psr/http-factory (1.1.0)
+#34 0.493   - Downloading guzzlehttp/psr7 (3.6.2)
+#34 0.494   - Downloading psr/http-client (1.0.3)
+#34 0.494   - Downloading guzzlehttp/guzzle (8.8.0)
+#34 0.494   - Downloading league/oauth1-client (v1.12.0)
+#34 0.495   - Downloading voku/portable-ascii (2.1.1)
+#34 0.496   - Downloading phpoption/phpoption (1.10.0)
+#34 0.496   - Downloading graham-campbell/result-type (v1.2.0)
+#34 0.496   - Downloading vlucas/phpdotenv (v5.8.1)
+#34 0.497   - Downloading symfony/css-selector (v8.2.1)
+#34 0.497   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+#34 0.497   - Downloading symfony/var-dumper (v8.2.1)
+#34 0.497   - Downloading symfony/uid (v8.2.1)
+#34 0.497   - Downloading symfony/routing (v8.2.2)
+#34 0.498   - Downloading symfony/process (v8.2.2)
+#34 0.500   - Downloading symfony/polyfill-php86 (v1.44.1)
+#34 0.500   - Downloading symfony/polyfill-php84 (v1.43.0)
+#34 0.500   - Downloading symfony/polyfill-intl-idn (v1.43.0)
+#34 0.500   - Downloading symfony/mime (v8.2.2)
+#34 0.500   - Downloading psr/event-dispatcher (1.0.0)
+#34 0.500   - Downloading symfony/event-dispatcher-contracts (v3.8.1)
+#34 0.500   - Downloading symfony/event-dispatcher (v8.2.1)
+#34 0.500   - Downloading psr/log (3.0.2)
+#34 0.500   - Downloading egulias/email-validator (4.0.5)
+#34 0.500   - Downloading symfony/mailer (v8.2.2)
+#34 0.500   - Downloading symfony/error-handler (v8.2.2)
+#34 0.500   - Downloading symfony/http-kernel (v8.2.2)
+#34 0.500   - Downloading symfony/finder (v8.2.2)
+#34 0.501   - Downloading ramsey/collection (2.1.1)
+#34 0.501   - Downloading brick/math (1.0.0)
+#34 0.501   - Downloading ramsey/uuid (4.10.0)
+#34 0.502   - Downloading psr/simple-cache (3.0.0)
+#34 0.502   - Downloading nunomaduro/termwind (v2.4.1)
+#34 0.502   - Downloading symfony/translation-contracts (v3.8.1)
+#34 0.502   - Downloading symfony/translation (v8.2.2)
+#34 0.503   - Downloading symfony/polyfill-time (v1.42.0)
+#34 0.503   - Downloading psr/clock (1.0.0)
+#34 0.503   - Downloading symfony/clock (v8.2.0)
+#34 0.503   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+#34 0.504   - Downloading nesbot/carbon (3.15.2)
+#34 0.504   - Downloading monolog/monolog (3.14.0)
+#34 0.505   - Downloading league/uri-interfaces (7.10.1)
+#34 0.505   - Downloading league/uri (7.10.1)
+#34 0.505   - Downloading league/mime-type-detection (1.17.0)
+#34 0.505   - Downloading league/flysystem-local (3.35.3)
+#34 0.506   - Downloading league/flysystem (3.36.0)
+#34 0.506   - Downloading nette/utils (v4.1.6)
+#34 0.506   - Downloading nette/schema (v1.4.0)
+#34 0.507   - Downloading dflydev/dot-access-data (v3.0.3)
+#34 0.507   - Downloading league/config (v1.2.0)
+#34 0.507   - Downloading league/commonmark (2.10.13)
+#34 0.507   - Downloading laravel/framework (v13.47.0)
+#34 0.507   - Downloading firebase/php-jwt (v7.3.1)
+#34 0.508   - Downloading laravel/socialite (v5.33.0)
+#34 0.508   - Downloading nikic/php-parser (v5.10.0)
+#34 0.508   - Downloading psy/psysh (v0.12.24)
+#34 0.509   - Downloading laravel/tinker (v3.2.0)
+#34 0.514   0/82 [>---------------------------]   0%
+#34 1.166  10/82 [===>------------------------]  12%
+#34 1.929  17/82 [=====>----------------------]  20%
+#34 2.375  25/82 [========>-------------------]  30%
+#34 2.968  34/82 [===========>----------------]  41%
+#34 3.296  42/82 [==============>-------------]  51%
+#34 3.784  50/82 [=================>----------]  60%
+#34 4.167  58/82 [===================>--------]  70%
+#34 4.726  67/82 [======================>-----]  81%
+#34 5.208  74/82 [=========================>--]  90%
+#34 6.287  81/82 [===========================>]  98%
+#34 6.711  82/82 [============================] 100%
+#34 6.713   - Installing doctrine/inflector (2.1.1): Extracting archive
+#34 6.719   - Installing doctrine/lexer (3.0.3): Extracting archive
+#34 6.722   - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+#34 6.722   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+#34 6.723   - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+#34 6.724   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+#34 6.726   - Installing symfony/http-foundation (v8.2.2): Extracting archive
+#34 6.728   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+#34 6.730   - Installing guzzlehttp/promises (3.2.0): Extracting archive
+#34 6.731   - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+#34 6.734   - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+#34 6.734   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+#34 6.734   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+#34 6.734   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+#34 6.734   - Installing symfony/string (v8.2.2): Extracting archive
+#34 6.736   - Installing psr/container (2.0.2): Extracting archive
+#34 6.736   - Installing symfony/service-contracts (v3.8.1): Extracting archive
+#34 6.736   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+#34 6.736   - Installing symfony/console (v8.2.2): Extracting archive
+#34 6.737   - Installing laravel/prompts (v0.3.29): Extracting archive
+#34 6.737   - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+#34 6.737   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+#34 6.737   - Installing paragonie/constant_time_encoding (v3.1.5): Extracting archive
+#34 6.738   - Installing phpseclib/phpseclib (4.0.4): Extracting archive
+#34 6.738   - Installing psr/http-message (2.0): Extracting archive
+#34 6.738   - Installing psr/http-factory (1.1.0): Extracting archive
+#34 6.738   - Installing guzzlehttp/psr7 (3.6.2): Extracting archive
+#34 6.739   - Installing psr/http-client (1.0.3): Extracting archive
+#34 6.739   - Installing guzzlehttp/guzzle (8.8.0): Extracting archive
+#34 6.740   - Installing league/oauth1-client (v1.12.0): Extracting archive
+#34 6.740   - Installing voku/portable-ascii (2.1.1): Extracting archive
+#34 6.740   - Installing phpoption/phpoption (1.10.0): Extracting archive
+#34 6.740   - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+#34 6.740   - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+#34 6.740   - Installing symfony/css-selector (v8.2.1): Extracting archive
+#34 6.741   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+#34 6.741   - Installing symfony/var-dumper (v8.2.1): Extracting archive
+#34 6.741   - Installing symfony/uid (v8.2.1): Extracting archive
+#34 6.741   - Installing symfony/routing (v8.2.2): Extracting archive
+#34 6.741   - Installing symfony/process (v8.2.2): Extracting archive
+#34 6.742   - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
+#34 6.742   - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+#34 6.742   - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+#34 6.742   - Installing symfony/mime (v8.2.2): Extracting archive
+#34 6.743   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+#34 6.743   - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+#34 6.743   - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+#34 6.744   - Installing psr/log (3.0.2): Extracting archive
+#34 6.744   - Installing egulias/email-validator (4.0.5): Extracting archive
+#34 6.744   - Installing symfony/mailer (v8.2.2): Extracting archive
+#34 6.744   - Installing symfony/error-handler (v8.2.2): Extracting archive
+#34 6.745   - Installing symfony/http-kernel (v8.2.2): Extracting archive
+#34 6.750   - Installing symfony/finder (v8.2.2): Extracting archive
+#34 6.750   - Installing ramsey/collection (2.1.1): Extracting archive
+#34 6.750   - Installing brick/math (1.0.0): Extracting archive
+#34 6.750   - Installing ramsey/uuid (4.10.0): Extracting archive
+#34 6.750   - Installing psr/simple-cache (3.0.0): Extracting archive
+#34 6.750   - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+#34 6.750   - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+#34 6.750   - Installing symfony/translation (v8.2.2): Extracting archive
+#34 6.750   - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+#34 6.750   - Installing psr/clock (1.0.0): Extracting archive
+#34 6.750   - Installing symfony/clock (v8.2.0): Extracting archive
+#34 6.750   - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+#34 6.750   - Installing nesbot/carbon (3.15.2): Extracting archive
+#34 6.750   - Installing monolog/monolog (3.14.0): Extracting archive
+#34 6.751   - Installing league/uri-interfaces (7.10.1): Extracting archive
+#34 6.751   - Installing league/uri (7.10.1): Extracting archive
+#34 6.751   - Installing league/mime-type-detection (1.17.0): Extracting archive
+#34 6.752   - Installing league/flysystem-local (3.35.3): Extracting archive
+#34 6.752   - Installing league/flysystem (3.36.0): Extracting archive
+#34 6.752   - Installing nette/utils (v4.1.6): Extracting archive
+#34 6.753   - Installing nette/schema (v1.4.0): Extracting archive
+#34 6.753   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+#34 6.753   - Installing league/config (v1.2.0): Extracting archive
+#34 6.753   - Installing league/commonmark (2.10.13): Extracting archive
+#34 6.754   - Installing laravel/framework (v13.47.0): Extracting archive
+#34 6.754   - Installing firebase/php-jwt (v7.3.1): Extracting archive
+#34 6.754   - Installing laravel/socialite (v5.33.0): Extracting archive
+#34 6.755   - Installing nikic/php-parser (v5.10.0): Extracting archive
+#34 6.755   - Installing psy/psysh (v0.12.24): Extracting archive
+#34 6.756   - Installing laravel/tinker (v3.2.0): Extracting archive
+#34 6.761   0/82 [>---------------------------]   0%
+#34 6.874  46/82 [===============>------------]  56%
+#34 6.978  74/82 [=========================>--]  90%
+#34 7.115  82/82 [============================] 100%
+#34 7.571 Generating optimized autoload files
+#34 8.075 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#34 8.083 > @php artisan package:discover --ansi
+#34 8.171 
+#34 8.171   [37;44m INFO [39;49m Discovering packages.  
+#34 8.171 
+#34 8.173   laravel/socialite [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#34 8.173   laravel/tinker [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#34 8.173   nesbot/carbon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#34 8.173   nunomaduro/termwind [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#34 8.174 
+#34 8.177 56 packages you are using are looking for funding.
+#34 8.177 Use the `composer fund` command to find out more!
+#34 DONE 8.4s
+
+#35 [frontend] exporting to image
+#35 exporting layers
+#35 exporting layers 2.1s done
+#35 exporting manifest sha256:2c52b73ed7fa64d3a5cc521aee8735e463e5b8a7cc8088a6eea6c3eef0a3159d done
+#35 exporting config sha256:e74af717ed19bff7d4ed6ace1d0017fe7681e0b5bf2267f4bee192589ed8eaa7 done
+#35 exporting attestation manifest sha256:73479094949687772f62c16cc688b60e0ad9ee735c6e599f0317ef61a2dc256f done
+#35 exporting manifest list sha256:b076a194c1bc27b0c7e5d87712b519e1cf696f99e4b69ecffc71b781575b3ad9 done
+#35 naming to docker.io/library/pulih-frontend:latest done
+#35 unpacking to docker.io/library/pulih-frontend:latest
+#35 unpacking to docker.io/library/pulih-frontend:latest 1.1s done
+#35 DONE 3.2s
+
+#36 [frontend] resolving provenance for metadata file
+#36 DONE 0.0s
+ Image pulih-storage Built 
+ Image pulih-frontend Built 
+ Container pulih-db-1 Running 
+ Container pulih-tunnel-1 Running 
+ Container pulih-phpmyadmin-1 Running 
+ Container pulih-frontend-1 Recreate 
+ Container pulih-storage-1 Recreate 
+ Container pulih-storage-1 Recreated 
+ Container pulih-frontend-1 Recreated 
+ Container pulih-storage-1 Starting 
+ Container pulih-frontend-1 Starting 
+ Container pulih-storage-1 Started 
+ Container pulih-frontend-1 Started 

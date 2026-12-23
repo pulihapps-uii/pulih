@@ -1,0 +1,2354 @@
+diff --git a/resources/css/app.css b/resources/css/app.css
+index c8798f0..0d6f2e3 100644
+--- a/resources/css/app.css
++++ b/resources/css/app.css
+@@ -1,4 +1,4 @@
+-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
++@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+ @import 'bootstrap/dist/css/bootstrap.min.css';
+ @import 'bootstrap-icons/font/bootstrap-icons.css';
+ 
+@@ -9,60 +9,60 @@
+ 
+ :root {
+     /* Primary Blues */
+-    --pulih-primary: #2E6DA4;          /* Primary Brand / Active Button */
+-    --pulih-primary-rgb: 46, 109, 164;
+-    --pulih-primary-dark: #1C4B76;     /* Deep Navy / Links & Hero */
+-    --pulih-primary-dark-rgb: 28, 75, 118;
+-    --pulih-accent: #3B79B0;           /* Accent Blue */
+-    --pulih-primary-blue: #3B79B0;     /* Alias kompatibilitas */
+-    --pulih-supporting: #44749F;       /* Supporting Blue / Nested Panels */
++    --pulih-primary: #0D47A1;          /* Primary Brand / Active Button */
++    --pulih-primary-rgb: 13, 71, 161;
++    --pulih-primary-dark: #0D47A1;     /* Deep Navy / Links & Hero */
++    --pulih-primary-dark-rgb: 13, 71, 161;
++    --pulih-accent: #1976D2;           /* Accent Blue */
++    --pulih-primary-blue: #1976D2;     /* Alias kompatibilitas */
++    --pulih-supporting: #1565C0;       /* Supporting Blue / Nested Panels */
+ 
+     /* Solid brand surface tokens (tanpa gradient dekoratif berlebihan) */
+-    --pulih-gradient-primary: #2E6DA4;
+-    --pulih-gradient-primary-hover: #1C4B76;
+-    --pulih-hero-bg: #1C4B76;
+-    --pulih-hero-panel-bg: #44749F;
++    --pulih-gradient-primary: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%);
++    --pulih-gradient-primary-hover: linear-gradient(135deg, #0A3A86 0%, #1565C0 100%);
++    --pulih-hero-bg: #0D47A1;
++    --pulih-hero-panel-bg: #1565C0;
+ 
+     /* Neutrals & Surfaces */
+     --pulih-surface-card: #FFFFFF;     /* Base Surface / Cards */
+-    --pulih-bg-page: #EFF5FA;          /* Background / Nav Bar */
+-    --pulih-bg-page-alt: #E4EEF7;      /* Pill / Soft Surface */
++    --pulih-bg-page: #F6F9FC;          /* Background / Nav Bar */
++    --pulih-bg-page-alt: #E3EEFB;      /* Pill / Soft Surface */
+     --pulih-bg-gradient: none;
+-    --pulih-surface-list: #E4EEF7;     /* Pill Badges / Secondary List Surface */
+-    --pulih-pill-bg: #E4EEF7;
+-    --pulih-surface-header: #EFF5FA;
++    --pulih-surface-list: #E3EEFB;     /* Pill Badges / Secondary List Surface */
++    --pulih-pill-bg: #E3EEFB;
++    --pulih-surface-header: #F6F9FC;
+ 
+     /* Borders & Outlines */
+-    --pulih-border-subtle: #BFD4E6;    /* Borders & Outlines */
+-    --pulih-border-card: #BFD4E6;
+-    --pulih-focus-ring: rgba(46, 109, 164, 0.28);
++    --pulih-border-subtle: #C3D0DF;    /* Borders & Outlines */
++    --pulih-border-card: #C3D0DF;
++    --pulih-focus-ring: rgba(13, 71, 161, 0.28);
+ 
+     /* Typography Colors */
+-    --pulih-text-primary: #102334;     /* Headings / Titles */
+-    --pulih-text-secondary: #2E4459;   /* Body Copy / Secondary */
+-    --pulih-text-muted: #5A7288;       /* Placeholders / Captions */
++    --pulih-text-primary: #10233F;     /* Headings / Titles */
++    --pulih-text-secondary: #46566B;   /* Body Copy / Secondary */
++    --pulih-text-muted: #566579;       /* Placeholders / Captions */
+     --pulih-text-on-primary: #FFFFFF;
+ 
+     /* Pill & Accent Badges (selaras palet biru resmi) */
+-    --pulih-badge-indigo-bg: #E4EEF7;
+-    --pulih-badge-indigo-fg: #1C4B76;
+-    --pulih-badge-pink-bg: #E4EEF7;
+-    --pulih-badge-pink-fg: #2E6DA4;
++    --pulih-badge-indigo-bg: #E3EEFB;
++    --pulih-badge-indigo-fg: #0D47A1;
++    --pulih-badge-pink-bg: #E3EEFB;
++    --pulih-badge-pink-fg: #0D47A1;
+ 
+     /* Semantic Status — Success */
+-    --pulih-badge-success-bg: #E5F5E7;
+-    --pulih-badge-success-fg: #1E5631;
+-    --pulih-badge-success-border: #BFD4E6;
++    --pulih-badge-success-bg: #E4F4EB;
++    --pulih-badge-success-fg: #1B6E45;
++    --pulih-badge-success-border: #C3D0DF;
+ 
+     /* Semantic Status — Warning */
+-    --pulih-badge-warning-bg: #FFF3CC;
++    --pulih-badge-warning-bg: #FFF3D6;
+     --pulih-badge-warning-border: #DEC370;
+-    --pulih-badge-warning-fg: #523E00;
++    --pulih-badge-warning-fg: #805300;
+ 
+     /* Semantic Status — Danger & Error */
+-    --pulih-badge-danger-bg: #FBE8E7;
++    --pulih-badge-danger-bg: #FEECEB;
+     --pulih-badge-danger-primary: #D32F2F;
+-    --pulih-badge-danger-fg: #7A1C1C;
++    --pulih-badge-danger-fg: #B42318;
+     --pulih-badge-danger-border: #F8D7DA;
+ 
+     /* Radius System (Seragam & Profesional) */
+@@ -73,16 +73,16 @@
+     --pulih-radius-icon: 12px;
+     --pulih-radius-pill: 9999px;
+ 
+-    /* Soft Subtle Shadows (berbasis #102334 / #1C4B76) */
+-    --pulih-shadow-xs: 0 1px 3px rgba(16, 35, 52, 0.06);
+-    --pulih-shadow-header: 0 2px 10px rgba(16, 35, 52, 0.06);
+-    --pulih-shadow-card: 0 4px 14px rgba(16, 35, 52, 0.06);
+-    --pulih-shadow-card-hover: 0 10px 24px rgba(28, 75, 118, 0.12);
+-    --pulih-shadow-primary: 0 6px 18px rgba(28, 75, 118, 0.2);
++    /* Soft Subtle Shadows (berbasis #10233F / #0D47A1) */
++    --pulih-shadow-xs: 0 1px 3px rgba(16, 35, 63, 0.06);
++    --pulih-shadow-header: 0 2px 10px rgba(16, 35, 63, 0.06);
++    --pulih-shadow-card: 0 4px 14px rgba(16, 35, 63, 0.06);
++    --pulih-shadow-card-hover: 0 10px 24px rgba(13, 71, 161, 0.12);
++    --pulih-shadow-primary: 0 6px 18px rgba(13, 71, 161, 0.2);
+ 
+     /* Tipografi & Aksesibilitas Lintas Usia */
+-    --pulih-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+-    --pulih-font-readable: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
++    --pulih-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
++    --pulih-font-readable: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+     --pulih-font-size-base: 1rem; /* Minimal 16px */
+     --pulih-touch-min: 44px;      /* Target sentuh >= 44px */
+     --pulih-container-max: 1200px;
+@@ -491,7 +491,7 @@ p, li, label, input, select, textarea, button {
+     width: min(330px, 88vw) !important;
+     background-color: var(--pulih-surface-card);
+     border-right: 1px solid var(--pulih-border-subtle);
+-    box-shadow: 12px 0 32px rgba(16, 35, 52, 0.14);
++    box-shadow: 12px 0 32px rgba(16, 35, 63, 0.14);
+ }
+ 
+ .pulih-offcanvas .offcanvas-header {
+@@ -635,7 +635,7 @@ p, li, label, input, select, textarea, button {
+     box-shadow: var(--pulih-shadow-card);
+ }
+ 
+-/* Kartu Daftar Sekunder (#E4EEF7) */
++/* Kartu Daftar Sekunder (#E3EEFB) */
+ .pulih-card-list {
+     background-color: var(--pulih-surface-list);
+     border: 1px solid var(--pulih-border-subtle);
+@@ -650,7 +650,7 @@ a.pulih-card-list:hover,
+     transform: translateY(-2px);
+ }
+ 
+-/* Kartu Sorotan Deep Navy (#1C4B76) sesuai PULIH Design System */
++/* Kartu Sorotan Deep Navy (#0D47A1) sesuai PULIH Design System */
+ .pulih-card-gradient {
+     position: relative;
+     overflow: hidden;
+@@ -685,7 +685,7 @@ a.pulih-card-list:hover,
+     background: rgba(255, 255, 255, 0.05);
+ }
+ 
+-/* Badge Ikon & Pill Lembut (#E4EEF7 / #2E6DA4 / #1C4B76) */
++/* Badge Ikon & Pill Lembut (#E3EEFB / #0D47A1 / #0D47A1) */
+ .pulih-icon-badge {
+     display: inline-flex;
+     align-items: center;
+@@ -842,7 +842,7 @@ a.pulih-card-list:hover,
+ .pulih-modal-content {
+     border: 1px solid var(--pulih-border-subtle);
+     border-radius: var(--pulih-radius-card-lg);
+-    box-shadow: 0 20px 44px rgba(16, 35, 52, 0.16);
++    box-shadow: 0 20px 44px rgba(16, 35, 63, 0.16);
+     overflow: hidden;
+ }
+ 
+@@ -1219,7 +1219,7 @@ a.pulih-card-list:hover,
+ }
+ 
+ /* ==========================================================================
+-   Kartu Sorotan Jadwal Terdekat (Deep Navy #1C4B76)
++   Kartu Sorotan Jadwal Terdekat (Deep Navy #0D47A1)
+    - Mobile (< 768px): swipe horizontal rapi (atau 100% penuh bila 1 kartu)
+    - Tablet (>= 768px): Grid 2 kolom
+    - Desktop (>= 992px): Grid 2-3 kolom proporsional sesuai jumlah kartu
+@@ -1468,7 +1468,7 @@ a.pulih-card-list:hover,
+ }
+ 
+ /* ==========================================================================
+-   Daftar Riwayat & Jadwal Terbaru (Kartu Lembut #E4EEF7 / #FFFFFF)
++   Daftar Riwayat & Jadwal Terbaru (Kartu Lembut #E3EEFB / #FFFFFF)
+    ========================================================================== */
+ 
+ .pulih-activity-item {
+@@ -1672,7 +1672,7 @@ a.pulih-card-list:hover,
+     border-color: var(--pulih-primary);
+ }
+ 
+-/* Strip Kalender Mingguan Deep Navy (#1C4B76) */
++/* Strip Kalender Mingguan Deep Navy (#0D47A1) */
+ .pulih-week-strip {
+     display: grid;
+     grid-template-columns: repeat(7, minmax(0, 1fr));
+@@ -1718,7 +1718,7 @@ a.pulih-card-list:hover,
+ .pulih-week-day.is-active {
+     background-color: #FFFFFF;
+     color: var(--pulih-primary-dark);
+-    box-shadow: 0 8px 18px rgba(16, 35, 52, 0.22);
++    box-shadow: 0 8px 18px rgba(16, 35, 63, 0.22);
+     transform: translateY(-2px);
+ }
+ 
+@@ -1766,7 +1766,7 @@ a.pulih-card-list:hover,
+ 
+ .pulih-week-day.is-active .pulih-week-dot.is-visible {
+     background-color: var(--pulih-primary);
+-    box-shadow: 0 0 0 2px rgba(46, 109, 164, 0.22);
++    box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.22);
+ }
+ 
+ .pulih-calendar-legend {
+@@ -2257,7 +2257,7 @@ a.pulih-card-list:hover,
+     padding: 1.35rem 1.15rem;
+     background-color: var(--pulih-surface-card);
+     border-right: 1px solid var(--pulih-border-subtle);
+-    box-shadow: 2px 0 14px rgba(16, 35, 52, 0.04);
++    box-shadow: 2px 0 14px rgba(16, 35, 63, 0.04);
+     z-index: 1025;
+ }
+ 
+@@ -2817,8 +2817,8 @@ a.pulih-card-list:hover,
+ 
+ /* ==========================================================================
+    WEBSITE PUBLIK UPTD PUSKESMAS SUKAMAJU — UI COMPONENT SYSTEM
+-   Mengikuti 100% PULIH Design System (#2E6DA4, #1C4B76, #3B79B0, #44749F,
+-   #FFFFFF, #EFF5FA, #E4EEF7, #BFD4E6, #102334, #2E4459, #5A7288)
++   Mengikuti 100% PULIH Design System (#0D47A1, #0D47A1, #1976D2, #1565C0,
++   #FFFFFF, #F6F9FC, #E3EEFB, #C3D0DF, #10233F, #46566B, #566579)
+    ========================================================================== */
+ 
+ .pk-body {
+@@ -2921,7 +2921,7 @@ a.pulih-card-list:hover,
+     color: #FFFFFF;
+ }
+ 
+-/* Hero Section (Deep Navy #1C4B76 + Nested Supporting Blue #44749F) */
++/* Hero Section (Deep Navy #0D47A1 + Nested Supporting Blue #1565C0) */
+ .pk-hero {
+     background-color: var(--pulih-hero-bg);
+     color: #FFFFFF;
+@@ -3036,7 +3036,7 @@ a.pulih-card-list:hover,
+     gap: 0.85rem;
+     padding: 0.9rem 1rem;
+     border-radius: var(--pulih-radius-card-sm);
+-    background-color: rgba(28, 75, 118, 0.45);
++    background-color: rgba(13, 71, 161, 0.45);
+     border: 1px solid rgba(255, 255, 255, 0.16);
+ }
+ 
+@@ -3522,3 +3522,125 @@ a.pulih-card-list:hover,
+ .pk-is-hidden {
+     display: none !important;
+ }
++
++/* ==========================================================================
++   Penyesuaian mengikuti desain Figma "PULIH - Draft Web"
++   Latar netral, biru sebagai warna utama, cyan hanya untuk aksen ikon.
++   ========================================================================== */
++
++:root {
++    --pulih-aksen-lembut: #E0F7FA;
++    --pulih-aksen-ikon: #00ACC1;
++    --pulih-surface-list: #F3F7FB;
++    --pulih-surface-header: #FFFFFF;
++    --pulih-border-card: transparent;
++    --pulih-shadow-card: 0 4px 16px rgba(16, 35, 63, 0.06);
++    --pulih-radius-control: 12px;
++}
++
++.pulih-topbar { border-bottom: 0; }
++
++/* Navigasi: pil biru lembut untuk halaman aktif */
++.pulih-desktop-nav { background: transparent; border: 0; }
++.pulih-nav-link i { display: none; }
++.pulih-nav-link.is-active,
++.pulih-nav-link.is-active:hover {
++    background-color: var(--pulih-badge-indigo-bg);
++    color: var(--pulih-primary);
++    box-shadow: none;
++    font-weight: 700;
++}
++.pulih-admin-sidebar { width: 264px; border-right: 0; background: #FFFFFF; }
++.pulih-admin-nav-item { border-radius: 12px; }
++.pulih-admin-nav-item.is-active,
++.pulih-admin-nav-item.is-active:hover {
++    background-color: var(--pulih-badge-indigo-bg);
++    color: var(--pulih-primary);
++    box-shadow: none;
++    font-weight: 700;
++}
++
++.btn-pulih-primary { background: var(--pulih-gradient-primary); border-color: transparent; border-radius: var(--pulih-radius-control); }
++.btn-pulih-primary:hover { background: var(--pulih-gradient-primary-hover); }
++
++.pulih-form-control { border-color: #C3D0DF; }
++
++/* Kartu gradien dan strip kalender */
++.pulih-card-gradient,
++.pulih-week-strip { background: var(--pulih-gradient-primary); border: 0; }
++.pulih-card-gradient::before,
++.pulih-card-gradient::after { display: none; }
++
++.pulih-page-title { font-size: clamp(1.75rem, 3vw, 2rem); font-weight: 800; }
++
++/* ---------- Login pasien: panel gradien di kiri, form di kanan ---------- */
++.pulih-login { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
++.pulih-login-hero { display: none; }
++.pulih-login-main { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem 1.25rem; }
++.pulih-login-form { width: 100%; max-width: 420px; }
++.pulih-login-form .pulih-brand { margin-bottom: 1.5rem; }
++@media (min-width: 992px) {
++    .pulih-login { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); }
++    .pulih-login-hero {
++        display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
++        margin: 1.5rem; padding: 3.5rem; border-radius: 24px;
++        background: var(--pulih-gradient-primary); color: #FFFFFF;
++    }
++    .pulih-login-hero h2 { color: #FFFFFF; font-size: 2.25rem; font-weight: 800; }
++    .pulih-login-hero-brand { font-size: 1.5rem; font-weight: 800; }
++    .pulih-login-form .pulih-brand { display: none; }
++}
++.pulih-login-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; text-align: center; }
++.pulih-login-week span { padding: .75rem 0; border-radius: 999px; font-size: .875rem; }
++.pulih-login-week b { display: block; font-size: 1.125rem; }
++.pulih-login-week .is-today { background: #FFFFFF; color: var(--pulih-primary); }
++
++/* ---------- Beranda pasien ---------- */
++.pulih-next-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
++@media (min-width: 992px) { .pulih-next-grid.has-side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
++.pulih-next-card { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; color: #FFFFFF; }
++@media (min-width: 576px) { .pulih-next-card { flex-direction: row; align-items: center; } }
++.pulih-next-date {
++    flex-shrink: 0; min-width: 140px; padding: 1rem; border-radius: 16px; text-align: center;
++    background: #FFFFFF; color: var(--pulih-text-primary);
++}
++.pulih-next-date strong { display: block; font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--pulih-primary); }
++.pulih-next-card h3 { color: #FFFFFF; font-size: 1.625rem; font-weight: 800; }
++.pulih-next-card .btn-next { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 12px; background: #FFFFFF; color: var(--pulih-primary); font-weight: 700; text-decoration: none; }
++.pulih-side-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.25rem; text-decoration: none; color: var(--pulih-text-primary); }
++.pulih-side-meta { padding: .75rem 1rem; border-radius: 12px; background: var(--pulih-surface-list); }
++.pulih-tile { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--pulih-badge-indigo-bg); color: var(--pulih-primary); font-size: 1.25rem; }
++.pulih-tile--aksen { background: var(--pulih-aksen-lembut); color: var(--pulih-aksen-ikon); }
++.pulih-history-row { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #FFFFFF; border-radius: 16px; box-shadow: var(--pulih-shadow-card); color: var(--pulih-text-primary); text-decoration: none; }
++
++/* ---------- Kalender bulan penuh ---------- */
++.pulih-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; text-align: center; }
++.pulih-month-grid > * { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; text-decoration: none; color: var(--pulih-text-primary); }
++.pulih-month-grid .is-head { min-height: 28px; font-size: .8125rem; color: var(--pulih-text-muted); }
++.pulih-month-grid .has-schedule { background: var(--pulih-badge-indigo-bg); color: var(--pulih-primary); font-weight: 800; }
++.pulih-month-grid .is-selected { background: var(--pulih-primary); color: #FFFFFF; font-weight: 800; }
++
++/* ---------- Admin ---------- */
++.pulih-admin-table thead th { background: var(--pulih-surface-list); }
++.pulih-admin-table .btn-pulih-soft,
++.pulih-table-btn { white-space: nowrap; }
++.modal .modal-content { border: 0; border-radius: 20px; }
++.btn-pulih-danger { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid #B42318; border-radius: 12px; background: #FFFFFF; color: #B42318; font-weight: 700; }
++.btn-pulih-danger:hover { background: #FEECEB; }
++
++/* Tanggal hari ini tidak perlu bar terpisah di panel admin */
++.pulih-admin-desktop-header { display: none !important; }
++.pulih-filter-pill { text-decoration: none; }
++
++.pulih-admin-nav-item.is-active i,
++.pulih-admin-nav-item.is-active .bi { color: var(--pulih-primary); }
++
++/* Di layar kecil tiap baris tabel admin menjadi kartu, agar tombol aksi tidak tersembunyi */
++@media (max-width: 767.98px) {
++    .pulih-stack thead { display: none; }
++    .pulih-stack, .pulih-stack tbody, .pulih-stack tr, .pulih-stack td { display: block; width: 100%; }
++    .pulih-stack tr { padding: .75rem 0; border-bottom: 1px solid var(--pulih-border); }
++    .pulih-stack td { border: 0; padding: .25rem 1rem; white-space: normal !important; }
++    .pulih-stack td[data-label]::before { content: attr(data-label) ": "; font-size: .8125rem; color: var(--pulih-text-muted); }
++    .pulih-stack td .d-flex { flex-wrap: wrap; }
++}
+diff --git a/resources/js/app.js b/resources/js/app.js
+index 0d76dbe..ab0680e 100644
+--- a/resources/js/app.js
++++ b/resources/js/app.js
+@@ -3,6 +3,20 @@ import * as bootstrap from 'bootstrap';
+ window.bootstrap = bootstrap;
+ 
+ document.addEventListener('DOMContentLoaded', () => {
++    // Dialog admin: buka lagi bila validasi gagal, dan minta konfirmasi sebelum aksi yang berdampak.
++    // Konfirmasi didaftarkan paling awal agar bisa menghentikan penanda "sedang diproses".
++    document.querySelectorAll('[data-pulih-confirm]').forEach((form) => {
++        form.addEventListener('submit', (event) => {
++            if (!window.confirm(form.getAttribute('data-pulih-confirm'))) {
++                event.preventDefault();
++                event.stopImmediatePropagation();
++            }
++        });
++    });
++    document.querySelectorAll('.modal[data-pulih-open]').forEach((el) => {
++        bootstrap.Modal.getOrCreateInstance(el).show();
++    });
++
+     // Initialize optional Bootstrap tooltips across portal views
+     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+         bootstrap.Tooltip.getOrCreateInstance(el);
+diff --git a/resources/views/admin/patients/_fields.blade.php b/resources/views/admin/patients/_fields.blade.php
+new file mode 100644
+index 0000000..b11989c
+--- /dev/null
++++ b/resources/views/admin/patients/_fields.blade.php
+@@ -0,0 +1,41 @@
++{{-- Isian data pasien, dipakai dialog Daftarkan dan Ubah. $p: pasien (null = baru), $key: penanda form --}}
++@php
++    $isThis = old('_form') === $key;
++    $value = static fn (string $field, $default = '') => $isThis ? old($field) : $default;
++    $fields = [
++        ['nama_lengkap', 'Nama Lengkap', 'text', 'col-12', $p?->nama_lengkap, 'Sesuai KTP'],
++        ['tanggal_lahir', 'Tanggal Lahir', 'date', 'col-sm-6', $p?->tanggal_lahir?->format('Y-m-d'), ''],
++        ['nik', 'NIK (16 angka)', 'text', 'col-sm-6', $p?->nik, '16 angka NIK'],
++        ['email', 'Email', 'email', 'col-sm-6', $p?->email, 'pasien@contoh.com'],
++        ['no_hp', 'No. HP', 'tel', 'col-sm-6', $p?->no_hp, '0812xxxxxxxx'],
++    ];
++@endphp
++<input type="hidden" name="_form" value="{{ $key }}">
++<div class="row g-3">
++    @foreach ($fields as [$field, $label, $type, $width, $current, $placeholder])
++        <div class="col-12 {{ $width }}">
++            <label for="{{ $key }}_{{ $field }}" class="form-label pulih-field-label">{{ $label }}</label>
++            <input type="{{ $type }}" id="{{ $key }}_{{ $field }}" name="{{ $field }}" value="{{ $value($field, $current) }}"
++                class="form-control pulih-form-control {{ $isThis && $errors->has($field) ? 'is-invalid' : '' }}"
++                placeholder="{{ $placeholder }}" required
++                @if ($type === 'date') max="{{ now()->toDateString() }}" @endif
++                @if ($field === 'nik') inputmode="numeric" maxlength="16" data-pulih-numeric-only @endif>
++            @if ($isThis && $errors->has($field))
++                <div class="pulih-field-error mt-1">{{ $errors->first($field) }}</div>
++            @endif
++        </div>
++    @endforeach
++    <div class="col-12">
++        <label for="{{ $key }}_alamat" class="form-label pulih-field-label">Alamat</label>
++        <textarea id="{{ $key }}_alamat" name="alamat" rows="2" required
++            class="form-control pulih-form-control {{ $isThis && $errors->has('alamat') ? 'is-invalid' : '' }}">{{ $value('alamat', $p?->alamat) }}</textarea>
++        @if ($isThis && $errors->has('alamat'))
++            <div class="pulih-field-error mt-1">{{ $errors->first('alamat') }}</div>
++        @endif
++    </div>
++    <div class="col-12">
++        <label for="{{ $key }}_catatan_admin" class="form-label pulih-field-label">Catatan Administrasi <span class="fw-normal">(opsional)</span></label>
++        <textarea id="{{ $key }}_catatan_admin" name="catatan_admin" rows="2" class="form-control pulih-form-control">{{ $value('catatan_admin', $p?->catatan_admin) }}</textarea>
++        <div class="pulih-field-hint mt-1">Hanya terlihat oleh petugas.</div>
++    </div>
++</div>
+diff --git a/resources/views/admin/patients/index.blade.php b/resources/views/admin/patients/index.blade.php
+index 492a35f..ad95728 100644
+--- a/resources/views/admin/patients/index.blade.php
++++ b/resources/views/admin/patients/index.blade.php
+@@ -1,404 +1,128 @@
+ @extends('layouts.admin')
+ 
+-@section('title', 'Data & Registrasi Awal Pasien')
+-
+-@php
+-    use Illuminate\Contracts\Pagination\Paginator as PaginatorContract;
+-    use Illuminate\Support\Carbon;
+-    use Illuminate\Support\Facades\Route;
+-    use Illuminate\Support\Str;
+-
+-    $patientsIndexUrl = Route::has('admin.patients.index') ? route('admin.patients.index') : url('/admin/patients');
+-    $patientsStoreUrl = Route::has('admin.patients.store') ? route('admin.patients.store') : url('/admin/patients');
+-    $schedulesIndexUrl = Route::has('admin.schedules.index') ? route('admin.schedules.index') : url('/admin/schedules');
+-    $remindersIndexUrl = Route::has('admin.reminders.index') ? route('admin.reminders.index') : url('/admin/reminders');
+-
+-    $searchQuery = trim((string) ($search ?? request()->query('search', '')));
+-
+-    $rawPatients = $patients ?? collect();
+-    $isPaginated = $rawPatients instanceof PaginatorContract;
+-
+-    if ($isPaginated) {
+-        $patientItems = $rawPatients;
+-        $totalPatientsCount = method_exists($rawPatients, 'total') ? $rawPatients->total() : count($rawPatients);
+-    } else {
+-        $patientCollection = collect($rawPatients);
+-        if (! isset($search) && $searchQuery !== '') {
+-            $needle = Str::lower($searchQuery);
+-            $patientCollection = $patientCollection->filter(static function ($p) use ($needle): bool {
+-                $haystack = Str::lower(implode(' ', [
+-                    (string) ($p->nama_lengkap ?? ''),
+-                    (string) ($p->nik ?? ''),
+-                    (string) ($p->email ?? ''),
+-                    (string) ($p->no_hp ?? ''),
+-                ]));
+-
+-                return str_contains($haystack, $needle);
+-            })->values();
+-        }
+-        $patientItems = $patientCollection;
+-        $totalPatientsCount = $patientCollection->count();
+-    }
+-
+-    $formatBirthDate = static function ($value): string {
+-        if (empty($value)) {
+-            return '-';
+-        }
+-        try {
+-            $c = $value instanceof \DateTimeInterface ? Carbon::instance($value)->copy() : Carbon::parse((string) $value);
+-
+-            return $c->locale('id')->translatedFormat('d F Y');
+-        } catch (\Throwable) {
+-            return (string) $value;
+-        }
+-    };
+-@endphp
++@section('title', 'Data Pasien')
+ 
+ @section('content')
+-    {{-- Header Halaman --}}
+-    <section class="mb-4" aria-labelledby="patientsPageHeading">
+-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+-            <div>
+-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
+-                    <i class="bi bi-person-vcard-fill" aria-hidden="true"></i>
+-                    <span>Registrasi &amp; Direktori Pasien PTM</span>
+-                </span>
+-                <h1 id="patientsPageHeading" class="pulih-page-title mb-1">Data &amp; Registrasi Awal Pasien</h1>
+-                <p class="pulih-text-secondary mb-0">
+-                    Catat data pasien saat kunjungan kontrol awal. Pasien tidak perlu mendaftar mandiri.
+-                </p>
+-            </div>
+-
+-            <span class="pulih-pill-badge pulih-badge-success pulih-font-readable">
+-                <i class="bi bi-people-fill" aria-hidden="true"></i>
+-                <span>{{ $totalPatientsCount }} Pasien Terdaftar</span>
+-            </span>
++    <section class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
++        <div>
++            <h1 class="pulih-page-title mb-1">Data Pasien</h1>
++            <p class="pulih-text-secondary mb-0">{{ $patients->total() }} pasien {{ $search !== '' ? 'ditemukan' : 'terdaftar' }}</p>
+         </div>
++        <button type="button" class="btn-pulih-primary" data-bs-toggle="modal" data-bs-target="#patientNew">
++            <i class="bi bi-person-plus" aria-hidden="true"></i><span>Daftarkan Pasien</span>
++        </button>
+     </section>
+ 
+-    <div class="row g-4 align-items-start">
+-        {{-- ==================================================================
+-             1. FORM INPUT REGISTRASI AWAL PASIEN (AUTO-CREATE AKUN ACTIVE)
+-             ================================================================== --}}
+-        <div class="col-12 col-xl-5">
+-            <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="registerPatientFormHeading">
+-                <div class="pulih-admin-panel-header flex-column align-items-start gap-2">
+-                    <div class="d-flex flex-wrap align-items-center justify-content-between w-100 gap-2">
+-                        <h2 id="registerPatientFormHeading" class="h5 fw-bold mb-0">
+-                            Formulir Registrasi Awal Pasien
+-                        </h2>
+-                    </div>
++    <form method="GET" action="{{ route('admin.patients.index') }}" role="search" class="d-flex gap-2 mb-3" style="max-width: 440px">
++        <input type="search" name="search" value="{{ $search }}" class="form-control pulih-form-control"
++            placeholder="Cari nama, NIK, atau email" aria-label="Cari data pasien">
++        <button type="submit" class="btn-pulih-soft">Cari</button>
++    </form>
++
++    <div class="pulih-card overflow-hidden">
++        @if ($patients->isEmpty())
++            <p class="text-center p-5 mb-0">
++                {{ $search !== '' ? 'Tidak ada pasien yang cocok dengan "'.$search.'".' : 'Belum ada pasien terdaftar.' }}
++            </p>
++        @else
++            <div class="table-responsive">
++                <table class="table pulih-admin-table pulih-stack align-middle mb-0">
++                    <thead>
++                        <tr><th>Nama</th><th>NIK</th><th>Kontak</th><th>Kontrol berikutnya</th><th>Akun</th><th>Aksi</th></tr>
++                    </thead>
++                    <tbody>
++                        @foreach ($patients as $patient)
++                            @php
++                                $next = $patient->controlSchedules->first();
++                                $active = $patient->account?->status === 'active';
++                            @endphp
++                            <tr>
++                                <td>
++                                    <div class="fw-bold pulih-text-primary">{{ $patient->nama_lengkap }}</div>
++                                    <div class="small">{{ $patient->tanggal_lahir?->locale('id')->translatedFormat('j M Y') }}</div>
++                                </td>
++                                <td data-label="NIK" class="text-nowrap" title="NIK lengkap ada di form Ubah">&bull;&bull;&bull;&bull; {{ substr($patient->nik, -4) }}</td>
++                                <td>
++                                    <div class="text-break">{{ $patient->email }}</div>
++                                    <div class="small">{{ $patient->no_hp }}</div>
++                                </td>
++                                <td data-label="Kontrol berikutnya" class="text-nowrap">
++                                    @if ($next)
++                                        <div>{{ $next->tanggal_kontrol->locale('id')->translatedFormat('D, j M Y') }}</div>
++                                        <div class="small">{{ $next->waktu_kontrol }} WIB</div>
++                                    @else
++                                        Belum ada
++                                    @endif
++                                </td>
++                                <td><span class="pulih-status-chip {{ $active ? 'pulih-badge-success' : 'pulih-badge-danger' }}">{{ $active ? 'Aktif' : 'Nonaktif' }}</span></td>
++                                <td>
++                                    <div class="d-flex gap-2">
++                                        <button type="button" class="pulih-table-btn" data-bs-toggle="modal" data-bs-target="#patient{{ $patient->id }}">Ubah</button>
++                                        <a class="pulih-table-btn" href="{{ route('admin.schedules.index', ['id_pasien' => $patient->id]) }}">Jadwal</a>
++                                        <a class="pulih-table-btn" href="{{ route('admin.reminders.index', ['id_pasien' => $patient->id]) }}">Email</a>
++                                    </div>
++                                </td>
++                            </tr>
++                        @endforeach
++                    </tbody>
++                </table>
++            </div>
++            @if ($patients->hasPages())
++                <div class="p-3 border-top">{{ $patients->links() }}</div>
++            @endif
++        @endif
++    </div>
+ 
+-                    {{-- Badge Informasi Wajib Sesuai BR-02 & FE-4 --}}
+-                    <div class="pulih-auto-account-badge">
+-                        <i class="bi bi-stars flex-shrink-0" aria-hidden="true"></i>
+-                        <span>Akun pasien otomatis dibuat &amp; aktif setelah disimpan</span>
+-                    </div>
++    {{-- Dialog daftar pasien baru --}}
++    <div class="modal fade" id="patientNew" tabindex="-1" aria-labelledby="patientNewTitle" aria-hidden="true" @if (old('_form') === 'new') data-pulih-open @endif>
++        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
++            <form method="POST" action="{{ route('admin.patients.store') }}" class="modal-content" data-pulih-admin-form novalidate>
++                @csrf
++                <div class="modal-header">
++                    <h2 class="modal-title h5" id="patientNewTitle">Daftarkan Pasien</h2>
++                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                 </div>
+-
+-                <div class="p-3 p-sm-4">
+-                    @if ($errors->any())
+-                        <div class="pulih-alert pulih-alert--danger mb-3" role="alert">
+-                            <span class="pulih-icon-badge pulih-badge-danger pulih-icon-badge--sm" aria-hidden="true">
+-                                <i class="bi bi-exclamation-circle-fill"></i>
+-                            </span>
+-                            <div class="min-w-0">
+-                                <div class="fw-bold mb-1">Mohon periksa kembali data registrasi</div>
+-                                <ul class="mb-0 ps-3 small">
+-                                    @foreach ($errors->all() as $error)
+-                                        <li>{{ $error }}</li>
+-                                    @endforeach
+-                                </ul>
+-                            </div>
+-                        </div>
+-                    @endif
+-
+-                    <form method="POST" action="{{ $patientsStoreUrl }}" data-pulih-admin-form novalidate>
+-                        @csrf
+-
+-                        <div class="row g-3">
+-                            {{-- Nama Lengkap --}}
+-                            <div class="col-12">
+-                                <label for="nama_lengkap" class="form-label pulih-field-label">
+-                                    Nama Lengkap Pasien <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="text"
+-                                    id="nama_lengkap"
+-                                    name="nama_lengkap"
+-                                    value="{{ old('nama_lengkap') }}"
+-                                    class="form-control pulih-form-control @error('nama_lengkap') is-invalid @enderror"
+-                                    placeholder="Sesuai KTP, mis. Siti Aminah"
+-                                    required
+-                                >
+-                                @error('nama_lengkap')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Tanggal Lahir --}}
+-                            <div class="col-12 col-sm-6">
+-                                <label for="tanggal_lahir" class="form-label pulih-field-label">
+-                                    Tanggal Lahir <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="date"
+-                                    id="tanggal_lahir"
+-                                    name="tanggal_lahir"
+-                                    max="{{ now()->toDateString() }}"
+-                                    value="{{ old('tanggal_lahir') }}"
+-                                    class="form-control pulih-form-control pulih-font-readable @error('tanggal_lahir') is-invalid @enderror"
+-                                    required
+-                                >
+-                                @error('tanggal_lahir')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- NIK (16 Digit) --}}
+-                            <div class="col-12 col-sm-6">
+-                                <label for="nik" class="form-label pulih-field-label">
+-                                    NIK (16 Digit) <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="text"
+-                                    id="nik"
+-                                    name="nik"
+-                                    inputmode="numeric"
+-                                    maxlength="16"
+-                                    value="{{ old('nik') }}"
+-                                    class="form-control pulih-form-control pulih-font-readable @error('nik') is-invalid @enderror"
+-                                    placeholder="16 digit angka NIK"
+-                                    data-pulih-numeric-only
+-                                    required
+-                                >
+-                                @error('nik')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Email Pasien --}}
+-                            <div class="col-12 col-sm-6">
+-                                <label for="email" class="form-label pulih-field-label">
+-                                    Email Pasien <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="email"
+-                                    id="email"
+-                                    name="email"
+-                                    value="{{ old('email') }}"
+-                                    class="form-control pulih-form-control @error('email') is-invalid @enderror"
+-                                    placeholder="pasien@contoh.com"
+-                                    required
+-                                >
+-                                <div class="pulih-field-hint mt-1">Tujuan pengiriman reminder kontrol.</div>
+-                                @error('email')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Nomor HP --}}
+-                            <div class="col-12 col-sm-6">
+-                                <label for="no_hp" class="form-label pulih-field-label">
+-                                    No. HP <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="tel"
+-                                    id="no_hp"
+-                                    name="no_hp"
+-                                    value="{{ old('no_hp') }}"
+-                                    class="form-control pulih-form-control pulih-font-readable @error('no_hp') is-invalid @enderror"
+-                                    placeholder="0812xxxxxxxx"
+-                                    required
+-                                >
+-                                @error('no_hp')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Alamat Lengkap --}}
+-                            <div class="col-12">
+-                                <label for="alamat" class="form-label pulih-field-label">
+-                                    Alamat Lengkap <span class="text-danger">*</span>
+-                                </label>
+-                                <textarea
+-                                    id="alamat"
+-                                    name="alamat"
+-                                    rows="2"
+-                                    class="form-control pulih-form-control @error('alamat') is-invalid @enderror"
+-                                    placeholder="Nama jalan, nomor rumah, kelurahan/kecamatan"
+-                                    required
+-                                >{{ old('alamat') }}</textarea>
+-                                @error('alamat')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Catatan Administrasi --}}
+-                            <div class="col-12">
+-                                <label for="catatan_admin" class="form-label pulih-field-label">
+-                                    Catatan Administrasi <span class="fw-normal pulih-text-secondary">(Opsional)</span>
+-                                </label>
+-                                <textarea
+-                                    id="catatan_admin"
+-                                    name="catatan_admin"
+-                                    rows="2"
+-                                    class="form-control pulih-form-control @error('catatan_admin') is-invalid @enderror"
+-                                    placeholder="Misal: Pasien PTM hipertensi, biasanya hadir bersama pendamping."
+-                                >{{ old('catatan_admin') }}</textarea>
+-                                @error('catatan_admin')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            <div class="col-12 pt-1">
+-                                <button type="submit" class="btn-pulih-primary w-100 pulih-btn-lg" data-pulih-submit-btn>
+-                                    <i class="bi bi-person-check-fill" aria-hidden="true"></i>
+-                                    <span data-pulih-submit-label>Simpan &amp; Aktifkan Akun Pasien</span>
+-                                </button>
+-                            </div>
+-                        </div>
+-                    </form>
++                <div class="modal-body">
++                    <p class="pulih-auto-account-badge">Akun pasien otomatis dibuat dan aktif setelah disimpan.</p>
++                    @include('admin.patients._fields', ['p' => null, 'key' => 'new'])
++                </div>
++                <div class="modal-footer">
++                    <button type="button" class="btn-pulih-soft" data-bs-dismiss="modal">Tutup</button>
++                    <button type="submit" class="btn-pulih-primary" data-pulih-submit-btn><span data-pulih-submit-label>Simpan Pasien</span></button>
+                 </div>
+-            </section>
++            </form>
+         </div>
++    </div>
+ 
+-        {{-- ==================================================================
+-             2. TABEL PENCARIAN & DAFTAR DATA PASIEN
+-             ================================================================== --}}
+-        <div class="col-12 col-xl-7">
+-            <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="patientDirectoryHeading">
+-                <div class="pulih-admin-panel-header flex-column flex-md-row align-items-stretch align-items-md-center">
+-                    <div>
+-                        <h2 id="patientDirectoryHeading" class="h5 fw-bold mb-1">Daftar Data Pasien</h2>
+-                        <p class="small pulih-text-secondary mb-0">Pasien login memakai Nama Lengkap &amp; Tanggal Lahir di bawah ini</p>
++    {{-- Dialog ubah data, satu per pasien di halaman ini --}}
++    @foreach ($patients as $patient)
++        @php $active = $patient->account?->status === 'active'; @endphp
++        <div class="modal fade" id="patient{{ $patient->id }}" tabindex="-1" aria-label="Ubah data {{ $patient->nama_lengkap }}" aria-hidden="true" @if (old('_form') === 'edit'.$patient->id) data-pulih-open @endif>
++            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
++                <div class="modal-content">
++                    <div class="modal-header">
++                        <h2 class="modal-title h5">Ubah Data Pasien</h2>
++                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                     </div>
+-
+-                    <form method="GET" action="{{ $patientsIndexUrl }}" role="search" class="pulih-admin-search-form">
+-                        <div class="pulih-search-box">
+-                            <span class="pulih-search-icon" aria-hidden="true">
+-                                <i class="bi bi-search"></i>
+-                            </span>
+-                            <input
+-                                type="search"
+-                                name="search"
+-                                value="{{ $searchQuery }}"
+-                                class="form-control pulih-search-input"
+-                                placeholder="Cari nama, NIK, atau email..."
+-                                aria-label="Cari data pasien"
+-                            >
+-                            @if ($searchQuery !== '')
+-                                <a href="{{ $patientsIndexUrl }}" class="pulih-search-clear" aria-label="Reset pencarian">
+-                                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+-                                </a>
+-                            @endif
+-                            <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
+-                        </div>
+-                    </form>
+-                </div>
+-
+-                @if (count($patientItems) > 0)
+-                    <div class="table-responsive">
+-                        <table class="table pulih-admin-table align-middle mb-0">
+-                            <thead>
+-                                <tr>
+-                                    <th scope="col">Pasien &amp; NIK</th>
+-                                    <th scope="col">Tgl Lahir</th>
+-                                    <th scope="col">Kontak &amp; Email</th>
+-                                    <th scope="col">Akun</th>
+-                                    <th scope="col" class="text-end">Pintasan</th>
+-                                </tr>
+-                            </thead>
+-                            <tbody>
+-                                @foreach ($patientItems as $patientRow)
+-                                    @php
+-                                        $accountStatus = strtolower((string) ($patientRow->account?->status ?? $patientRow->status ?? 'active'));
+-                                        $isActiveAccount = $accountStatus === 'active';
+-                                    @endphp
+-                                    <tr>
+-                                        <td>
+-                                            <div class="fw-bold pulih-text-primary">{{ $patientRow->nama_lengkap ?? '-' }}</div>
+-                                            <div class="small pulih-text-secondary pulih-font-readable">
+-                                                NIK: {{ $patientRow->nik ?? '-' }}
+-                                            </div>
+-                                            @if (! empty($patientRow->catatan_admin))
+-                                                <div class="small pulih-text-secondary text-truncate pulih-max-note" title="{{ $patientRow->catatan_admin }}">
+-                                                    {{ $patientRow->catatan_admin }}
+-                                                </div>
+-                                            @endif
+-                                        </td>
+-                                        <td class="pulih-font-readable fw-semibold">
+-                                            {{ $formatBirthDate($patientRow->tanggal_lahir ?? null) }}
+-                                        </td>
+-                                        <td>
+-                                            <div class="fw-semibold text-break">{{ $patientRow->email ?? '-' }}</div>
+-                                            <div class="small pulih-text-secondary pulih-font-readable">{{ $patientRow->no_hp ?? '-' }}</div>
+-                                        </td>
+-                                        <td>
+-                                            @if ($isActiveAccount)
+-                                                <span class="pulih-status-chip pulih-badge-success">
+-                                                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Aktif
+-                                                </span>
+-                                            @else
+-                                                <span class="pulih-status-chip pulih-badge-danger">Nonaktif</span>
+-                                            @endif
+-                                        </td>
+-                                        <td class="text-end">
+-                                            <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+-                                                <a
+-                                                    href="{{ $schedulesIndexUrl . '?id_pasien=' . urlencode((string) ($patientRow->id ?? '')) }}"
+-                                                    class="pulih-table-btn"
+-                                                    title="Tambah jadwal kontrol untuk {{ $patientRow->nama_lengkap ?? 'pasien' }}"
+-                                                >
+-                                                    <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+-                                                    <span>+ Jadwal</span>
+-                                                </a>
+-                                                <a
+-                                                    href="{{ $remindersIndexUrl . '?id_pasien=' . urlencode((string) ($patientRow->id ?? '')) }}"
+-                                                    class="pulih-table-btn"
+-                                                    title="Kirim email reminder ke {{ $patientRow->nama_lengkap ?? 'pasien' }}"
+-                                                >
+-                                                    <i class="bi bi-envelope" aria-hidden="true"></i>
+-                                                    <span>Email</span>
+-                                                </a>
+-                                            </div>
+-                                        </td>
+-                                    </tr>
+-                                @endforeach
+-                            </tbody>
+-                        </table>
++                    <div class="modal-body">
++                        <form id="editPatient{{ $patient->id }}" method="POST" action="{{ route('admin.patients.update', $patient->id) }}" data-pulih-admin-form novalidate>
++                            @csrf
++                            @method('PUT')
++                            @include('admin.patients._fields', ['p' => $patient, 'key' => 'edit'.$patient->id])
++                        </form>
+                     </div>
+-
+-                    @if ($isPaginated && method_exists($patientItems, 'hasPages') && $patientItems->hasPages())
+-                        <div class="p-3 border-top">
+-                            {{ $patientItems->withQueryString()->links() }}
+-                        </div>
+-                    @endif
+-                @else
+-                    <div class="p-4 p-lg-5 text-center">
+-                        <div class="pulih-icon-badge pulih-icon-badge--indigo mx-auto mb-3">
+-                            <i class="bi bi-people" aria-hidden="true"></i>
+-                        </div>
+-                        <h3 class="h6 fw-bold mb-1">
+-                            @if ($searchQuery !== '')
+-                                Data pasien tidak ditemukan
+-                            @else
+-                                Belum ada pasien terdaftar
+-                            @endif
+-                        </h3>
+-                        <p class="small pulih-text-secondary mb-3">
+-                            @if ($searchQuery !== '')
+-                                Tidak ada pasien yang cocok dengan kata kunci "{{ $searchQuery }}".
+-                            @else
+-                                Gunakan formulir registrasi awal di samping untuk mendaftarkan pasien dan mengaktifkan akunnya secara otomatis.
+-                            @endif
+-                        </p>
+-                        @if ($searchQuery !== '')
+-                            <a href="{{ $patientsIndexUrl }}" class="btn-pulih-soft pulih-link-pill">Reset Pencarian</a>
+-                        @endif
++                    <div class="modal-footer justify-content-between">
++                        <form method="POST" action="{{ route('admin.patients.account', $patient->id) }}" class="m-0"
++                            @if ($active) data-pulih-confirm="Nonaktifkan akun {{ $patient->nama_lengkap }}? Pasien tidak bisa masuk ke portal sampai diaktifkan lagi." @endif>
++                            @csrf
++                            @method('PATCH')
++                            <input type="hidden" name="status" value="{{ $active ? 'inactive' : 'active' }}">
++                            <button type="submit" class="{{ $active ? 'btn-pulih-danger' : 'btn-pulih-soft' }}">{{ $active ? 'Nonaktifkan Akun' : 'Aktifkan Akun' }}</button>
++                        </form>
++                        <button type="submit" form="editPatient{{ $patient->id }}" class="btn-pulih-primary">Simpan Perubahan</button>
+                     </div>
+-                @endif
+-            </section>
++                </div>
++            </div>
+         </div>
+-    </div>
++    @endforeach
+ @endsection
+diff --git a/resources/views/admin/schedules/_fields.blade.php b/resources/views/admin/schedules/_fields.blade.php
+new file mode 100644
+index 0000000..938b8e9
+--- /dev/null
++++ b/resources/views/admin/schedules/_fields.blade.php
+@@ -0,0 +1,35 @@
++{{-- Tanggal, jam, poli, dan catatan. $s: jadwal (null = baru), $key: penanda form --}}
++@php
++    $isThis = old('_form') === $key;
++    $value = static fn (string $field, $default = '') => $isThis ? old($field) : $default;
++    $error = static fn (string $field) => $isThis ? $errors->first($field) : '';
++@endphp
++<input type="hidden" name="_form" value="{{ $key }}">
++<div class="row g-3">
++    <div class="col-7">
++        <label for="{{ $key }}_tanggal" class="form-label pulih-field-label">Tanggal Kontrol</label>
++        <input type="date" id="{{ $key }}_tanggal" name="tanggal_kontrol" min="{{ today()->toDateString() }}" required
++            value="{{ $value('tanggal_kontrol', $s?->tanggal_kontrol?->format('Y-m-d')) }}"
++            class="form-control pulih-form-control {{ $error('tanggal_kontrol') ? 'is-invalid' : '' }}">
++        <div class="pulih-field-error">{{ $error('tanggal_kontrol') }}</div>
++    </div>
++    <div class="col-5">
++        <label for="{{ $key }}_waktu" class="form-label pulih-field-label">Jam (WIB)</label>
++        <input type="time" id="{{ $key }}_waktu" name="waktu_kontrol" required
++            value="{{ $value('waktu_kontrol', $s?->waktu_kontrol ?? '08:30') }}"
++            class="form-control pulih-form-control {{ $error('waktu_kontrol') ? 'is-invalid' : '' }}">
++        <div class="pulih-field-error">{{ $error('waktu_kontrol') }}</div>
++    </div>
++    <div class="col-12">
++        <label for="{{ $key }}_poli" class="form-label pulih-field-label">Poli / Layanan</label>
++        <input type="text" id="{{ $key }}_poli" name="poli_layanan" maxlength="100" list="poliChoices" required
++            value="{{ $value('poli_layanan', $s?->poli_layanan) }}" placeholder="Misal: Poli Penyakit Dalam"
++            class="form-control pulih-form-control {{ $error('poli_layanan') ? 'is-invalid' : '' }}">
++        <div class="pulih-field-error">{{ $error('poli_layanan') }}</div>
++    </div>
++    <div class="col-12">
++        <label for="{{ $key }}_catatan" class="form-label pulih-field-label">Catatan persiapan <span class="fw-normal">(opsional)</span></label>
++        <textarea id="{{ $key }}_catatan" name="catatan" rows="3" maxlength="2000" class="form-control pulih-form-control">{{ $value('catatan', $s?->catatan) }}</textarea>
++        <div class="pulih-field-hint mt-1">Terlihat oleh pasien. Jangan tulis diagnosis atau hasil lab.</div>
++    </div>
++</div>
+diff --git a/resources/views/admin/schedules/index.blade.php b/resources/views/admin/schedules/index.blade.php
+index 23609d4..7afaa04 100644
+--- a/resources/views/admin/schedules/index.blade.php
++++ b/resources/views/admin/schedules/index.blade.php
+@@ -1,492 +1,170 @@
+ @extends('layouts.admin')
+ 
+-@section('title', 'Kelola Jadwal & Riwayat Kontrol')
++@section('title', 'Jadwal Kontrol')
+ 
+ @php
+-    use Illuminate\Contracts\Pagination\Paginator as PaginatorContract;
+-    use Illuminate\Support\Carbon;
+-    use Illuminate\Support\Facades\Route;
+-    use Illuminate\Support\Str;
+-
+-    $schedulesIndexUrl = Route::has('admin.schedules.index') ? route('admin.schedules.index') : url('/admin/schedules');
+-    $schedulesStoreUrl = Route::has('admin.schedules.store') ? route('admin.schedules.store') : url('/admin/schedules');
+-    $patientsIndexUrl = Route::has('admin.patients.index') ? route('admin.patients.index') : url('/admin/patients');
+-    $remindersIndexUrl = Route::has('admin.reminders.index') ? route('admin.reminders.index') : url('/admin/reminders');
+-    $hasCompleteRoute = Route::has('admin.schedules.complete');
+-
+-    $patientsList = collect($patients ?? []);
+-    $preselectedPatientId = (string) old('id_pasien', request()->query('id_pasien', request()->query('patient_id', '')));
+-
+-    $rawStatusFilter = strtolower(trim((string) ($status ?? $filter ?? request()->query('status', request()->query('filter', 'all')))));
+-    $activeStatusFilter = in_array($rawStatusFilter, ['scheduled', 'completed', 'cancelled'], true)
+-        ? $rawStatusFilter
+-        : 'all';
+-
+-    $searchQuery = trim((string) ($search ?? request()->query('search', '')));
+-
+-    $rawSchedules = $schedules ?? collect();
+-    $isPaginated = $rawSchedules instanceof PaginatorContract;
+-
+-    if ($isPaginated) {
+-        $scheduleItems = $rawSchedules;
+-        $totalSchedulesCount = method_exists($rawSchedules, 'total') ? $rawSchedules->total() : count($rawSchedules);
+-    } else {
+-        $scheduleCollection = collect($rawSchedules);
+-
+-        if (! isset($status) && ! isset($filter) && $activeStatusFilter !== 'all') {
+-            $scheduleCollection = $scheduleCollection
+-                ->filter(fn ($row) => strtolower((string) ($row->status ?? 'scheduled')) === $activeStatusFilter)
+-                ->values();
+-        }
+-
+-        if (! isset($search) && $searchQuery !== '') {
+-            $needle = Str::lower($searchQuery);
+-            $scheduleCollection = $scheduleCollection->filter(static function ($row) use ($needle): bool {
+-                $haystack = Str::lower(implode(' ', [
+-                    (string) ($row->patient?->nama_lengkap ?? ''),
+-                    (string) ($row->poli_layanan ?? ''),
+-                    (string) ($row->catatan ?? ''),
+-                ]));
+-
+-                return str_contains($haystack, $needle);
+-            })->values();
+-        }
+-
+-        $scheduleItems = $scheduleCollection;
+-        $totalSchedulesCount = $scheduleCollection->count();
+-    }
+-
+-    $toCarbon = static function ($value): ?Carbon {
+-        if (empty($value)) {
+-            return null;
+-        }
+-        try {
+-            return $value instanceof \DateTimeInterface
+-                ? Carbon::instance($value)->copy()
+-                : Carbon::parse((string) $value);
+-        } catch (\Throwable) {
+-            return null;
+-        }
+-    };
+-
+-    $formatDate = static function ($value) use ($toCarbon): string {
+-        $c = $toCarbon($value);
+-
+-        return $c ? $c->locale('id')->translatedFormat('l, d M Y') : (empty($value) ? '-' : (string) $value);
+-    };
+-
+-    $formatTime = static function ($value): string {
+-        if (empty($value)) {
+-            return '-';
+-        }
+-        $raw = trim((string) $value);
+-        if (str_ends_with(strtoupper($raw), 'WIB')) {
+-            return $raw;
+-        }
+-        try {
+-            return Carbon::parse($raw)->format('H:i') . ' WIB';
+-        } catch (\Throwable) {
+-            return $raw . ' WIB';
+-        }
+-    };
+-
+-    $buildFilterUrl = static function (string $statusTarget) use ($schedulesIndexUrl, $searchQuery): string {
+-        $params = [];
+-        if ($statusTarget !== 'all') {
+-            $params['status'] = $statusTarget;
+-        }
+-        if ($searchQuery !== '') {
+-            $params['search'] = $searchQuery;
+-        }
+-
+-        return empty($params) ? $schedulesIndexUrl : ($schedulesIndexUrl . '?' . http_build_query($params));
+-    };
+-
+-    $quickPoliChoices = [
+-        'Poli Penyakit Dalam',
+-        'Kontrol PTM',
+-        'Cek Tensi',
+-        'Poli Jantung',
+-        'Poli Umum',
++    $search = trim((string) ($search ?? ''));
++    $preselected = (string) (old('_form') === 'new' ? old('id_pasien') : request()->query('id_pasien', ''));
++    $tabs = ['' => 'Semua', 'scheduled' => 'Terjadwal', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
++    $chips = [
++        'scheduled' => ['Terjadwal', 'pulih-badge-indigo'],
++        'completed' => ['Selesai', 'pulih-badge-success'],
++        'cancelled' => ['Dibatalkan', 'pulih-badge-danger'],
+     ];
+ @endphp
+ 
+ @section('content')
+-    {{-- Header Halaman --}}
+-    <section class="mb-4" aria-labelledby="schedulesAdminHeading">
+-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+-            <div>
+-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
+-                    <i class="bi bi-calendar2-check-fill" aria-hidden="true"></i>
+-                    <span>Manajemen Kunjungan Kontrol</span>
+-                </span>
+-                <h1 id="schedulesAdminHeading" class="pulih-page-title mb-1">Kelola Jadwal &amp; Riwayat Kontrol</h1>
+-                <p class="pulih-text-secondary mb-0">
+-                    Tambahkan jadwal kontrol mendatang dan tandai kunjungan selesai agar masuk ke Riwayat Kontrol pasien.
+-                </p>
+-            </div>
+-
+-            <a href="{{ $remindersIndexUrl }}" class="btn-pulih-soft">
+-                <i class="bi bi-envelope-paper-heart-fill" aria-hidden="true"></i>
+-                <span>Kirim Reminder Email</span>
+-            </a>
++    <section class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
++        <div>
++            <h1 class="pulih-page-title mb-1">Jadwal Kontrol</h1>
++            <p class="pulih-text-secondary mb-0">{{ $schedules->total() }} jadwal</p>
+         </div>
++        <button type="button" class="btn-pulih-primary" data-bs-toggle="modal" data-bs-target="#scheduleNew">
++            <i class="bi bi-calendar-plus" aria-hidden="true"></i><span>Tambah Jadwal</span>
++        </button>
+     </section>
+ 
+-    <div class="row g-4 align-items-start">
+-        {{-- ==================================================================
+-             1. FORM TAMBAH JADWAL KONTROL BARU
+-             ================================================================== --}}
+-        <div class="col-12 col-xl-4">
+-            <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="createScheduleFormHeading">
+-                <div class="pulih-admin-panel-header">
+-                    <div>
+-                        <h2 id="createScheduleFormHeading" class="h5 fw-bold mb-1">Tambah Jadwal Kontrol</h2>
+-                        <p class="small pulih-text-secondary mb-0">Jadwal baru otomatis tampil di portal pasien</p>
+-                    </div>
+-                </div>
+-
+-                <div class="p-3 p-sm-4">
+-                    @if ($errors->any())
+-                        <div class="pulih-alert pulih-alert--danger mb-3" role="alert">
+-                            <span class="pulih-icon-badge pulih-badge-danger pulih-icon-badge--sm" aria-hidden="true">
+-                                <i class="bi bi-exclamation-circle-fill"></i>
+-                            </span>
+-                            <div class="min-w-0">
+-                                <div class="fw-bold mb-1">Jadwal belum dapat disimpan</div>
+-                                <ul class="mb-0 ps-3 small">
+-                                    @foreach ($errors->all() as $error)
+-                                        <li>{{ $error }}</li>
+-                                    @endforeach
+-                                </ul>
+-                            </div>
+-                        </div>
+-                    @endif
+-
+-                    <form method="POST" action="{{ $schedulesStoreUrl }}" data-pulih-admin-form novalidate>
+-                        @csrf
+-
+-                        <div class="row g-3">
+-                            {{-- Pilih Pasien --}}
+-                            <div class="col-12">
+-                                <label for="id_pasien" class="form-label pulih-field-label">
+-                                    Pilih Pasien <span class="text-danger">*</span>
+-                                </label>
+-                                <select
+-                                    id="id_pasien"
+-                                    name="id_pasien"
+-                                    class="form-select pulih-form-control @error('id_pasien') is-invalid @enderror"
+-                                    required
+-                                >
+-                                    <option value="">-- Pilih pasien terdaftar --</option>
+-                                    @foreach ($patientsList as $p)
+-                                        <option
+-                                            value="{{ $p->id }}"
+-                                            @selected($preselectedPatientId !== '' && (string) $p->id === $preselectedPatientId)
+-                                        >
+-                                            {{ $p->nama_lengkap }}{{ ! empty($p->nik) ? ' — ' . $p->nik : '' }}
+-                                        </option>
+-                                    @endforeach
+-                                </select>
+-                                @if ($patientsList->isEmpty())
+-                                    <div class="pulih-field-hint mt-1">
+-                                        Belum ada daftar pasien. <a href="{{ $patientsIndexUrl }}" class="fw-semibold">Daftarkan pasien lebih dulu</a>.
+-                                    </div>
+-                                @endif
+-                                @error('id_pasien')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Tanggal Kontrol --}}
+-                            <div class="col-12 col-sm-7">
+-                                <label for="tanggal_kontrol" class="form-label pulih-field-label">
+-                                    Tanggal Kontrol <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="date"
+-                                    id="tanggal_kontrol"
+-                                    name="tanggal_kontrol"
+-                                    value="{{ old('tanggal_kontrol', now()->addDay()->toDateString()) }}"
+-                                    class="form-control pulih-form-control pulih-font-readable @error('tanggal_kontrol') is-invalid @enderror"
+-                                    required
+-                                >
+-                                @error('tanggal_kontrol')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Jam Kontrol --}}
+-                            <div class="col-12 col-sm-5">
+-                                <label for="waktu_kontrol" class="form-label pulih-field-label">
+-                                    Jam (WIB) <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="time"
+-                                    id="waktu_kontrol"
+-                                    name="waktu_kontrol"
+-                                    value="{{ old('waktu_kontrol', '08:30') }}"
+-                                    class="form-control pulih-form-control pulih-font-readable @error('waktu_kontrol') is-invalid @enderror"
+-                                    required
+-                                >
+-                                @error('waktu_kontrol')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
+-
+-                            {{-- Poli / Layanan --}}
+-                            <div class="col-12">
+-                                <label for="poli_layanan" class="form-label pulih-field-label">
+-                                    Poli / Layanan <span class="text-danger">*</span>
+-                                </label>
+-                                <input
+-                                    type="text"
+-                                    id="poli_layanan"
+-                                    name="poli_layanan"
+-                                    value="{{ old('poli_layanan') }}"
+-                                    class="form-control pulih-form-control @error('poli_layanan') is-invalid @enderror"
+-                                    placeholder="Misal: Poli Penyakit Dalam"
+-                                    required
+-                                >
+-                                <div class="d-flex flex-wrap gap-1 mt-2" aria-label="Pilihan cepat poli layanan">
+-                                    @foreach ($quickPoliChoices as $poliChoice)
+-                                        <button
+-                                            type="button"
+-                                            class="pulih-quick-fill-chip"
+-                                            data-pulih-fill-target="#poli_layanan"
+-                                            data-pulih-fill-value="{{ $poliChoice }}"
+-                                        >
+-                                            {{ $poliChoice }}
+-                                        </button>
+-                                    @endforeach
+-                                </div>
+-                                @error('poli_layanan')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
++    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
++        <nav class="d-flex flex-wrap gap-2" aria-label="Filter status">
++            @foreach ($tabs as $key => $label)
++                <a href="{{ route('admin.schedules.index', array_filter(['status' => $key, 'search' => $search])) }}"
++                    class="pulih-filter-pill {{ (string) $status === (string) $key ? 'is-active' : '' }}">{{ $label }}</a>
++            @endforeach
++        </nav>
++        <form method="GET" action="{{ route('admin.schedules.index') }}" role="search" class="d-flex gap-2">
++            @if ($status) <input type="hidden" name="status" value="{{ $status }}"> @endif
++            <input type="search" name="search" value="{{ $search }}" class="form-control pulih-form-control" placeholder="Cari nama atau poli" aria-label="Cari jadwal">
++            <button type="submit" class="btn-pulih-soft">Cari</button>
++        </form>
++    </div>
+ 
+-                            {{-- Catatan Kontrol --}}
+-                            <div class="col-12">
+-                                <label for="catatan" class="form-label pulih-field-label">
+-                                    Catatan Persiapan / Kontrol <span class="fw-normal pulih-text-secondary">(Opsional)</span>
+-                                </label>
+-                                <textarea
+-                                    id="catatan"
+-                                    name="catatan"
+-                                    rows="3"
+-                                    class="form-control pulih-form-control @error('catatan') is-invalid @enderror"
+-                                    placeholder="Misal: Harap datang 15 menit lebih awal dan membawa buku kontrol."
+-                                >{{ old('catatan') }}</textarea>
+-                                <div class="d-flex flex-wrap gap-1 mt-2">
+-                                    <button
+-                                        type="button"
+-                                        class="pulih-quick-fill-chip"
+-                                        data-pulih-fill-target="#catatan"
+-                                        data-pulih-fill-value="Harap datang 15 menit lebih awal dan membawa buku kontrol."
+-                                    >
+-                                        + Bawa buku kontrol
+-                                    </button>
+-                                    <button
+-                                        type="button"
+-                                        class="pulih-quick-fill-chip"
+-                                        data-pulih-fill-target="#catatan"
+-                                        data-pulih-fill-value="Mohon membawa sisa obat rutin dan kartu identitas."
+-                                    >
+-                                        + Bawa sisa obat
+-                                    </button>
+-                                </div>
+-                                @error('catatan')
+-                                    <div class="pulih-field-error mt-1">{{ $message }}</div>
+-                                @enderror
+-                            </div>
++    <div class="pulih-card overflow-hidden">
++        @if ($schedules->isEmpty())
++            <p class="text-center p-5 mb-0">Belum ada jadwal yang cocok.</p>
++        @else
++            <div class="table-responsive">
++                <table class="table pulih-admin-table pulih-stack align-middle mb-0">
++                    <thead>
++                        <tr><th>Waktu</th><th>Pasien</th><th>Poli &amp; catatan</th><th>Status</th><th>Aksi</th></tr>
++                    </thead>
++                    <tbody>
++                        @foreach ($schedules as $schedule)
++                            @php [$label, $chip] = $chips[$schedule->status] ?? [$schedule->status, 'pulih-badge-indigo']; @endphp
++                            <tr>
++                                <td class="text-nowrap">
++                                    <div class="fw-bold pulih-text-primary">{{ $schedule->tanggal_kontrol->locale('id')->translatedFormat('D, j M Y') }}</div>
++                                    <div class="small">{{ $schedule->waktu_kontrol }} WIB</div>
++                                </td>
++                                <td>{{ $schedule->patient?->nama_lengkap ?? '-' }}</td>
++                                <td>
++                                    <div class="fw-semibold">{{ $schedule->poli_layanan }}</div>
++                                    <div class="small">{{ \Illuminate\Support\Str::limit($schedule->catatan, 70) }}</div>
++                                </td>
++                                <td><span class="pulih-status-chip {{ $chip }}">{{ $label }}</span></td>
++                                <td>
++                                    @if ($schedule->status === 'scheduled')
++                                        <div class="d-flex gap-2">
++                                            <button type="button" class="pulih-table-btn" data-bs-toggle="modal" data-bs-target="#done{{ $schedule->id }}">Tandai Selesai</button>
++                                            <button type="button" class="pulih-table-btn" data-bs-toggle="modal" data-bs-target="#edit{{ $schedule->id }}">Ubah</button>
++                                        </div>
++                                    @endif
++                                </td>
++                            </tr>
++                        @endforeach
++                    </tbody>
++                </table>
++            </div>
++            @if ($schedules->hasPages())
++                <div class="p-3 border-top">{{ $schedules->links() }}</div>
++            @endif
++        @endif
++    </div>
+ 
+-                            <div class="col-12 pt-1">
+-                                <button type="submit" class="btn-pulih-primary w-100 pulih-btn-lg" data-pulih-submit-btn>
+-                                    <i class="bi bi-calendar-plus-fill" aria-hidden="true"></i>
+-                                    <span data-pulih-submit-label>Simpan Jadwal Kontrol</span>
+-                                </button>
+-                            </div>
+-                        </div>
+-                    </form>
++    <datalist id="poliChoices">
++        @foreach (['Poli Penyakit Dalam', 'Kontrol PTM', 'Cek Tensi', 'Poli Jantung', 'Poli Umum'] as $choice)
++            <option value="{{ $choice }}"></option>
++        @endforeach
++    </datalist>
++
++    <div class="modal fade" id="scheduleNew" tabindex="-1" aria-label="Tambah jadwal kontrol" aria-hidden="true"
++        @if (old('_form') === 'new' || request()->filled('id_pasien')) data-pulih-open @endif>
++        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
++            <form method="POST" action="{{ route('admin.schedules.store') }}" class="modal-content" data-pulih-admin-form novalidate>
++                @csrf
++                <div class="modal-header">
++                    <h2 class="modal-title h5">Tambah Jadwal Kontrol</h2>
++                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                 </div>
+-            </section>
++                <div class="modal-body">
++                    <label for="id_pasien" class="form-label pulih-field-label">Pasien</label>
++                    <select id="id_pasien" name="id_pasien" class="form-select pulih-form-control mb-1" required>
++                        <option value="">Pilih pasien</option>
++                        @foreach ($patients as $patient)
++                            <option value="{{ $patient->id }}" @selected($preselected === (string) $patient->id)>{{ $patient->nama_lengkap }} (&bull;&bull;&bull;&bull; {{ substr($patient->nik, -4) }})</option>
++                        @endforeach
++                    </select>
++                    <div class="pulih-field-error mb-3">{{ old('_form') === 'new' ? $errors->first('id_pasien') : '' }}</div>
++                    @include('admin.schedules._fields', ['s' => null, 'key' => 'new'])
++                </div>
++                <div class="modal-footer">
++                    <button type="button" class="btn-pulih-soft" data-bs-dismiss="modal">Tutup</button>
++                    <button type="submit" class="btn-pulih-primary" data-pulih-submit-btn><span data-pulih-submit-label>Simpan Jadwal</span></button>
++                </div>
++            </form>
+         </div>
++    </div>
+ 
+-        {{-- ==================================================================
+-             2. DAFTAR JADWAL & RIWAYAT KONTROL + TOMBOL TANDAI SELESAI
+-             ================================================================== --}}
+-        <div class="col-12 col-xl-8">
+-            <section class="pulih-card-lg pulih-admin-panel" aria-labelledby="scheduleListAdminHeading">
+-                <div class="pulih-admin-panel-header flex-column align-items-stretch gap-3">
+-                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+-                        <div>
+-                            <h2 id="scheduleListAdminHeading" class="h5 fw-bold mb-1">Daftar Jadwal &amp; Riwayat Kontrol</h2>
+-                            <p class="small pulih-text-secondary mb-0">
+-                                Menampilkan {{ $totalSchedulesCount }} jadwal kontrol pasien
+-                            </p>
+-                        </div>
+-
+-                        <form method="GET" action="{{ $schedulesIndexUrl }}" role="search" class="pulih-admin-search-form">
+-                            @if ($activeStatusFilter !== 'all')
+-                                <input type="hidden" name="status" value="{{ $activeStatusFilter }}">
+-                            @endif
+-                            <div class="pulih-search-box">
+-                                <span class="pulih-search-icon" aria-hidden="true">
+-                                    <i class="bi bi-search"></i>
+-                                </span>
+-                                <input
+-                                    type="search"
+-                                    name="search"
+-                                    value="{{ $searchQuery }}"
+-                                    class="form-control pulih-search-input"
+-                                    placeholder="Cari pasien atau poli..."
+-                                    aria-label="Cari jadwal kontrol"
+-                                >
+-                                @if ($searchQuery !== '')
+-                                    <a href="{{ $buildFilterUrl($activeStatusFilter) === $schedulesIndexUrl ? $schedulesIndexUrl : ($activeStatusFilter !== 'all' ? $schedulesIndexUrl . '?status=' . $activeStatusFilter : $schedulesIndexUrl) }}" class="pulih-search-clear" aria-label="Reset pencarian">
+-                                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+-                                    </a>
+-                                @endif
+-                                <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
+-                            </div>
+-                        </form>
++    @foreach ($schedules as $schedule)
++        @continue($schedule->status !== 'scheduled')
++
++        <div class="modal fade" id="done{{ $schedule->id }}" tabindex="-1" aria-label="Tandai jadwal selesai" aria-hidden="true">
++            <div class="modal-dialog modal-dialog-centered">
++                <form method="POST" action="{{ route('admin.schedules.complete', $schedule->id) }}" class="modal-content" data-pulih-admin-form>
++                    @csrf
++                    @method('PATCH')
++                    <div class="modal-header">
++                        <h2 class="modal-title h5">Tandai Selesai</h2>
++                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                     </div>
+-
+-                    {{-- Filter Status Jadwal --}}
+-                    <div class="pulih-filter-pills" role="navigation" aria-label="Filter status jadwal kontrol">
+-                        <a href="{{ $buildFilterUrl('all') }}" class="pulih-filter-pill {{ $activeStatusFilter === 'all' ? 'is-active' : '' }}">
+-                            <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                            <span>Semua Status</span>
+-                        </a>
+-                        <a href="{{ $buildFilterUrl('scheduled') }}" class="pulih-filter-pill {{ $activeStatusFilter === 'scheduled' ? 'is-active' : '' }}">
+-                            <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                            <span>Terjadwal</span>
+-                        </a>
+-                        <a href="{{ $buildFilterUrl('completed') }}" class="pulih-filter-pill {{ $activeStatusFilter === 'completed' ? 'is-active' : '' }}">
+-                            <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                            <span>Selesai (Riwayat)</span>
+-                        </a>
++                    <div class="modal-body">
++                        <p>{{ $schedule->patient?->nama_lengkap }}, {{ $schedule->poli_layanan }}. Jadwal akan pindah ke Riwayat Kontrol pasien.</p>
++                        <label for="note{{ $schedule->id }}" class="form-label pulih-field-label">Catatan <span class="fw-normal">(opsional)</span></label>
++                        <textarea id="note{{ $schedule->id }}" name="catatan" rows="3" maxlength="2000" class="form-control pulih-form-control">{{ $schedule->catatan }}</textarea>
++                        <div class="pulih-field-hint mt-1">Terlihat oleh pasien. Jangan tulis diagnosis atau hasil lab.</div>
+                     </div>
+-                </div>
+-
+-                @if (count($scheduleItems) > 0)
+-                    <div class="table-responsive">
+-                        <table class="table pulih-admin-table align-middle mb-0">
+-                            <thead>
+-                                <tr>
+-                                    <th scope="col">Pasien</th>
+-                                    <th scope="col">Layanan &amp; Catatan</th>
+-                                    <th scope="col">Waktu Kontrol</th>
+-                                    <th scope="col">Status</th>
+-                                    <th scope="col" class="text-end">Aksi</th>
+-                                </tr>
+-                            </thead>
+-                            <tbody>
+-                                @foreach ($scheduleItems as $scheduleRow)
+-                                    @php
+-                                        $rowStatus = strtolower((string) ($scheduleRow->status ?? 'scheduled'));
+-                                        $isRowCompleted = $rowStatus === 'completed';
+-                                        $isRowCancelled = $rowStatus === 'cancelled';
+-                                        $pName = $scheduleRow->patient?->nama_lengkap ?? 'Pasien #' . ($scheduleRow->id_pasien ?? '-');
+-                                        $pEmail = $scheduleRow->patient?->email ?? null;
+-                                        $completeAction = ($hasCompleteRoute && ! empty($scheduleRow->id))
+-                                            ? route('admin.schedules.complete', $scheduleRow->id)
+-                                            : url('/admin/schedules/' . ($scheduleRow->id ?? 0) . '/complete');
+-                                    @endphp
+-                                    <tr>
+-                                        <td>
+-                                            <div class="fw-bold pulih-text-primary">{{ $pName }}</div>
+-                                            @if ($pEmail)
+-                                                <div class="small pulih-text-secondary text-break">{{ $pEmail }}</div>
+-                                            @endif
+-                                        </td>
+-                                        <td>
+-                                            <div class="fw-bold pulih-text-primary">{{ $scheduleRow->poli_layanan ?? 'Kontrol PTM' }}</div>
+-                                            @if (! empty($scheduleRow->catatan))
+-                                                <div class="small pulih-text-secondary text-truncate pulih-max-note" title="{{ $scheduleRow->catatan }}">
+-                                                    {{ $scheduleRow->catatan }}
+-                                                </div>
+-                                            @endif
+-                                        </td>
+-                                        <td class="pulih-font-readable">
+-                                            <div class="fw-bold">{{ $formatDate($scheduleRow->tanggal_kontrol ?? null) }}</div>
+-                                            <div class="small pulih-text-secondary">{{ $formatTime($scheduleRow->waktu_kontrol ?? null) }}</div>
+-                                        </td>
+-                                        <td>
+-                                            @if ($isRowCompleted)
+-                                                <span class="pulih-status-chip pulih-badge-success">
+-                                                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Selesai
+-                                                </span>
+-                                            @elseif ($isRowCancelled)
+-                                                <span class="pulih-status-chip pulih-badge-danger">Dibatalkan</span>
+-                                            @else
+-                                                <span class="pulih-status-chip pulih-badge-indigo">
+-                                                    <i class="bi bi-clock-fill me-1" aria-hidden="true"></i>Terjadwal
+-                                                </span>
+-                                            @endif
+-                                        </td>
+-                                        <td class="text-end">
+-                                            @if (! $isRowCompleted && ! $isRowCancelled)
+-                                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+-                                                    {{-- Tombol Tandai Selesai (PATCH admin.schedules.complete) --}}
+-                                                    <form method="POST" action="{{ $completeAction }}" class="d-inline" data-pulih-admin-form>
+-                                                        @csrf
+-                                                        @method('PATCH')
+-                                                        <button
+-                                                            type="submit"
+-                                                            class="pulih-table-btn pulih-table-btn--success"
+-                                                            data-pulih-submit-btn
+-                                                            title="Tandai kunjungan selesai agar masuk ke riwayat pasien"
+-                                                        >
+-                                                            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+-                                                            <span data-pulih-submit-label>Tandai Selesai</span>
+-                                                        </button>
+-                                                    </form>
+-
+-                                                    <a
+-                                                        href="{{ $remindersIndexUrl . '?id_pasien=' . urlencode((string) ($scheduleRow->id_pasien ?? '')) . '&id_jadwal=' . urlencode((string) ($scheduleRow->id ?? '')) }}"
+-                                                        class="pulih-table-btn"
+-                                                        title="Kirim pengingat email untuk jadwal ini"
+-                                                    >
+-                                                        <i class="bi bi-envelope" aria-hidden="true"></i>
+-                                                    </a>
+-                                                </div>
+-                                            @else
+-                                                <span class="small fw-semibold pulih-text-secondary">
+-                                                    <i class="bi bi-archive me-1" aria-hidden="true"></i>Tercatat di Riwayat
+-                                                </span>
+-                                            @endif
+-                                        </td>
+-                                    </tr>
+-                                @endforeach
+-                            </tbody>
+-                        </table>
++                    <div class="modal-footer">
++                        <button type="button" class="btn-pulih-soft" data-bs-dismiss="modal">Tutup</button>
++                        <button type="submit" class="btn-pulih-primary">Tandai Selesai</button>
+                     </div>
++                </form>
++            </div>
++        </div>
+ 
+-                    @if ($isPaginated && method_exists($scheduleItems, 'hasPages') && $scheduleItems->hasPages())
+-                        <div class="p-3 border-top">
+-                            {{ $scheduleItems->withQueryString()->links() }}
+-                        </div>
+-                    @endif
+-                @else
+-                    <div class="p-4 p-lg-5 text-center">
+-                        <div class="pulih-icon-badge pulih-icon-badge--indigo mx-auto mb-3">
+-                            <i class="bi bi-calendar2-x" aria-hidden="true"></i>
+-                        </div>
+-                        <h3 class="h6 fw-bold mb-1">Belum ada data jadwal kontrol</h3>
+-                        <p class="small pulih-text-secondary mb-3">
+-                            @if ($searchQuery !== '' || $activeStatusFilter !== 'all')
+-                                Tidak ada jadwal yang sesuai dengan filter atau pencarian saat ini.
+-                            @else
+-                                Tambahkan jadwal kontrol baru menggunakan formulir di sebelah kiri.
+-                            @endif
+-                        </p>
+-                        @if ($searchQuery !== '' || $activeStatusFilter !== 'all')
+-                            <a href="{{ $schedulesIndexUrl }}" class="btn-pulih-soft pulih-link-pill">Tampilkan Semua Jadwal</a>
+-                        @endif
++        <div class="modal fade" id="edit{{ $schedule->id }}" tabindex="-1" aria-label="Ubah jadwal kontrol" aria-hidden="true" @if (old('_form') === 'edit'.$schedule->id) data-pulih-open @endif>
++            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
++                <div class="modal-content">
++                    <div class="modal-header">
++                        <h2 class="modal-title h5">Ubah Jadwal: {{ $schedule->patient?->nama_lengkap }}</h2>
++                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
++                    </div>
++                    <div class="modal-body">
++                        <form id="editSchedule{{ $schedule->id }}" method="POST" action="{{ route('admin.schedules.update', $schedule->id) }}" data-pulih-admin-form novalidate>
++                            @csrf
++                            @method('PUT')
++                            @include('admin.schedules._fields', ['s' => $schedule, 'key' => 'edit'.$schedule->id])
++                        </form>
++                    </div>
++                    <div class="modal-footer justify-content-between">
++                        <form method="POST" action="{{ route('admin.schedules.cancel', $schedule->id) }}" class="m-0"
++                            data-pulih-confirm="Batalkan jadwal {{ $schedule->patient?->nama_lengkap }}? Tindakan ini tidak bisa dikembalikan.">
++                            @csrf
++                            @method('PATCH')
++                            <button type="submit" class="btn-pulih-danger">Batalkan Jadwal</button>
++                        </form>
++                        <button type="submit" form="editSchedule{{ $schedule->id }}" class="btn-pulih-primary">Simpan Perubahan</button>
+                     </div>
+-                @endif
+-            </section>
++                </div>
++            </div>
+         </div>
+-    </div>
++    @endforeach
+ @endsection
+diff --git a/resources/views/layouts/admin.blade.php b/resources/views/layouts/admin.blade.php
+index e4fd988..70d0238 100644
+--- a/resources/views/layouts/admin.blade.php
++++ b/resources/views/layouts/admin.blade.php
+@@ -52,19 +52,19 @@
+             'active' => $isDashboardActive,
+         ],
+         [
+-            'label' => 'Data & Registrasi Pasien',
++            'label' => 'Data Pasien',
+             'url' => $patientsUrl,
+             'icon' => 'bi-people-fill',
+             'active' => $isPatientsActive,
+         ],
+         [
+-            'label' => 'Jadwal & Riwayat Kontrol',
++            'label' => 'Jadwal Kontrol',
+             'url' => $schedulesUrl,
+             'icon' => 'bi-calendar2-check-fill',
+             'active' => $isSchedulesActive,
+         ],
+         [
+-            'label' => 'Kirim Reminder Email',
++            'label' => 'Reminder Email',
+             'url' => $remindersUrl,
+             'icon' => 'bi-envelope-paper-heart-fill',
+             'active' => $isRemindersActive,
+diff --git a/resources/views/patient/auth/login.blade.php b/resources/views/patient/auth/login.blade.php
+index 2c98101..35d1b08 100644
+--- a/resources/views/patient/auth/login.blade.php
++++ b/resources/views/patient/auth/login.blade.php
+@@ -40,40 +40,34 @@
+ <body class="pulih-auth-body">
+     <a href="#patient-login-card" class="pulih-skip-link">Lewati ke formulir masuk</a>
+ 
+-    <main class="pulih-auth-shell">
+-        <div class="pulih-auth-wrapper">
+-            {{-- Identitas Brand PULIH --}}
+-            <div class="pulih-auth-brand">
+-                <span class="pulih-brand-mark pulih-auth-brand-mark" aria-hidden="true">
+-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+-                        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
+-                    </svg>
+-                </span>
+-                <div>
+-                    <div class="pulih-auth-brand-title">PULIH</div>
+-                    <div class="pulih-auth-brand-subtitle">UPTD Puskesmas Sukamaju — Portal Pasien</div>
+-                </div>
++    <main class="pulih-login">
++        <section class="pulih-login-hero" aria-hidden="true">
++            <div class="pulih-login-hero-brand">PULIH</div>
++            <div>
++                <h2 class="mb-3">Jadwal kontrol Anda, mudah dilihat kapan saja.</h2>
++                <p class="mb-0">Lihat tanggal kontrol berikutnya dan catatan kontrol yang sudah selesai.</p>
+             </div>
+-
+-            {{-- Kartu Putih Membulat di Tengah Layar (Adaptasi Bersih Layar 3 Referensi) --}}
+-            <section id="patient-login-card" class="pulih-card-lg pulih-auth-card" aria-labelledby="patientLoginHeading">
++            <div class="pulih-login-week">
++                @foreach (range(0, 6) as $offset)
++                    @php $day = now()->startOfWeek(\Illuminate\Support\Carbon::MONDAY)->addDays($offset)->locale('id'); @endphp
++                    <span class="{{ $day->isToday() ? 'is-today' : '' }}">{{ $day->isoFormat('ddd') }}<b>{{ $day->day }}</b></span>
++                @endforeach
++            </div>
++        </section>
++
++        <div class="pulih-login-main">
++            <section id="patient-login-card" class="pulih-login-form" aria-labelledby="patientLoginHeading">
++                <div class="pulih-brand">
++                    <span class="pulih-brand-mark" aria-hidden="true">
++                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
++                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
++                        </svg>
++                    </span>
++                    <span class="pulih-brand-title">PULIH</span>
++                </div>
+                 <div class="mb-4">
+-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+-                        <span class="pulih-pill-badge pulih-badge-indigo">
+-                            <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
+-                            <span>Portal Pasien</span>
+-                        </span>
+-                        <span class="pulih-pill-badge pulih-badge-pink">
+-                            <i class="bi bi-calendar2-check-fill" aria-hidden="true"></i>
+-                            <span>Jadwal &amp; Riwayat</span>
+-                        </span>
+-                    </div>
+-
+-                    <h1 id="patientLoginHeading" class="pulih-auth-heading mb-2">Masuk ke Akun Anda</h1>
+-                    <p class="pulih-text-secondary mb-0">
+-                        Cukup masukkan <strong>Nama Lengkap</strong> dan <strong>Tanggal Lahir</strong> sesuai data pendaftaran di fasilitas kesehatan.
+-                    </p>
++                    <h1 id="patientLoginHeading" class="pulih-page-title mb-2">Masuk ke PULIH</h1>
++                    <p class="pulih-text-secondary mb-0">Cukup isi nama dan tanggal lahir Anda.</p>
+                 </div>
+ 
+                 @if (session('status') || session('success'))
+@@ -146,7 +140,7 @@
+                             </div>
+                         @endif
+                         <div id="namaLengkapHint" class="pulih-field-hint mt-1">
+-                            Tuliskan nama sesuai kartu identitas saat mendaftar kontrol.
++                            Tulis sesuai nama saat didaftarkan petugas.
+                         </div>
+                     </div>
+ 
+@@ -182,28 +176,21 @@
+                         </div>
+                     </div>
+ 
+-                    {{-- Tombol Utama Primary Brand (#2E6DA4) --}}
++                    {{-- Tombol Utama Primary Brand (#0D47A1) --}}
+                     <button type="submit" class="btn-pulih-primary w-100 pulih-btn-lg" data-pulih-submit-btn>
+                         <span data-pulih-submit-label>Masuk</span>
+-                        <i class="bi bi-arrow-right-short fs-4" aria-hidden="true"></i>
++                        
+                     </button>
+                 </form>
+ 
+-                {{-- Catatan Ramah Registrasi Faskes & Pengingat Email (Tanpa Form Daftar Mandiri / Tanpa Link Admin) --}}
+-                <div class="pulih-auth-help mt-4">
+-                    <i class="bi bi-shield-check flex-shrink-0 mt-1" aria-hidden="true"></i>
+-                    <div>
+-                        Akun pasien dibuatkan langsung oleh petugas administrasi saat kunjungan kontrol awal, dan pengingat jadwal resmi dikirimkan melalui email terdaftar Anda. Bila ada kendala masuk, silakan hubungi petugas faskes.
+-                    </div>
+-                </div>
+-            </section>
+-
+-            <div class="text-center mt-4">
++                <p class="small pulih-text-secondary mt-3 mb-4">
++                    Belum bisa masuk? Hubungi petugas administrasi di tempat Anda kontrol.
++                </p>
+                 <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                     <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
+                 </a>
+-            </div>
++            </section>
+         </div>
+     </main>
+ </body>
+diff --git a/resources/views/patient/dashboard.blade.php b/resources/views/patient/dashboard.blade.php
+index 31f5638..cef1ad4 100644
+--- a/resources/views/patient/dashboard.blade.php
++++ b/resources/views/patient/dashboard.blade.php
+@@ -185,384 +185,133 @@
+ @endphp
+ 
+ @section('content')
+-    {{-- ==================================================================
+-         1. HEADER SAPAAN PERSONAL, SEARCH BAR ROUNDED & FILTER PILL
+-         (Adaptasi Responsif Layar 1 Referensi untuk Website)
+-         ================================================================== --}}
+-    <section class="pulih-hero-header mb-4" aria-labelledby="patientGreetingHeading">
+-        <div class="row align-items-lg-end g-3 g-lg-4">
+-            <div class="col-12 col-lg-7">
+-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
+-                    <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
+-                    <span>Ringkasan Kontrol Pasien</span>
+-                </span>
+-                <h1 id="patientGreetingHeading" class="pulih-greeting-title mb-1">
+-                    Halo, {{ $patient->nama_lengkap ?? $patientDisplayName }}!
+-                </h1>
+-                <p class="pulih-greeting-subtitle pulih-text-secondary mb-0">
+-                    Semoga Anda senantiasa sehat. Berikut jadwal kontrol terdekat dan riwayat kunjungan Anda.
+-                </p>
+-            </div>
+-
+-            <div class="col-12 col-lg-5">
+-                <form method="GET" action="{{ $dashboardUrl }}" role="search" aria-label="Cari jadwal atau riwayat kontrol">
+-                    @if ($activeFilter !== 'all')
+-                        <input type="hidden" name="filter" value="{{ $activeFilter }}">
++    @php
++        $next = $upcomingCollection->first();
++        $after = $upcomingCollection->skip(1)->first();
++        $nextRelative = $next ? $relativeDayLabel($next->tanggal_kontrol ?? null) : null;
++        // Saat mencari, tampilkan semua yang cocok. Selain itu cukup 3 riwayat terbaru.
++        $historyRows = $searchQuery === '' ? $historyCollection->take(3) : $historyCollection;
++        $iconFor = static fn ($poli) => Str::contains(Str::lower((string) $poli), ['tensi', 'jantung'])
++            ? ['bi-heart-pulse', 'pulih-tile--aksen']
++            : ['bi-hospital', ''];
++    @endphp
++
++    <section class="row align-items-center g-3 mb-4" aria-labelledby="patientGreetingHeading">
++        <div class="col-12 col-lg-7">
++            <h1 id="patientGreetingHeading" class="pulih-page-title mb-1">Halo, {{ $patient->nama_lengkap ?? $patientDisplayName }}!</h1>
++            <p class="pulih-text-secondary mb-0">
++                @if ($next)
++                    Jadwal kontrol Anda {{ $nextRelative ? Str::lower($nextRelative) : 'sudah tercatat' }}.
++                @else
++                    Belum ada jadwal kontrol mendatang.
++                @endif
++            </p>
++        </div>
++        <div class="col-12 col-lg-5">
++            <form method="GET" action="{{ $dashboardUrl }}" role="search">
++                <div class="pulih-search-box">
++                    <span class="pulih-search-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
++                    <input type="search" name="search" value="{{ $searchQuery }}" class="form-control pulih-search-input"
++                        placeholder="Cari jadwal atau riwayat" aria-label="Cari jadwal atau riwayat kontrol">
++                    @if ($searchQuery !== '')
++                        <a href="{{ $dashboardUrl }}" class="pulih-search-clear" aria-label="Hapus pencarian"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
+                     @endif
+-                    <div class="pulih-search-box">
+-                        <span class="pulih-search-icon" aria-hidden="true">
+-                            <i class="bi bi-search"></i>
+-                        </span>
+-                        <input
+-                            type="search"
+-                            name="search"
+-                            value="{{ $searchQuery }}"
+-                            class="form-control pulih-search-input"
+-                            placeholder="Cari jadwal atau riwayat kontrol..."
+-                            aria-label="Cari jadwal atau riwayat kontrol"
+-                        >
+-                        @if ($searchQuery !== '')
+-                            <a
+-                                href="{{ $buildFilterUrl($activeFilter) === $dashboardUrl ? $dashboardUrl : ($activeFilter !== 'all' ? $dashboardUrl . '?filter=' . urlencode($activeFilter) : $dashboardUrl) }}"
+-                                class="pulih-search-clear"
+-                                aria-label="Hapus kata kunci pencarian"
+-                                title="Hapus pencarian"
+-                            >
+-                                <i class="bi bi-x-lg" aria-hidden="true"></i>
+-                            </a>
+-                        @endif
+-                        <button type="submit" class="btn-pulih-primary pulih-search-submit">
+-                            Cari
+-                        </button>
+-                    </div>
+-                </form>
+-            </div>
++                    <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
++                </div>
++            </form>
+         </div>
+-
+-        {{-- Filter Pill Horizontal: • Semua | Jadwal Kontrol | Riwayat Kontrol --}}
+-        <nav class="pulih-filter-pills mt-3 pt-1" aria-label="Filter kategori jadwal dan riwayat">
+-            <a
+-                href="{{ $buildFilterUrl('all') }}"
+-                class="pulih-filter-pill {{ $activeFilter === 'all' ? 'is-active' : '' }}"
+-                @if ($activeFilter === 'all') aria-current="page" @endif
+-            >
+-                <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                <span>Semua</span>
+-            </a>
+-
+-            <a
+-                href="{{ $buildFilterUrl('scheduled') }}"
+-                class="pulih-filter-pill {{ $activeFilter === 'scheduled' ? 'is-active' : '' }}"
+-                @if ($activeFilter === 'scheduled') aria-current="page" @endif
+-            >
+-                <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                <span>Jadwal Kontrol</span>
+-            </a>
+-
+-            <a
+-                href="{{ $buildFilterUrl('completed') }}"
+-                class="pulih-filter-pill {{ $activeFilter === 'completed' ? 'is-active' : '' }}"
+-                @if ($activeFilter === 'completed') aria-current="page" @endif
+-            >
+-                <span class="pulih-filter-dot" aria-hidden="true"></span>
+-                <span>Riwayat Kontrol</span>
+-            </a>
+-        </nav>
+     </section>
+ 
+-    {{-- ==================================================================
+-         2. KARTU SOROTAN JADWAL TERDEKAT (DEEP NAVY #1C4B76)
+-         - Mobile: tersusun / swipe horizontal rapi dengan indikator slide
+-         - Desktop: tampil dalam grid 2-3 kolom yang proporsional
+-         ================================================================== --}}
+-    @if ($activeFilter !== 'completed')
+-        <section class="mb-4 mb-lg-5" aria-labelledby="upcomingHighlightHeading">
+-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+-                <div>
+-                    <h2 id="upcomingHighlightHeading" class="h4 fw-bold mb-0">Jadwal Kontrol Terdekat</h2>
+-                    <p class="pulih-section-subtitle pulih-text-secondary mb-0">
+-                        Pilih kartu untuk melihat detail jadwal dan catatan persiapan
+-                    </p>
++    @if ($next)
++        <section class="pulih-next-grid mb-4 {{ $after ? 'has-side' : '' }}" aria-label="Jadwal kontrol terdekat">
++            <div class="pulih-card-gradient pulih-next-card">
++                <div class="pulih-next-date">
++                    <span>{{ $formatDate($next->tanggal_kontrol, 'l') }}</span>
++                    <strong>{{ $formatDate($next->tanggal_kontrol, 'j') }}</strong>
++                    <span>{{ $formatDate($next->tanggal_kontrol, 'F') }}</span>
+                 </div>
+-                <a href="{{ $schedulesUrl }}" class="btn-pulih-soft pulih-link-pill">
+-                    <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+-                    <span>Lihat Kalender</span>
+-                </a>
+-            </div>
+-
+-            @if ($highlightSchedules->isNotEmpty())
+-                <div
+-                    class="pulih-highlight-grid {{ $highlightGridModifier }}"
+-                    @if ($highlightCount > 1) data-pulih-highlight-track @endif
+-                >
+-                    @foreach ($highlightSchedules as $index => $scheduleItem)
+-                        @php
+-                            $isNearest = $index === 0;
+-                            $poliName = $scheduleItem->poli_layanan ?? 'Kontrol Kesehatan';
+-                            $dayName = $formatDate($scheduleItem->tanggal_kontrol ?? null, 'l');
+-                            $shortDate = $formatDate($scheduleItem->tanggal_kontrol ?? null, 'd F Y');
+-                            $timeLabel = $formatTime($scheduleItem->waktu_kontrol ?? null);
+-                            $relativeBadge = $relativeDayLabel($scheduleItem->tanggal_kontrol ?? null);
+-                        @endphp
+-                        <a
+-                            href="{{ $detailUrl($scheduleItem) }}"
+-                            class="pulih-card-gradient pulih-highlight-card text-decoration-none"
+-                            data-pulih-highlight-slide="{{ $index }}"
+-                        >
+-                            <div class="pulih-highlight-card-inner">
+-                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+-                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+-                                        <span class="pulih-highlight-icon" aria-hidden="true">
+-                                            <i class="bi {{ $isNearest ? 'bi-calendar2-heart-fill' : 'bi-calendar2-check-fill' }}"></i>
+-                                        </span>
+-                                        <span class="pulih-highlight-badge">
+-                                            {{ $isNearest ? 'Jadwal Terdekat' : 'Jadwal Berikutnya' }}
+-                                        </span>
+-                                        @if ($relativeBadge)
+-                                            <span class="pulih-highlight-countdown">{{ $relativeBadge }}</span>
+-                                        @endif
+-                                    </div>
+-
+-                                    <span class="pulih-highlight-arrow" aria-hidden="true">
+-                                        <i class="bi bi-arrow-up-right"></i>
+-                                    </span>
+-                                </div>
+-
+-                                <h3 class="pulih-highlight-title mb-2">{{ $poliName }}</h3>
+-
+-                                <p class="pulih-highlight-note mb-3">
+-                                    @if (! empty($scheduleItem->catatan))
+-                                        {{ Str::limit($scheduleItem->catatan, 84) }}
+-                                    @else
+-                                        Mohon hadir 15 menit lebih awal dan membawa kartu identitas serta buku kontrol.
+-                                    @endif
+-                                </p>
+-
+-                                <div class="pulih-highlight-meta mt-auto">
+-                                    <div class="pulih-highlight-meta-item">
+-                                        <i class="bi bi-calendar-event-fill" aria-hidden="true"></i>
+-                                        <span class="pulih-font-readable">{{ $dayName }}, {{ $shortDate }}</span>
+-                                    </div>
+-                                    <div class="d-flex align-items-center justify-content-between gap-2">
+-                                        <div class="pulih-highlight-meta-item">
+-                                            <i class="bi bi-clock-fill" aria-hidden="true"></i>
+-                                            <span class="pulih-font-readable">{{ $timeLabel }}</span>
+-                                        </div>
+-                                        <span class="pulih-highlight-cta">
+-                                            Detail <i class="bi bi-chevron-right" aria-hidden="true"></i>
+-                                        </span>
+-                                    </div>
+-                                </div>
+-                            </div>
+-                        </a>
+-                    @endforeach
+-
+-                    {{-- Kartu Pendamping Ringkasan pada Layar Tablet/Desktop bila hanya ada 1 jadwal terdekat, agar grid 2 kolom tetap seimbang --}}
+-                    @if ($highlightCount === 1)
+-                        <div class="pulih-card pulih-companion-card d-none d-md-flex">
+-                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+-                                <span class="pulih-pill-badge pulih-badge-indigo">
+-                                    <i class="bi bi-clipboard2-pulse-fill" aria-hidden="true"></i>
+-                                    <span>Ringkasan Kunjungan</span>
+-                                </span>
+-                                <span class="pulih-icon-badge pulih-icon-badge--pink pulih-icon-badge--sm" aria-hidden="true">
+-                                    <i class="bi bi-heart-fill"></i>
+-                                </span>
+-                            </div>
+-
+-                            <h3 class="h5 fw-bold pulih-text-primary mb-2">Persiapan Kontrol Rutin</h3>
+-                            <p class="pulih-text-secondary mb-3">
+-                                Pastikan membawa kartu identitas, buku kontrol, dan catatan obat rutin Anda saat datang ke fasilitas kesehatan.
+-                            </p>
+-
+-                            <div class="pulih-companion-stats mt-auto">
+-                                <div class="pulih-companion-stat">
+-                                    <span class="pulih-companion-stat-value pulih-font-readable">{{ $upcomingCollection->count() }}</span>
+-                                    <span class="pulih-companion-stat-label">Jadwal Aktif</span>
+-                                </div>
+-                                <div class="pulih-companion-stat">
+-                                    <span class="pulih-companion-stat-value pulih-font-readable">{{ $historyCollection->count() }}</span>
+-                                    <span class="pulih-companion-stat-label">Riwayat Selesai</span>
+-                                </div>
+-                            </div>
+-                        </div>
++                <div class="min-w-0">
++                    <div class="small fw-semibold mb-1">Jadwal terdekat{{ $nextRelative ? ', '.Str::lower($nextRelative) : '' }}</div>
++                    <h3 class="mb-2">{{ $next->poli_layanan }}</h3>
++                    <div class="fw-bold mb-2"><i class="bi bi-clock me-1" aria-hidden="true"></i>Pukul {{ $formatTime($next->waktu_kontrol) }}</div>
++                    @if (! empty($next->catatan))
++                        <p class="small mb-2">{{ Str::limit($next->catatan, 110) }}</p>
+                     @endif
++                    <a href="{{ $detailUrl($next) }}" class="btn-next">Lihat Detail</a>
+                 </div>
++            </div>
+ 
+-                {{-- Indikator Pill Carousel Mobile (seperti titik/pill di bawah kartu sorotan Layar 1 Referensi) --}}
+-                @if ($highlightCount > 1)
+-                    <div class="pulih-carousel-dots d-flex d-md-none mt-2" data-pulih-highlight-dots aria-hidden="true">
+-                        @foreach ($highlightSchedules as $index => $unusedSlide)
+-                            <button
+-                                type="button"
+-                                class="pulih-carousel-dot {{ $index === 0 ? 'is-active' : '' }}"
+-                                data-pulih-dot-index="{{ $index }}"
+-                                tabindex="-1"
+-                            ></button>
+-                        @endforeach
++            @if ($after)
++                <a href="{{ $detailUrl($after) }}" class="pulih-card pulih-side-card">
++                    <div class="d-flex gap-3">
++                        <span class="pulih-tile {{ $iconFor($after->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($after->poli_layanan)[0] }}"></i></span>
++                        <div>
++                            <div class="small pulih-text-secondary">Jadwal setelahnya</div>
++                            <div class="fw-bold">{{ $after->poli_layanan }}</div>
++                        </div>
+                     </div>
+-                @endif
+-            @else
+-                <div class="pulih-card p-4 p-lg-5 text-center">
+-                    <div class="pulih-icon-badge pulih-icon-badge--indigo mx-auto mb-3">
+-                        <i class="bi bi-calendar2-heart" aria-hidden="true"></i>
++                    <div class="pulih-side-meta small fw-semibold">
++                        <div><i class="bi bi-calendar3 me-2" aria-hidden="true"></i>{{ $formatDate($after->tanggal_kontrol, 'l, j F Y') }}</div>
++                        <div><i class="bi bi-clock me-2" aria-hidden="true"></i>Pukul {{ $formatTime($after->waktu_kontrol) }}</div>
+                     </div>
+-                    <h3 class="h5 fw-bold mb-1">Belum ada jadwal kontrol mendatang</h3>
+-                    <p class="pulih-text-secondary mb-0">
+-                        @if ($searchQuery !== '')
+-                            Tidak ditemukan jadwal kontrol yang cocok dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
+-                        @else
+-                            Jadwal kontrol berikutnya akan tampil di sini setelah dicatat oleh petugas administrasi faskes.
+-                        @endif
+-                    </p>
+-                </div>
++                </a>
+             @endif
+         </section>
++    @else
++        <div class="pulih-card p-4 text-center mb-4">
++            <span class="pulih-tile mb-3" aria-hidden="true"><i class="bi bi-calendar2-heart"></i></span>
++            <h2 class="h5 fw-bold mb-1">Belum ada jadwal kontrol mendatang</h2>
++            <p class="pulih-text-secondary mb-0">
++                @if ($searchQuery !== '')
++                    Tidak ada jadwal yang cocok dengan "{{ $searchQuery }}".
++                @else
++                    Jadwal berikutnya akan tampil di sini setelah dicatat oleh petugas.
++                @endif
++            </p>
++        </div>
+     @endif
+ 
+-    {{-- ==================================================================
+-         3. DAFTAR RIWAYAT & JADWAL TERBARU (KARTU LEMBUT #E4EEF7 / #FFFFFF)
+-         - Badge ikon di kiri (Pill Blue #E4EEF7 / #2E6DA4)
+-         - Nama poli + tanggal/jam di tengah
+-         - Tautan ke detail route('patient.schedules.show', ...) di kanan
+-         ================================================================== --}}
+-    <section class="mb-4" aria-labelledby="recentActivityHeading">
+-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+-            <div>
+-                <h2 id="recentActivityHeading" class="h4 fw-bold mb-0">
+-                    @if ($activeFilter === 'scheduled')
+-                        Daftar Jadwal Kontrol
+-                    @elseif ($activeFilter === 'completed')
+-                        Riwayat Kontrol Terbaru
+-                    @else
+-                        Riwayat &amp; Jadwal Terbaru
+-                    @endif
+-                </h2>
+-                <p class="pulih-section-subtitle pulih-text-secondary mb-0">
+-                    Ketuk salah satu kartu untuk membuka rincian kunjungan kontrol Anda
+-                </p>
+-            </div>
+-
+-            @if ($activeFilter === 'scheduled')
+-                <a href="{{ $schedulesUrl }}" class="btn-pulih-soft pulih-link-pill">
+-                    <span>Buka Jadwal</span>
+-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+-                </a>
+-            @else
+-                <a href="{{ $historyUrl }}" class="btn-pulih-soft pulih-link-pill">
+-                    <span>Semua Riwayat</span>
+-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
++    {{-- Jadwal mendatang lain yang cocok dengan pencarian --}}
++    @if ($searchQuery !== '' && $upcomingCollection->count() > 2)
++        <section class="d-flex flex-column gap-3 mb-4" aria-label="Jadwal mendatang lainnya">
++            @foreach ($upcomingCollection->skip(2) as $item)
++                <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
++                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
++                    <span class="flex-grow-1 min-w-0">
++                        <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
++                        <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
++                    </span>
++                    <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
+                 </a>
+-            @endif
+-        </div>
++            @endforeach
++        </section>
++    @endif
+ 
+-        @if ($combinedRecent->isNotEmpty())
+-            <div class="d-flex flex-column gap-3">
+-                @foreach ($combinedRecent as $item)
+-                    @php
+-                        $status = (string) ($item->status ?? 'scheduled');
+-                        $isCompleted = $status === 'completed';
+-                        $isCancelled = $status === 'cancelled';
+-                        $poliName = $item->poli_layanan ?? 'Kontrol Kesehatan';
+-                        $dateFormatted = $formatDate($item->tanggal_kontrol ?? null, 'l, d F Y');
+-                        $timeFormatted = $formatTime($item->waktu_kontrol ?? null);
+-                    @endphp
+-                    <a
+-                        href="{{ $detailUrl($item) }}"
+-                        class="pulih-card-list pulih-activity-item {{ $loop->even ? 'pulih-activity-item--white' : '' }} text-decoration-none"
+-                    >
+-                        <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+-                            {{-- Badge Ikon di Kiri (Pink untuk Riwayat Selesai, Indigo untuk Jadwal) --}}
+-                            <span
+-                                class="pulih-icon-badge pulih-activity-icon {{ $isCompleted ? 'pulih-icon-badge--pink' : 'pulih-icon-badge--indigo' }}"
+-                                aria-hidden="true"
+-                            >
+-                                <i class="bi {{ $isCompleted ? 'bi-clipboard2-check-fill' : ($isCancelled ? 'bi-calendar2-x-fill' : 'bi-calendar2-week-fill') }}"></i>
+-                            </span>
+-
+-                            {{-- Nama Poli + Tanggal/Jam di Tengah --}}
+-                            <div class="min-w-0 flex-grow-1">
+-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+-                                    <h3 class="pulih-activity-title mb-0 text-truncate">{{ $poliName }}</h3>
+-                                    @if ($isCompleted)
+-                                        <span class="pulih-status-chip pulih-badge-success">Selesai</span>
+-                                    @elseif ($isCancelled)
+-                                        <span class="pulih-status-chip pulih-badge-danger">Dibatalkan</span>
+-                                    @else
+-                                        <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
+-                                    @endif
+-                                </div>
+-
+-                                <div class="pulih-activity-meta pulih-font-readable">
+-                                    <span class="pulih-activity-meta-item">
+-                                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+-                                        <span>{{ $dateFormatted }}</span>
+-                                    </span>
+-                                    <span class="pulih-activity-meta-item">
+-                                        <i class="bi bi-clock" aria-hidden="true"></i>
+-                                        <span>{{ $timeFormatted }}</span>
+-                                    </span>
+-                                </div>
+-
+-                                @if (! empty($item->catatan))
+-                                    <p class="pulih-activity-note d-none d-md-block mb-0 mt-1 text-truncate">
+-                                        {{ $item->catatan }}
+-                                    </p>
+-                                @endif
+-                            </div>
+-                        </div>
++    <section class="mb-4" aria-labelledby="recentActivityHeading">
++        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
++            <h2 id="recentActivityHeading" class="h4 fw-bold mb-0">Riwayat Terbaru</h2>
++            <a href="{{ $historyUrl }}" class="fw-bold text-decoration-none">Lihat Semua</a>
++        </div>
+ 
+-                        {{-- Tautan / Indikator Detail di Kanan --}}
+-                        <span class="pulih-activity-action flex-shrink-0">
+-                            <span class="d-none d-sm-inline">Lihat Detail</span>
+-                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+-                        </span>
+-                    </a>
+-                @endforeach
+-            </div>
+-        @else
+-            <div class="pulih-card p-4 p-lg-5 text-center">
+-                <div class="pulih-icon-badge pulih-icon-badge--pink mx-auto mb-3">
+-                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+-                </div>
+-                <h3 class="h5 fw-bold mb-1">Belum ada data kontrol yang ditampilkan</h3>
+-                <p class="pulih-text-secondary mb-0">
+-                    @if ($searchQuery !== '')
+-                        Tidak ditemukan jadwal maupun riwayat kontrol dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
+-                    @elseif ($activeFilter === 'completed')
+-                        Riwayat kunjungan kontrol yang telah selesai akan muncul di bagian ini.
+-                    @else
+-                        Jadwal dan riwayat kontrol Anda akan muncul di sini setelah dicatat oleh petugas kesehatan.
++        <div class="d-flex flex-column gap-3">
++            @forelse ($historyRows as $item)
++                <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
++                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
++                    <span class="flex-grow-1 min-w-0">
++                        <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
++                        <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
++                    </span>
++                    @if (! empty($item->catatan))
++                        <span class="d-none d-lg-block small pulih-text-secondary text-truncate col-5">{{ $item->catatan }}</span>
+                     @endif
+-                </p>
+-                @if ($searchQuery !== '' || $activeFilter !== 'all')
+-                    <div class="mt-3">
+-                        <a href="{{ $dashboardUrl }}" class="btn-pulih-soft">
+-                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+-                            <span>Tampilkan Semua Kontrol</span>
+-                        </a>
+-                    </div>
+-                @endif
+-            </div>
+-        @endif
+-    </section>
+-
+-    {{-- ==================================================================
+-         4. CATATAN INFO HALUS PENGINGAT RESMI VIA EMAIL PASIEN
+-         ================================================================== --}}
+-    <aside class="pulih-info-banner" aria-label="Informasi pengiriman pengingat email">
+-        <span class="pulih-icon-badge pulih-badge-indigo pulih-icon-badge--sm flex-shrink-0" aria-hidden="true">
+-            <i class="bi bi-envelope-check-fill"></i>
+-        </span>
+-        <div class="pulih-info-banner-text">
+-            <strong class="pulih-text-primary">Pengingat Resmi Dikirim ke Email:</strong>
+-            Seluruh pengingat jadwal kontrol dikirimkan langsung oleh petugas administrasi ke email Anda
+-            @if ($patientEmail)
+-                (<span class="fw-semibold pulih-text-primary">{{ $patientEmail }}</span>).
+-            @else
+-                yang terdaftar di fasilitas kesehatan.
+-            @endif
+-            Silakan periksa kotak masuk email Anda secara berkala menjelang hari kontrol.
++                    <span class="pulih-status-chip pulih-badge-indigo">Selesai</span>
++                    <i class="bi bi-chevron-right pulih-text-secondary" aria-hidden="true"></i>
++                </a>
++            @empty
++                <div class="pulih-card p-4 text-center pulih-text-secondary">
++                    {{ $searchQuery !== '' ? 'Tidak ada riwayat yang cocok dengan "'.$searchQuery.'".' : 'Riwayat kontrol yang sudah selesai akan muncul di sini.' }}
++                </div>
++            @endforelse
+         </div>
+-    </aside>
++    </section>
+ @endsection
+diff --git a/resources/views/patient/schedules/index.blade.php b/resources/views/patient/schedules/index.blade.php
+index e6391c9..2ca8b15 100644
+--- a/resources/views/patient/schedules/index.blade.php
++++ b/resources/views/patient/schedules/index.blade.php
+@@ -318,6 +318,35 @@
+                     @endforeach
+                 </nav>
+ 
++                {{-- Kalender ringkas di atas; kalender sebulan penuh dibuka lewat tombol --}}
++                @php
++                    $monthAnchor = \Illuminate\Support\Carbon::parse($selectedDate ?? now())->startOfMonth();
++                    $monthDates = collect($monthDates ?? []);
++                    $selectedString = \Illuminate\Support\Carbon::parse($selectedDate ?? now())->toDateString();
++                @endphp
++                <button type="button" class="btn-pulih-soft w-100 mt-3" data-bs-toggle="collapse"
++                    data-bs-target="#fullMonth" aria-expanded="false" aria-controls="fullMonth">
++                    <i class="bi bi-calendar3" aria-hidden="true"></i>
++                    <span>Kalender lengkap {{ $monthAnchor->locale('id')->translatedFormat('F Y') }}</span>
++                </button>
++                <div class="collapse" id="fullMonth">
++                    <div class="pulih-month-grid mt-3">
++                        @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $head)
++                            <span class="is-head">{{ $head }}</span>
++                        @endforeach
++                        @for ($blank = 1; $blank < $monthAnchor->dayOfWeekIso; $blank++)
++                            <span></span>
++                        @endfor
++                        @for ($number = 1; $number <= $monthAnchor->daysInMonth; $number++)
++                            @php $iso = $monthAnchor->copy()->day($number)->toDateString(); @endphp
++                            <a href="{{ $schedulesUrl }}?date={{ $iso }}"
++                                class="{{ $monthDates->contains($iso) ? 'has-schedule' : '' }} {{ $iso === $selectedString ? 'is-selected' : '' }}"
++                                @if ($monthDates->contains($iso)) aria-label="Tanggal {{ $number }}, ada jadwal kontrol" @endif
++                            >{{ $number }}</a>
++                        @endfor
++                    </div>
++                </div>
++
+                 {{-- Keterangan Legenda Indikator & Aksi Lihat Minggu Ini --}}
+                 <div class="pulih-calendar-legend mt-3">
+                     <div class="d-flex align-items-center gap-2">
+diff --git a/resources/views/public/home.blade.php b/resources/views/public/home.blade.php
+index 978f18a..4449d73 100644
+--- a/resources/views/public/home.blade.php
++++ b/resources/views/public/home.blade.php
+@@ -15,7 +15,7 @@
+ 
+ @section('content')
+     {{-- ==============================================================
+-         1. HERO SECTION (Deep Navy #1C4B76 + Nested Panel #44749F)
++         1. HERO SECTION (Deep Navy #0D47A1 + Nested Panel #1565C0)
+          ============================================================== --}}
+     <section class="pk-hero" aria-labelledby="heroHeading">
+         <div class="pulih-container">

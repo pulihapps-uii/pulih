@@ -1,0 +1,354 @@
+diff --git a/app/Http/Controllers/Admin/PatientController.php b/app/Http/Controllers/Admin/PatientController.php
+index 67a2a3a..216e107 100644
+--- a/app/Http/Controllers/Admin/PatientController.php
++++ b/app/Http/Controllers/Admin/PatientController.php
+@@ -5,6 +5,7 @@
+ use App\Http\Controllers\Concerns\ReadsSearchTerm;
+ use App\Http\Controllers\Concerns\RendersPage;
+ use App\Http\Requests\Admin\StorePatientRequest;
++use App\Http\Requests\Admin\UpdatePatientRequest;
+ use App\Models\Patient;
+ use App\Models\PatientAccount;
+ use Illuminate\Contracts\View\View;
+@@ -14,6 +15,7 @@
+ use Illuminate\Http\Request;
+ use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\Str;
++use Illuminate\Validation\Rule;
+ 
+ class PatientController
+ {
+@@ -25,7 +27,7 @@ public function index(Request $request): View|JsonResponse
+         $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+ 
+         $patients = Patient::query()
+-            ->with('account')
++            ->with(['account', 'controlSchedules' => fn ($query) => $query->upcoming()])
+             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $inner) => $inner
+                 ->whereRaw("nama_lengkap like ? escape '!'", [$like])
+                 ->orWhereRaw("nik like ? escape '!'", [$like])
+@@ -64,9 +66,42 @@ public function store(StorePatientRequest $request): RedirectResponse
+             : $redirect;
+     }
+ 
+-    private function hasSameNameAndBirthDate(string $name, string $birthDate): bool
++    public function update(UpdatePatientRequest $request, Patient $patient): RedirectResponse
++    {
++        $data = $request->validated();
++        $patient->update($data);
++
++        $redirect = redirect()->route('admin.patients.index')
++            ->with('success', "Data {$patient->nama_lengkap} diperbarui.");
++
++        return $this->hasSameNameAndBirthDate($data['nama_lengkap'], $data['tanggal_lahir'], $patient->id)
++            ? $redirect->with('warning', 'Ada pasien lain dengan nama dan tanggal lahir yang sama. Keduanya belum bisa login ke portal.')
++            : $redirect;
++    }
++
++    /** Aktifkan atau nonaktifkan akun portal. Data dan riwayat pasien tetap tersimpan. */
++    public function account(Request $request, Patient $patient): RedirectResponse
++    {
++        $data = $request->validate([
++            'status' => ['required', Rule::in([PatientAccount::STATUS_ACTIVE, PatientAccount::STATUS_INACTIVE])],
++        ]);
++
++        // Pasien lama yang belum punya akun ikut dibuatkan.
++        $account = $patient->account()->firstOrNew();
++        $account->fill(['status' => $data['status']]);
++        $account->dibuat_otomatis_pada ??= now();
++        $account->save();
++
++        $label = $data['status'] === PatientAccount::STATUS_ACTIVE ? 'diaktifkan' : 'dinonaktifkan';
++
++        return redirect()->route('admin.patients.index')
++            ->with('success', "Akun {$patient->nama_lengkap} {$label}.");
++    }
++
++    private function hasSameNameAndBirthDate(string $name, string $birthDate, ?int $exceptId = null): bool
+     {
+         return Patient::query()
++            ->when($exceptId, fn (Builder $query) => $query->whereKeyNot($exceptId))
+             ->whereDate('tanggal_lahir', $birthDate)
+             ->pluck('nama_lengkap')
+             ->contains(fn (string $existing) => Str::lower(Str::squish($existing)) === Str::lower($name));
+diff --git a/app/Http/Controllers/Admin/ScheduleController.php b/app/Http/Controllers/Admin/ScheduleController.php
+index 03478fa..d81cf2c 100644
+--- a/app/Http/Controllers/Admin/ScheduleController.php
++++ b/app/Http/Controllers/Admin/ScheduleController.php
+@@ -2,8 +2,10 @@
+ 
+ namespace App\Http\Controllers\Admin;
+ 
++use App\Http\Controllers\Concerns\ReadsSearchTerm;
+ use App\Http\Controllers\Concerns\RendersPage;
+ use App\Http\Requests\Admin\StoreScheduleRequest;
++use App\Http\Requests\Admin\UpdateScheduleRequest;
+ use App\Models\ControlSchedule;
+ use App\Models\Patient;
+ use Illuminate\Contracts\View\View;
+@@ -14,7 +16,7 @@
+ 
+ class ScheduleController
+ {
+-    use RendersPage;
++    use ReadsSearchTerm, RendersPage;
+ 
+     public function index(Request $request): View|JsonResponse
+     {
+@@ -25,9 +27,15 @@ public function index(Request $request): View|JsonResponse
+             ControlSchedule::STATUS_CANCELLED,
+         ], true) ? $status : null;
+ 
++        $search = $this->searchTerm($request);
++        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
++
+         $schedules = ControlSchedule::query()
+             ->with('patient')
+             ->when($status, fn (Builder $query) => $query->where('status', $status))
++            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $inner) => $inner
++                ->whereRaw("poli_layanan like ? escape '!'", [$like])
++                ->orWhereHas('patient', fn (Builder $patient) => $patient->whereRaw("nama_lengkap like ? escape '!'", [$like]))))
+             ->orderByDesc('tanggal_kontrol')
+             ->orderByDesc('waktu_kontrol')
+             ->paginate(15)
+@@ -36,7 +44,7 @@ public function index(Request $request): View|JsonResponse
+         // Untuk pilihan pasien di form tambah jadwal.
+         $patients = Patient::query()->orderBy('nama_lengkap')->get(['id', 'nama_lengkap', 'nik']);
+ 
+-        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status'));
++        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status', 'search'));
+     }
+ 
+     public function store(StoreScheduleRequest $request): RedirectResponse
+@@ -50,6 +58,38 @@ public function store(StoreScheduleRequest $request): RedirectResponse
+         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal kontrol tersimpan.');
+     }
+ 
++    public function update(UpdateScheduleRequest $request, ControlSchedule $schedule): RedirectResponse
++    {
++        if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
++            return $this->rejected('diubah');
++        }
++
++        $data = $request->validated();
++        // Di form ubah, catatan yang dikosongkan memang berarti dihapus.
++        $data['catatan'] ??= null;
++        $schedule->update($data);
++
++        return redirect()->route('admin.schedules.index')
++            ->with('success', 'Jadwal diperbarui. Kirim reminder baru bila tanggal atau jamnya berubah.');
++    }
++
++    public function cancel(ControlSchedule $schedule): RedirectResponse
++    {
++        if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
++            return $this->rejected('dibatalkan');
++        }
++
++        $schedule->update(['status' => ControlSchedule::STATUS_CANCELLED]);
++
++        return redirect()->route('admin.schedules.index')->with('success', 'Jadwal dibatalkan.');
++    }
++
++    private function rejected(string $action): RedirectResponse
++    {
++        return redirect()->route('admin.schedules.index')
++            ->with('error', "Hanya jadwal yang masih terjadwal yang bisa {$action}.");
++    }
++
+     /** Tandai selesai, sehingga jadwal pindah ke Riwayat Kontrol pasien. Catatan boleh diperbarui. */
+     public function complete(Request $request, ControlSchedule $schedule): RedirectResponse
+     {
+diff --git a/app/Http/Controllers/Patient/ScheduleController.php b/app/Http/Controllers/Patient/ScheduleController.php
+index 57d8ae4..c5d957b 100644
+--- a/app/Http/Controllers/Patient/ScheduleController.php
++++ b/app/Http/Controllers/Patient/ScheduleController.php
+@@ -58,7 +58,15 @@ public function index(Request $request): View|JsonResponse
+             ];
+         });
+ 
+-        return $this->page('patient.schedules.index', compact('patient', 'selectedDate', 'weekDays', 'schedules'));
++        // Untuk kalender sebulan penuh: tanggal yang punya jadwal di bulan terpilih.
++        $monthDates = $scheduled()
++            ->whereDate('tanggal_kontrol', '>=', $selectedDate->copy()->startOfMonth())
++            ->whereDate('tanggal_kontrol', '<=', $selectedDate->copy()->endOfMonth())
++            ->get()
++            ->map(fn (ControlSchedule $schedule) => $schedule->tanggal_kontrol->toDateString())
++            ->values();
++
++        return $this->page('patient.schedules.index', compact('patient', 'selectedDate', 'weekDays', 'schedules', 'monthDates'));
+     }
+ 
+     public function show(Request $request, string $schedule): View|JsonResponse
+diff --git a/app/Http/Requests/Admin/UpdatePatientRequest.php b/app/Http/Requests/Admin/UpdatePatientRequest.php
+new file mode 100644
+index 0000000..4664390
+--- /dev/null
++++ b/app/Http/Requests/Admin/UpdatePatientRequest.php
+@@ -0,0 +1,20 @@
++<?php
++
++namespace App\Http\Requests\Admin;
++
++use Illuminate\Validation\Rule;
++
++/** Aturannya sama dengan registrasi, kecuali NIK dan email milik pasien ini sendiri boleh tetap. */
++class UpdatePatientRequest extends StorePatientRequest
++{
++    public function rules(): array
++    {
++        $patient = $this->route('patient');
++        $rules = parent::rules();
++
++        $rules['nik'] = ['bail', 'required', 'digits:16', Rule::unique('patients', 'nik')->ignore($patient)];
++        $rules['email'] = ['bail', 'required', 'string', 'email', 'max:255', Rule::unique('patients', 'email')->ignore($patient)];
++
++        return $rules;
++    }
++}
+diff --git a/app/Http/Requests/Admin/UpdateScheduleRequest.php b/app/Http/Requests/Admin/UpdateScheduleRequest.php
+new file mode 100644
+index 0000000..3ebb841
+--- /dev/null
++++ b/app/Http/Requests/Admin/UpdateScheduleRequest.php
+@@ -0,0 +1,14 @@
++<?php
++
++namespace App\Http\Requests\Admin;
++
++use Illuminate\Support\Arr;
++
++/** Ubah jadwal: pasiennya tidak bisa diganti. Salah pasien berarti batalkan lalu buat baru. */
++class UpdateScheduleRequest extends StoreScheduleRequest
++{
++    public function rules(): array
++    {
++        return Arr::except(parent::rules(), 'id_pasien');
++    }
++}
+diff --git a/routes/web.php b/routes/web.php
+index 17fd565..24fd052 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -33,9 +33,21 @@
+ 
+     Route::get('patients', [AdminPatientController::class, 'index'])->name('patients.index');
+     Route::post('patients', [AdminPatientController::class, 'store'])->name('patients.store');
++    Route::put('patients/{patient}', [AdminPatientController::class, 'update'])
++        ->whereNumber('patient')
++        ->name('patients.update');
++    Route::patch('patients/{patient}/account', [AdminPatientController::class, 'account'])
++        ->whereNumber('patient')
++        ->name('patients.account');
+ 
+     Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
+     Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');
++    Route::put('schedules/{schedule}', [AdminScheduleController::class, 'update'])
++        ->whereNumber('schedule')
++        ->name('schedules.update');
++    Route::patch('schedules/{schedule}/cancel', [AdminScheduleController::class, 'cancel'])
++        ->whereNumber('schedule')
++        ->name('schedules.cancel');
+     Route::patch('schedules/{schedule}/complete', [AdminScheduleController::class, 'complete'])
+         ->whereNumber('schedule')
+         ->name('schedules.complete');
+diff --git a/tests/Feature/AdminManageTest.php b/tests/Feature/AdminManageTest.php
+new file mode 100644
+index 0000000..0a46d43
+--- /dev/null
++++ b/tests/Feature/AdminManageTest.php
+@@ -0,0 +1,94 @@
++<?php
++
++namespace Tests\Feature;
++
++use App\Models\ControlSchedule;
++use App\Models\PatientAccount;
++use Illuminate\Foundation\Testing\RefreshDatabase;
++use Tests\TestCase;
++
++class AdminManageTest extends TestCase
++{
++    use RefreshDatabase;
++
++    private function data(array $changes = []): array
++    {
++        return $changes + [
++            'nik' => '3404000000000001',
++            'nama_lengkap' => 'Siti Aminah',
++            'tanggal_lahir' => '1960-08-17',
++            'email' => 'siti@example.com',
++            'no_hp' => '081200000001',
++            'alamat' => 'Jalan Contoh 1',
++        ];
++    }
++
++    public function test_ubah_data_pasien_boleh_memakai_nik_dan_email_sendiri(): void
++    {
++        $patient = $this->patient(['nik' => '3404000000000001', 'email' => 'siti@example.com']);
++
++        $this->actingAs($this->admin(), 'admin')
++            ->put("/admin/patients/{$patient->id}", $this->data(['nama_lengkap' => 'Siti Aminah Baru']))
++            ->assertSessionHasNoErrors()
++            ->assertSessionHas('success');
++
++        $this->assertSame('Siti Aminah Baru', $patient->fresh()->nama_lengkap);
++    }
++
++    public function test_ubah_data_pasien_tidak_boleh_memakai_nik_pasien_lain(): void
++    {
++        $this->patient(['nik' => '3404000000000001']);
++        $patient = $this->patient(['nik' => '3404000000000002']);
++
++        $this->actingAs($this->admin(), 'admin')
++            ->put("/admin/patients/{$patient->id}", $this->data())
++            ->assertSessionHasErrors('nik');
++    }
++
++    public function test_nonaktifkan_lalu_aktifkan_akun(): void
++    {
++        $patient = $this->patient();
++        $this->actingAs($this->admin(), 'admin');
++
++        $this->patch("/admin/patients/{$patient->id}/account", ['status' => 'inactive'])->assertSessionHas('success');
++        $this->assertSame(PatientAccount::STATUS_INACTIVE, $patient->account()->value('status'));
++
++        $this->patch("/admin/patients/{$patient->id}/account", ['status' => 'active']);
++        $this->assertSame(PatientAccount::STATUS_ACTIVE, $patient->account()->value('status'));
++
++        $this->patch("/admin/patients/{$patient->id}/account", ['status' => 'hapus'])->assertSessionHasErrors('status');
++    }
++
++    public function test_ubah_dan_batalkan_jadwal(): void
++    {
++        $schedule = $this->schedule($this->patient(), '2026-12-20', attributes: ['catatan' => 'Lama']);
++        $this->actingAs($this->admin(), 'admin');
++
++        $this->put("/admin/schedules/{$schedule->id}", [
++            'tanggal_kontrol' => '2026-12-22', 'waktu_kontrol' => '10:30', 'poli_layanan' => 'Cek Tensi', 'catatan' => '',
++        ])->assertSessionHasNoErrors()->assertSessionHas('success');
++
++        $schedule->refresh();
++        $this->assertSame('2026-12-22', $schedule->tanggal_kontrol->toDateString());
++        $this->assertSame('10:30', $schedule->waktu_kontrol);
++        $this->assertNull($schedule->catatan);
++
++        $this->patch("/admin/schedules/{$schedule->id}/cancel")->assertSessionHas('success');
++        $this->assertSame(ControlSchedule::STATUS_CANCELLED, $schedule->fresh()->status);
++
++        // Yang sudah batal tidak bisa diubah atau dibatalkan lagi.
++        $this->patch("/admin/schedules/{$schedule->id}/cancel")->assertSessionHas('error');
++    }
++
++    public function test_pasien_tidak_bisa_memakai_aksi_admin(): void
++    {
++        $patient = $this->patient();
++        $schedule = $this->schedule($patient, '2026-12-20');
++
++        $this->actingAs($patient, 'patient')
++            ->patch("/admin/schedules/{$schedule->id}/cancel")
++            ->assertRedirect('/admin/login');
++
++        $this->assertSame(ControlSchedule::STATUS_SCHEDULED, $schedule->fresh()->status);
++    }
++}
