@@ -48,25 +48,25 @@
         [
             'label' => 'Dashboard',
             'url' => $dashboardUrl,
-            'icon' => 'bi-grid-1x2-fill',
+            'icon' => 'bi-grid',
             'active' => $isDashboardActive,
         ],
         [
             'label' => 'Data Pasien',
             'url' => $patientsUrl,
-            'icon' => 'bi-people-fill',
+            'icon' => 'bi-people',
             'active' => $isPatientsActive,
         ],
         [
             'label' => 'Jadwal Kontrol',
             'url' => $schedulesUrl,
-            'icon' => 'bi-calendar2-check-fill',
+            'icon' => 'bi-calendar',
             'active' => $isSchedulesActive,
         ],
         [
             'label' => 'Reminder Email',
             'url' => $remindersUrl,
-            'icon' => 'bi-envelope-paper-heart-fill',
+            'icon' => 'bi-envelope',
             'active' => $isRemindersActive,
         ],
     ];
@@ -230,21 +230,11 @@
         {{-- Sidebar Kiri Tetap Desktop (>= 992px) --}}
         <aside class="pulih-admin-sidebar d-none d-lg-flex" aria-label="Navigasi panel administrasi">
             <div class="pulih-admin-sidebar-brand">
-                <a href="{{ $dashboardUrl }}" class="pulih-brand">
-                    <span class="pulih-brand-mark" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                        </svg>
-                    </span>
-                    <span class="pulih-brand-text">
-                        <span class="pulih-brand-title">PULIH</span>
-                        <span class="pulih-brand-subtitle">UPTD Puskesmas Sukamaju</span>
-                    </span>
+                <a href="{{ $dashboardUrl }}" class="pulih-side-brand">
+                    <b>PULIH</b>
+                    <span>Petugas administrasi</span>
                 </a>
             </div>
-
-            <div class="pulih-admin-sidebar-section-label">MENU UTAMA</div>
 
             <nav class="pulih-admin-sidebar-nav" aria-label="Menu utama admin">
                 @foreach ($navItems as $item)
@@ -281,7 +271,7 @@
 
                 <form method="POST" action="{{ $logoutUrl }}" class="m-0">
                     @csrf
-                    <button type="submit" class="pulih-drawer-logout-btn w-100">
+                    <button type="submit" class="pulih-side-logout">
                         <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                         <span>Keluar</span>
                     </button>

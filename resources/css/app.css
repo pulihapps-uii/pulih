@@ -3657,3 +3657,25 @@ a.pulih-card-list:hover,
 
 .pulih-login-main { min-width: 0; }
 .pulih-login-form .pulih-sim-quick-chip { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+
+/* Sidebar admin mengikuti Figma */
+.pulih-admin-sidebar-brand { border: 0; }
+.pulih-side-brand { display: block; padding: .5rem .5rem 1rem; text-decoration: none; }
+.pulih-side-brand b { display: block; font-size: 1.625rem; font-weight: 800; color: var(--pulih-primary); line-height: 1.2; }
+.pulih-side-brand span { font-size: .9375rem; color: var(--pulih-text-muted); }
+.pulih-admin-nav-item .pulih-admin-nav-icon { background: transparent; width: 24px; min-width: 24px; }
+.pulih-admin-nav-item { font-weight: 500; }
+.pulih-admin-sidebar-footer { border: 0; }
+.pulih-admin-profile-box { border: 0; background: var(--pulih-surface-list); }
+.pulih-side-logout { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 44px; padding: 0 1rem; border: 0; background: transparent; color: var(--pulih-text-primary); font-weight: 500; }
+.pulih-side-logout:hover { color: #B42318; }
+
+/* Dashboard */
+.pulih-stat { display: block; height: 100%; padding: 1.25rem; text-decoration: none; color: var(--pulih-text-muted); }
+.pulih-stat strong { display: block; font-size: 2rem; font-weight: 800; color: var(--pulih-text-primary); }
+.pulih-stat strong.is-danger { color: #B42318; }
+.pulih-list-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .875rem 0; border-bottom: 1px solid var(--pulih-surface-list); }
+.pulih-list-row:last-child { border-bottom: 0; }
+.pulih-list-date { width: 56px; padding: .375rem 0; border-radius: 12px; text-align: center; background: var(--pulih-badge-indigo-bg); color: var(--pulih-primary); line-height: 1.2; }
+.pulih-list-date strong { display: block; font-size: 1.25rem; }
+.pulih-list-date span { font-size: .75rem; }
