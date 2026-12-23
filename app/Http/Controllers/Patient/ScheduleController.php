@@ -58,7 +58,15 @@ class ScheduleController
             ];
         });
 
-        return $this->page('patient.schedules.index', compact('patient', 'selectedDate', 'weekDays', 'schedules'));
+        // Untuk kalender sebulan penuh: tanggal yang punya jadwal di bulan terpilih.
+        $monthDates = $scheduled()
+            ->whereDate('tanggal_kontrol', '>=', $selectedDate->copy()->startOfMonth())
+            ->whereDate('tanggal_kontrol', '<=', $selectedDate->copy()->endOfMonth())
+            ->get()
+            ->map(fn (ControlSchedule $schedule) => $schedule->tanggal_kontrol->toDateString())
+            ->values();
+
+        return $this->page('patient.schedules.index', compact('patient', 'selectedDate', 'weekDays', 'schedules', 'monthDates'));
     }
 
     public function show(Request $request, string $schedule): View|JsonResponse
