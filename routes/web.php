@@ -33,9 +33,21 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
 
     Route::get('patients', [AdminPatientController::class, 'index'])->name('patients.index');
     Route::post('patients', [AdminPatientController::class, 'store'])->name('patients.store');
+    Route::put('patients/{patient}', [AdminPatientController::class, 'update'])
+        ->whereNumber('patient')
+        ->name('patients.update');
+    Route::patch('patients/{patient}/account', [AdminPatientController::class, 'account'])
+        ->whereNumber('patient')
+        ->name('patients.account');
 
     Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
     Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');
+    Route::put('schedules/{schedule}', [AdminScheduleController::class, 'update'])
+        ->whereNumber('schedule')
+        ->name('schedules.update');
+    Route::patch('schedules/{schedule}/cancel', [AdminScheduleController::class, 'cancel'])
+        ->whereNumber('schedule')
+        ->name('schedules.cancel');
     Route::patch('schedules/{schedule}/complete', [AdminScheduleController::class, 'complete'])
         ->whereNumber('schedule')
         ->name('schedules.complete');

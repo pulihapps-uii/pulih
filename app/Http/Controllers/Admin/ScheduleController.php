@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Concerns\ReadsSearchTerm;
 use App\Http\Controllers\Concerns\RendersPage;
 use App\Http\Requests\Admin\StoreScheduleRequest;
+use App\Http\Requests\Admin\UpdateScheduleRequest;
 use App\Models\ControlSchedule;
 use App\Models\Patient;
 use Illuminate\Contracts\View\View;
@@ -14,7 +16,7 @@ use Illuminate\Http\Request;
 
 class ScheduleController
 {
-    use RendersPage;
+    use ReadsSearchTerm, RendersPage;
 
     public function index(Request $request): View|JsonResponse
     {
@@ -25,9 +27,15 @@ class ScheduleController
             ControlSchedule::STATUS_CANCELLED,
         ], true) ? $status : null;
 
+        $search = $this->searchTerm($request);
+        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+
         $schedules = ControlSchedule::query()
             ->with('patient')
             ->when($status, fn (Builder $query) => $query->where('status', $status))
+            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $inner) => $inner
+                ->whereRaw("poli_layanan like ? escape '!'", [$like])
+                ->orWhereHas('patient', fn (Builder $patient) => $patient->whereRaw("nama_lengkap like ? escape '!'", [$like]))))
             ->orderByDesc('tanggal_kontrol')
             ->orderByDesc('waktu_kontrol')
             ->paginate(15)
@@ -36,7 +44,7 @@ class ScheduleController
         // Untuk pilihan pasien di form tambah jadwal.
         $patients = Patient::query()->orderBy('nama_lengkap')->get(['id', 'nama_lengkap', 'nik']);
 
-        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status'));
+        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status', 'search'));
     }
 
     public function store(StoreScheduleRequest $request): RedirectResponse
@@ -48,6 +56,38 @@ class ScheduleController
         ]);
 
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal kontrol tersimpan.');
+    }
+
+    public function update(UpdateScheduleRequest $request, ControlSchedule $schedule): RedirectResponse
+    {
+        if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
+            return $this->rejected('diubah');
+        }
+
+        $data = $request->validated();
+        // Di form ubah, catatan yang dikosongkan memang berarti dihapus.
+        $data['catatan'] ??= null;
+        $schedule->update($data);
+
+        return redirect()->route('admin.schedules.index')
+            ->with('success', 'Jadwal diperbarui. Kirim reminder baru bila tanggal atau jamnya berubah.');
+    }
+
+    public function cancel(ControlSchedule $schedule): RedirectResponse
+    {
+        if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
+            return $this->rejected('dibatalkan');
+        }
+
+        $schedule->update(['status' => ControlSchedule::STATUS_CANCELLED]);
+
+        return redirect()->route('admin.schedules.index')->with('success', 'Jadwal dibatalkan.');
+    }
+
+    private function rejected(string $action): RedirectResponse
+    {
+        return redirect()->route('admin.schedules.index')
+            ->with('error', "Hanya jadwal yang masih terjadwal yang bisa {$action}.");
     }
 
     /** Tandai selesai, sehingga jadwal pindah ke Riwayat Kontrol pasien. Catatan boleh diperbarui. */
