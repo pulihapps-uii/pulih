@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\RendersPage;
 use App\Models\ControlSchedule;
 use App\Models\EmailReminder;
 use App\Models\Patient;
+use App\Support\DashboardCharts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 
@@ -13,7 +14,7 @@ class DashboardController
 {
     use RendersPage;
 
-    public function __invoke(): View|JsonResponse
+    public function __invoke(DashboardCharts $charts): View|JsonResponse
     {
         $reminders = EmailReminder::query()
             ->selectRaw('status_kirim, count(*) as total')
@@ -28,6 +29,7 @@ class DashboardController
                 EmailReminder::STATUS_SENT => (int) ($reminders[EmailReminder::STATUS_SENT] ?? 0),
                 EmailReminder::STATUS_FAILED => (int) ($reminders[EmailReminder::STATUS_FAILED] ?? 0),
             ],
+            'charts' => $charts->toArray(),
             'upcomingSchedules' => ControlSchedule::query()->upcoming()->with('patient')->limit(5)->get(),
             'recentReminders' => EmailReminder::query()->with('patient')->latest()->latest('id')->limit(5)->get(),
         ]);
