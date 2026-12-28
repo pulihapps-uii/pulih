@@ -76,7 +76,7 @@ class ReminderController
 
         return $result
             ? $this->result($result)
-            : $this->back('error', 'Hanya reminder yang gagal yang bisa dikirim ulang.');
+            : $this->back('error', 'Hanya reminder yang gagal, atau yang antre lebih dari 5 menit, yang bisa dikirim ulang. Bila sedang dikirim, tunggu sebentar.');
     }
 
     private function result(EmailReminder $reminder): RedirectResponse

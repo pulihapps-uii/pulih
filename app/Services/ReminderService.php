@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\ControlSchedule;
 use App\Models\EmailReminder;
 use App\Models\Patient;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -15,6 +16,9 @@ use Throwable;
  */
 class ReminderService
 {
+    /** Reminder `queued` yang dibuat lebih lama dari ini dianggap terputus prosesnya. */
+    private const STUCK_AFTER_MINUTES = 5;
+
     public function send(Admin $admin, Patient $patient, ?ControlSchedule $schedule, string $subject, string $message): EmailReminder
     {
         // Dicatat sebelum dikirim, supaya tetap ada jejak bila proses terputus.
@@ -32,26 +36,40 @@ class ReminderService
     }
 
     /**
-     * Kirim ulang reminder yang gagal. Null bila statusnya bukan (atau sudah tidak lagi) `failed`.
+     * Kirim ulang reminder yang gagal, atau yang tertahan `queued` lebih dari 5 menit.
+     * Null bila belum boleh, atau sedang dikirim ulang oleh klik lain.
      */
     public function resend(EmailReminder $reminder): ?EmailReminder
     {
-        // Diklaim dalam satu query, jadi dua klik bersamaan tidak mengirim dua email.
-        $claimed = EmailReminder::query()
-            ->whereKey($reminder->id)
-            ->where('status_kirim', EmailReminder::STATUS_FAILED)
-            ->update(['status_kirim' => EmailReminder::STATUS_QUEUED]);
+        // Kunci dipegang selama pengiriman, jadi dua klik bersamaan tidak mengirim dua email.
+        // Bila proses terputus sebelum kunci dilepas, kuncinya kedaluwarsa sendiri.
+        $lock = Cache::lock("reminder-resend:{$reminder->id}", self::STUCK_AFTER_MINUTES * 60);
 
-        if ($claimed === 0) {
+        if (! $lock->get()) {
             return null;
         }
 
-        $reminder->refresh();
+        try {
+            // Dibaca ulang setelah terkunci, karena klik sebelumnya mungkin sudah mengubah statusnya.
+            $reminder->refresh();
 
-        // Pakai email pasien yang tercatat sekarang, bila sudah diperbaiki sejak kegagalan.
-        $reminder->update(['email_tujuan' => $reminder->patient->email]);
+            $stuck = $reminder->status_kirim === EmailReminder::STATUS_QUEUED
+                && $reminder->created_at->lt(now()->subMinutes(self::STUCK_AFTER_MINUTES));
 
-        return $this->deliver($reminder);
+            if ($reminder->status_kirim !== EmailReminder::STATUS_FAILED && ! $stuck) {
+                return null;
+            }
+
+            // Pakai email pasien yang tercatat sekarang, bila sudah diperbaiki sejak kegagalan.
+            $reminder->update([
+                'status_kirim' => EmailReminder::STATUS_QUEUED,
+                'email_tujuan' => $reminder->patient->email,
+            ]);
+
+            return $this->deliver($reminder);
+        } finally {
+            $lock->release();
+        }
     }
 
     private function deliver(EmailReminder $reminder): EmailReminder
