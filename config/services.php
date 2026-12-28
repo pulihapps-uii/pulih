@@ -14,6 +14,11 @@ return [
     |
     */
 
+    'api' => [
+        'token_admin' => env('API_TOKEN_ADMIN'),
+        'token_baca' => env('API_TOKEN_BACA'),
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
