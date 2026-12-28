@@ -115,6 +115,23 @@ class AdminScheduleTest extends TestCase
         $this->assertSame([$schedule->id], $histories->pluck('id')->all());
     }
 
+    public function test_hanya_jadwal_hari_ini_atau_lewat_yang_bisa_ditandai_selesai(): void
+    {
+        $patient = $this->patient();
+        $lewat = $this->schedule($patient, '2026-12-15');
+        $besok = $this->schedule($patient, '2026-12-17');
+        $this->actingAs($this->admin(), 'admin');
+
+        // Hari ini 2026-12-16 (jadwal hari ini diuji di test sebelumnya).
+        $this->patch(route('admin.schedules.complete', $besok))
+            ->assertRedirect(route('admin.schedules.index'))
+            ->assertSessionHas('error');
+        $this->assertSame(ControlSchedule::STATUS_SCHEDULED, $besok->fresh()->status);
+
+        $this->patch(route('admin.schedules.complete', $lewat))->assertSessionHas('success');
+        $this->assertSame(ControlSchedule::STATUS_COMPLETED, $lewat->fresh()->status);
+    }
+
     public function test_jadwal_batal_tidak_bisa_ditandai_selesai(): void
     {
         $schedule = $this->schedule($this->patient(), '2026-12-18', ControlSchedule::STATUS_CANCELLED);

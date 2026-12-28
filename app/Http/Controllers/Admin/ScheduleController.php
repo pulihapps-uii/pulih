@@ -103,6 +103,11 @@ class ScheduleController
                 ->with('error', 'Hanya jadwal yang masih terjadwal yang bisa ditandai selesai.');
         }
 
+        if ($schedule->tanggal_kontrol->gt(today())) {
+            return redirect()->route('admin.schedules.index')
+                ->with('error', 'Jadwal yang tanggalnya belum tiba tidak bisa ditandai selesai.');
+        }
+
         $schedule->update([
             'status' => ControlSchedule::STATUS_COMPLETED,
             // Catatan kosong tidak menghapus catatan lama.
