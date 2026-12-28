@@ -39,6 +39,9 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
     Route::patch('patients/{patient}/account', [AdminPatientController::class, 'account'])
         ->whereNumber('patient')
         ->name('patients.account');
+    Route::delete('patients/{patient}', [AdminPatientController::class, 'destroy'])
+        ->whereNumber('patient')
+        ->name('patients.destroy');
 
     Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
     Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');

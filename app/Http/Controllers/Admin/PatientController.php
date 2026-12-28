@@ -98,6 +98,20 @@ class PatientController
             ->with('success', "Akun {$patient->nama_lengkap} {$label}.");
     }
 
+    /** Hanya untuk pasien tanpa jadwal dan reminder, mis. salah daftar. Akunnya ikut terhapus (cascade). */
+    public function destroy(Patient $patient): RedirectResponse
+    {
+        if ($patient->controlSchedules()->exists() || $patient->emailReminders()->exists()) {
+            return redirect()->route('admin.patients.index')
+                ->with('error', "{$patient->nama_lengkap} sudah punya jadwal atau reminder, jadi tidak bisa dihapus. Nonaktifkan akunnya saja.");
+        }
+
+        $patient->delete();
+
+        return redirect()->route('admin.patients.index')
+            ->with('success', "Pasien {$patient->nama_lengkap} dihapus.");
+    }
+
     private function hasSameNameAndBirthDate(string $name, string $birthDate, ?int $exceptId = null): bool
     {
         return Patient::query()
