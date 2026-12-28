@@ -44,6 +44,62 @@ class AdminScheduleTest extends TestCase
         $this->assertSame(0, ControlSchedule::count());
     }
 
+    public function test_jam_yang_sudah_lewat_hari_ini_ditolak(): void
+    {
+        $patient = $this->patient();
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['id_pasien' => $patient->id, 'tanggal_kontrol' => '2026-12-16', 'poli_layanan' => 'Poli Umum'];
+
+        // Sekarang 2026-12-16 10:00.
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '09:59'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame(0, ControlSchedule::count());
+
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '10:01'])
+            ->assertSessionHas('success');
+        $this->assertSame(1, ControlSchedule::count());
+    }
+
+    public function test_jadwal_bentrok_untuk_pasien_yang_sama_ditolak(): void
+    {
+        $patient = $this->patient();
+        $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30']);
+        $this->schedule($patient, '2026-12-18', ControlSchedule::STATUS_CANCELLED, ['waktu_kontrol' => '09:00']);
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['id_pasien' => $patient->id, 'tanggal_kontrol' => '2026-12-18', 'poli_layanan' => 'Poli Umum'];
+
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '08:30'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame(2, ControlSchedule::count());
+
+        // Jadwal yang batal tidak menghalangi, begitu juga jadwal milik pasien lain.
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '09:00'])
+            ->assertSessionHas('success');
+        $this->post(route('admin.schedules.store'), ['id_pasien' => $this->patient()->id, 'waktu_kontrol' => '08:30'] + $data)
+            ->assertSessionHas('success');
+        $this->assertSame(4, ControlSchedule::count());
+    }
+
+    public function test_ubah_jadwal_tidak_bentrok_dengan_dirinya_sendiri(): void
+    {
+        $patient = $this->patient();
+        $schedule = $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30']);
+        $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '09:00']);
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['tanggal_kontrol' => '2026-12-18', 'poli_layanan' => 'Poli Jantung'];
+
+        $this->put(route('admin.schedules.update', $schedule), $data + ['waktu_kontrol' => '08:30'])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success');
+        $this->assertSame('Poli Jantung', $schedule->fresh()->poli_layanan);
+
+        $this->put(route('admin.schedules.update', $schedule), $data + ['waktu_kontrol' => '09:00'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->put(route('admin.schedules.update', $schedule), ['tanggal_kontrol' => '2026-12-16', 'waktu_kontrol' => '09:00'] + $data)
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame('08:30', $schedule->fresh()->waktu_kontrol);
+    }
+
     public function test_tandai_selesai_memindahkan_ke_riwayat_pasien(): void
     {
         $patient = $this->patient();

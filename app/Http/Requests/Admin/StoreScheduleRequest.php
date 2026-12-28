@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\ControlSchedule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Carbon;
+use Illuminate\Validation\Validator;
 
 class StoreScheduleRequest extends FormRequest
 {
@@ -21,6 +24,44 @@ class StoreScheduleRequest extends FormRequest
             'poli_layanan' => ['required', 'string', 'max:100'],
             'catatan' => ['nullable', 'string', 'max:2000'],
         ];
+    }
+
+    /**
+     * Pemeriksaan yang butuh tanggal dan jam sekaligus, dijalankan setelah rules().
+     *
+     * @return list<callable>
+     */
+    public function after(): array
+    {
+        return [function (Validator $validator) {
+            if ($validator->errors()->hasAny(['id_pasien', 'tanggal_kontrol', 'waktu_kontrol'])) {
+                return;
+            }
+
+            $tanggal = $this->input('tanggal_kontrol');
+            $jam = $this->input('waktu_kontrol');
+
+            if (Carbon::createFromFormat('Y-m-d H:i', "{$tanggal} {$jam}")->isPast()) {
+                $validator->errors()->add('waktu_kontrol', 'Jam Kontrol sudah lewat.');
+
+                return;
+            }
+
+            // Hanya ada saat mengubah jadwal; pasiennya diambil dari jadwal itu.
+            $schedule = $this->route('schedule');
+
+            $bentrok = ControlSchedule::query()
+                ->where('id_pasien', $schedule?->id_pasien ?? $this->integer('id_pasien'))
+                ->where('status', ControlSchedule::STATUS_SCHEDULED)
+                ->whereDate('tanggal_kontrol', $tanggal)
+                ->where('waktu_kontrol', "{$jam}:00")
+                ->when($schedule, fn ($query) => $query->whereKeyNot($schedule->id))
+                ->exists();
+
+            if ($bentrok) {
+                $validator->errors()->add('waktu_kontrol', 'Pasien ini sudah punya jadwal pada tanggal dan jam tersebut.');
+            }
+        }];
     }
 
     /** @return array<string, string> */
