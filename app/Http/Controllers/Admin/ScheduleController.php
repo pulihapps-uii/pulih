@@ -30,16 +30,9 @@ class ScheduleController
         ], true) ? $status : null;
 
         $search = $this->searchTerm($request);
-        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
 
-        $schedules = ControlSchedule::query()
-            ->with('patient')
+        $schedules = $this->matchingSchedules($search)
             ->when($status, fn (Builder $query) => $query->where('status', $status))
-            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $inner) => $inner
-                ->whereRaw("poli_layanan like ? escape '!'", [$like])
-                ->orWhereHas('patient', fn (Builder $patient) => $patient->whereRaw("nama_lengkap like ? escape '!'", [$like]))))
-            ->orderByDesc('tanggal_kontrol')
-            ->orderByDesc('waktu_kontrol')
             ->paginate(15)
             ->withQueryString();
 
@@ -47,6 +40,39 @@ class ScheduleController
         $patients = Patient::query()->orderBy('nama_lengkap')->get(['id', 'nama_lengkap', 'nik']);
 
         return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status', 'search'));
+    }
+
+    /** Data ringkas untuk `?search=`. Kolom ditulis satu per satu agar data pasien lain tidak ikut terkirim. */
+    public function data(Request $request): JsonResponse
+    {
+        $schedules = $this->matchingSchedules($this->searchTerm($request))->limit(10)->get();
+
+        return response()->json(['data' => $schedules->map(fn (ControlSchedule $schedule) => [
+            'id' => $schedule->id,
+            'nama_pasien' => $schedule->patient->nama_lengkap,
+            'tanggal_kontrol' => $schedule->tanggal_kontrol->toDateString(),
+            'waktu_kontrol' => $schedule->waktu_kontrol,
+            'poli_layanan' => $schedule->poli_layanan,
+            'status' => $schedule->status,
+        ])]);
+    }
+
+    /**
+     * Jadwal terbaru dulu, dicari pada poli/layanan dan nama pasien. Kata kosong berarti tanpa filter.
+     *
+     * @return Builder<ControlSchedule>
+     */
+    private function matchingSchedules(string $search): Builder
+    {
+        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+
+        return ControlSchedule::query()
+            ->with('patient')
+            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $inner) => $inner
+                ->whereRaw("poli_layanan like ? escape '!'", [$like])
+                ->orWhereHas('patient', fn (Builder $patient) => $patient->whereRaw("nama_lengkap like ? escape '!'", [$like]))))
+            ->orderByDesc('tanggal_kontrol')
+            ->orderByDesc('waktu_kontrol');
     }
 
     public function store(StoreScheduleRequest $request): RedirectResponse

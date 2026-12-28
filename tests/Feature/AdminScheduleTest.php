@@ -154,4 +154,56 @@ class AdminScheduleTest extends TestCase
         $this->assertSame(1, $response->viewData('activeScheduleCount'));
         $this->assertSame(['queued' => 0, 'sent' => 0, 'failed' => 1], $response->viewData('reminderCounts'));
     }
+
+    public function test_data_jadwal_hanya_berisi_kolom_yang_diizinkan(): void
+    {
+        $patient = $this->patient(['nama_lengkap' => 'Siti Aminah']);
+        $schedule = $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30', 'catatan' => 'CATATAN-MEDIS']);
+
+        // assertExactJson gagal bila ada kolom tambahan, mis. NIK, email, atau catatan.
+        $this->actingAs($this->admin(), 'admin')->getJson(route('admin.schedules.data'))
+            ->assertOk()
+            ->assertExactJson(['data' => [[
+                'id' => $schedule->id,
+                'nama_pasien' => 'Siti Aminah',
+                'tanggal_kontrol' => '2026-12-18',
+                'waktu_kontrol' => '08:30',
+                'poli_layanan' => 'Poli Umum',
+                'status' => ControlSchedule::STATUS_SCHEDULED,
+            ]]]);
+    }
+
+    public function test_data_jadwal_mengikuti_pencarian_dan_maksimal_10(): void
+    {
+        $siti = $this->patient(['nama_lengkap' => 'Siti Aminah']);
+        $budi = $this->patient(['nama_lengkap' => 'Budi Santoso']);
+        $milikSiti = $this->schedule($siti, '2026-12-18');
+        $jantung = $this->schedule($budi, '2026-12-19', attributes: ['poli_layanan' => 'Poli Jantung', 'catatan' => 'rahasia']);
+        $this->actingAs($this->admin(), 'admin');
+        $ids = fn (string $search) => $this->getJson(route('admin.schedules.data', ['search' => $search]))
+            ->assertOk()->json('data.*.id');
+
+        $this->assertSame([$milikSiti->id], $ids('siti'));
+        $this->assertSame([$jantung->id], $ids('jantung'));
+        // Sama seperti halaman jadwal: catatan tidak dicari, dan % bukan wildcard.
+        $this->assertSame([], $ids('rahasia'));
+        $this->assertSame([], $ids('%'));
+
+        foreach (range(1, 10) as $hari) {
+            $this->schedule($siti, today()->addDays($hari + 10)->toDateString());
+        }
+        $this->assertCount(10, $ids(''));
+        $this->assertCount(10, $ids('siti'));
+    }
+
+    public function test_data_jadwal_ditolak_untuk_tamu_dan_pasien(): void
+    {
+        $patient = $this->patient();
+        $this->schedule($patient, '2026-12-18');
+
+        $this->getJson(route('admin.schedules.data'))->assertRedirect(route('admin.login'));
+        $this->actingAs($patient, 'patient')
+            ->getJson(route('admin.schedules.data'))
+            ->assertRedirect(route('admin.login'));
+    }
 }

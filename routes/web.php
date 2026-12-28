@@ -47,6 +47,7 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
         ->name('patients.destroy');
 
     Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('schedules/data', [AdminScheduleController::class, 'data'])->name('schedules.data');
     Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');
     Route::put('schedules/{schedule}', [AdminScheduleController::class, 'update'])
         ->whereNumber('schedule')
