@@ -9,5 +9,7 @@ if (app()->environment('local', 'testing')) {
     Route::middleware('throttle:60,1')->group(function () {
         Route::get('/jadwal', [JadwalController::class, 'index']);
         Route::post('/jadwal', [JadwalController::class, 'store']);
+        Route::put('/jadwal', [JadwalController::class, 'update']);
+        Route::delete('/jadwal', [JadwalController::class, 'destroy']);
     });
 }

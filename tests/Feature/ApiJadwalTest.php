@@ -7,7 +7,7 @@ use App\Models\Patient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** API jadwal kontrol: GET dan POST /api/jadwal. */
+/** API jadwal kontrol: GET, POST, PUT, dan DELETE /api/jadwal. */
 class ApiJadwalTest extends TestCase
 {
     use RefreshDatabase;
@@ -130,5 +130,115 @@ class ApiJadwalTest extends TestCase
             ->assertJsonValidationErrors('waktu_kontrol');
 
         $this->assertSame(1, ControlSchedule::count());
+    }
+
+    public function test_put_mengubah_jadwal_tanpa_bentrok_dengan_dirinya_sendiri(): void
+    {
+        $schedule = $this->schedule($this->subject, '2026-12-18', attributes: ['waktu_kontrol' => '08:30', 'catatan' => 'Lama']);
+
+        $this->withToken('token-admin')->putJson("/api/jadwal?id={$schedule->id}", $this->body([
+            'id_pasien' => $this->patient()->id,
+            'poli_layanan' => 'Poli Jantung',
+            'status' => ControlSchedule::STATUS_COMPLETED,
+        ]))->assertOk()->assertJsonPath('data.poli_layanan', 'Poli Jantung');
+
+        $schedule->refresh();
+        $this->assertSame('Poli Jantung', $schedule->poli_layanan);
+        $this->assertNull($schedule->catatan);
+        // Pasien dan status tidak ikut berubah.
+        $this->assertSame($this->subject->id, $schedule->id_pasien);
+        $this->assertSame(ControlSchedule::STATUS_SCHEDULED, $schedule->status);
+    }
+
+    public function test_put_422_waktu_lewat_dan_jadwal_bentrok(): void
+    {
+        $this->schedule($this->subject, '2026-12-18', attributes: ['waktu_kontrol' => '09:00']);
+        $schedule = $this->schedule($this->subject, '2026-12-18', attributes: ['waktu_kontrol' => '08:30']);
+        $this->withToken('token-admin');
+        $url = "/api/jadwal?id={$schedule->id}";
+
+        $this->putJson($url, $this->body(['waktu_kontrol' => '09:00']))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('waktu_kontrol');
+        $this->putJson($url, $this->body(['tanggal_kontrol' => '2026-12-16', 'waktu_kontrol' => '09:59']))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('waktu_kontrol');
+
+        $this->assertSame('08:30', $schedule->fresh()->waktu_kontrol);
+    }
+
+    public function test_put_409_jadwal_selesai_atau_batal(): void
+    {
+        foreach ([ControlSchedule::STATUS_COMPLETED, ControlSchedule::STATUS_CANCELLED] as $status) {
+            $schedule = $this->schedule($this->subject, '2026-12-18', $status);
+
+            $this->withToken('token-admin')->putJson("/api/jadwal?id={$schedule->id}", $this->body(['poli_layanan' => 'Poli Jantung']))
+                ->assertConflict();
+
+            $this->assertSame('Poli Umum', $schedule->fresh()->poli_layanan);
+        }
+    }
+
+    public function test_delete_jadwal_terjadwal_dan_batal(): void
+    {
+        foreach ([ControlSchedule::STATUS_SCHEDULED, ControlSchedule::STATUS_CANCELLED] as $status) {
+            $schedule = $this->schedule($this->subject, '2026-12-18', $status);
+
+            $this->withToken('token-admin')->deleteJson("/api/jadwal?id={$schedule->id}")->assertOk();
+
+            $this->assertModelMissing($schedule);
+        }
+    }
+
+    public function test_delete_409_jadwal_selesai(): void
+    {
+        $schedule = $this->schedule($this->subject, '2026-12-15', ControlSchedule::STATUS_COMPLETED);
+
+        $this->withToken('token-admin')->deleteJson("/api/jadwal?id={$schedule->id}")->assertConflict();
+
+        $this->assertModelExists($schedule);
+    }
+
+    public function test_put_dan_delete_khusus_token_admin(): void
+    {
+        $schedule = $this->schedule($this->subject, '2026-12-18');
+        $url = "/api/jadwal?id={$schedule->id}";
+
+        $this->putJson($url, $this->body())->assertUnauthorized();
+        $this->deleteJson($url)->assertUnauthorized();
+
+        $this->withToken('token-baca');
+        $this->putJson($url, $this->body(['poli_layanan' => 'Poli Jantung']))->assertForbidden();
+        $this->deleteJson($url)->assertForbidden();
+
+        $this->assertSame('Poli Umum', $schedule->fresh()->poli_layanan);
+    }
+
+    public function test_put_dan_delete_400_id_kosong_atau_bukan_angka(): void
+    {
+        $this->withToken('token-admin');
+
+        foreach (['/api/jadwal', '/api/jadwal?id=', '/api/jadwal?id=abc'] as $url) {
+            $this->putJson($url, $this->body())->assertBadRequest();
+            $this->deleteJson($url)->assertBadRequest();
+        }
+    }
+
+    public function test_put_dan_delete_404_jadwal_tidak_ada(): void
+    {
+        $this->withToken('token-admin');
+
+        $this->putJson('/api/jadwal?id=999', $this->body())->assertNotFound();
+        $this->deleteJson('/api/jadwal?id=999')->assertNotFound();
+    }
+
+    public function test_put_400_json_rusak(): void
+    {
+        $schedule = $this->schedule($this->subject, '2026-12-18');
+
+        $this->call('PUT', "/api/jadwal?id={$schedule->id}", server: [
+            'HTTP_AUTHORIZATION' => 'Bearer token-admin',
+            'CONTENT_TYPE' => 'application/json',
+        ], content: '{rusak')->assertBadRequest();
     }
 }
