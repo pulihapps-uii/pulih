@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\PatientAuthController;
 use App\Http\Controllers\Patient\DashboardController as PatientDashboardController;
 use App\Http\Controllers\Patient\HistoryController as PatientHistoryController;
 use App\Http\Controllers\Patient\ScheduleController as PatientScheduleController;
+use App\Http\Controllers\PublicController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsurePatient;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +63,15 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
     Route::post('reminders/{reminder}/resend', [AdminReminderController::class, 'resend'])
         ->whereNumber('reminder')
         ->name('reminders.resend');
+});
+
+// Halaman informasi puskesmas, tanpa login.
+Route::name('public.')->controller(PublicController::class)->group(function () {
+    Route::get('puskesmas', 'home')->name('home');
+    Route::get('profil', 'profile')->name('profile');
+    Route::get('layanan', 'services')->name('services');
+    Route::get('berita', 'news')->name('news');
+    Route::get('kontak', 'contact')->name('contact');
 });
 
 // Portal pasien hanya baca (BR-05): tidak ada route POST/PATCH di sini.
