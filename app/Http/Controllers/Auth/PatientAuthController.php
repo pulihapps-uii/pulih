@@ -35,6 +35,8 @@ class PatientAuthController
         $limits = [
             'patient-login:'.sha1($name.'|'.$request->ip()) => 5,
             'patient-login-ip:'.$request->ip() => 30,
+            // Tanpa IP, supaya batas per nama tidak bisa dilewati dengan berganti IP.
+            'patient-login-name:'.sha1($name) => 20,
         ];
 
         foreach ($limits as $key => $maxAttempts) {
