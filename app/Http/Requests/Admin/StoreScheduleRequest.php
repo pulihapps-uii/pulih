@@ -7,6 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Validator;
 
+/** Aturan jadwal baru, dipakai form admin dan POST /api/jadwal. */
 class StoreScheduleRequest extends FormRequest
 {
     public function authorize(): bool
