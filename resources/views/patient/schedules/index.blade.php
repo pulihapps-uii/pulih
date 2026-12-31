@@ -3,221 +3,60 @@
 @section('title', 'Jadwal Kontrol')
 
 @php
-    use Illuminate\Contracts\Routing\UrlRoutable;
     use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
     use Illuminate\Support\Str;
 
-    $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
-    $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
-    $hasShowRoute = Route::has('patient.schedules.show');
+    $schedulesUrl = route('patient.schedules.index');
+    $historyUrl = route('patient.history.index');
 
-    $toCarbon = static function ($value): ?Carbon {
-        if (empty($value)) {
-            return null;
-        }
-        try {
-            return $value instanceof \DateTimeInterface
-                ? Carbon::instance($value)->copy()
-                : Carbon::parse((string) $value);
-        } catch (\Throwable) {
-            return null;
-        }
-    };
-
-    $hasExplicitDateParam = request()->filled('date') || request()->filled('tanggal');
-    $rawSelectedDate = $selectedDate ?? request()->query('date') ?? request()->query('tanggal');
-    $selectedCarbon = $toCarbon($rawSelectedDate);
-
-    // Tanggal referensi untuk menentukan minggu aktif (default hari ini)
-    $rawWeekParam = request()->query('week');
-    $referenceCarbon = $selectedCarbon
-        ?? $toCarbon($rawWeekParam)
-        ?? today();
-
-    $selectedDateStr = $selectedCarbon?->toDateString();
+    $hasExplicitDateParam = request()->filled('date');
+    $selectedCarbon = $selectedDate;
     $todayStr = today()->toDateString();
+    $schedulesCollection = $schedules;
 
-    $schedulesCollection = collect($schedules ?? []);
+    $datesWithSchedules = $schedules->map(fn ($item) => $item->tanggal_kontrol->toDateString());
 
-    // Peta tanggal yang memiliki jadwal dari koleksi $schedules (serta $scheduledDates bila dikirim backend)
-    $datesWithSchedules = [];
-    foreach ($schedulesCollection as $item) {
-        $itemDate = $toCarbon($item->tanggal_kontrol ?? null)?->toDateString();
-        if ($itemDate) {
-            $datesWithSchedules[$itemDate] = ($datesWithSchedules[$itemDate] ?? 0) + 1;
-        }
-    }
-    if (! empty($scheduledDates) && is_iterable($scheduledDates)) {
-        foreach ($scheduledDates as $d) {
-            $dStr = $toCarbon($d)?->toDateString();
-            if ($dStr) {
-                $datesWithSchedules[$dStr] = max(1, $datesWithSchedules[$dStr] ?? 1);
-            }
-        }
-    }
-
-    $shortDayNames = [
-        Carbon::MONDAY => 'Sen',
-        Carbon::TUESDAY => 'Sel',
-        Carbon::WEDNESDAY => 'Rab',
-        Carbon::THURSDAY => 'Kam',
-        Carbon::FRIDAY => 'Jum',
-        Carbon::SATURDAY => 'Sab',
-        Carbon::SUNDAY => 'Min',
-    ];
-
-    // Normalisasi $weekDays (mendukung array/Collection Carbon, array asosiatif/objek dari BE-3, atau fallback otomatis Senin-Minggu)
-    $rawWeekDays = collect($weekDays ?? []);
-    if ($rawWeekDays->isEmpty()) {
-        $weekStart = $referenceCarbon->copy()->startOfWeek(Carbon::MONDAY);
-        $rawWeekDays = collect(range(0, 6))->map(fn (int $offset) => $weekStart->copy()->addDays($offset));
-    }
-
-    $normalizedWeekDays = $rawWeekDays->map(function ($rawDay) use (
-        $toCarbon,
-        $shortDayNames,
-        $selectedDateStr,
-        $todayStr,
-        $datesWithSchedules,
-        $schedulesUrl
-    ): array {
-        if ($rawDay instanceof \DateTimeInterface || is_string($rawDay)) {
-            $dayCarbon = $toCarbon($rawDay) ?? today();
-            $explicitSelected = null;
-            $explicitToday = null;
-            $explicitHasSchedule = null;
-            $explicitUrl = null;
-        } else {
-            $dateCandidate = data_get($rawDay, 'date')
-                ?? data_get($rawDay, 'tanggal')
-                ?? data_get($rawDay, 'carbon')
-                ?? data_get($rawDay, 'day');
-            $dayCarbon = $toCarbon($dateCandidate) ?? today();
-
-            $explicitSelected = data_get($rawDay, 'is_selected')
-                ?? data_get($rawDay, 'is_active')
-                ?? data_get($rawDay, 'active')
-                ?? data_get($rawDay, 'selected');
-
-            $explicitToday = data_get($rawDay, 'is_today') ?? data_get($rawDay, 'today');
-
-            $countCandidate = data_get($rawDay, 'schedules_count') ?? data_get($rawDay, 'count');
-            $boolCandidate = data_get($rawDay, 'has_schedule') ?? data_get($rawDay, 'has_schedules');
-
-            if (is_bool($boolCandidate)) {
-                $explicitHasSchedule = $boolCandidate;
-            } elseif ($countCandidate !== null) {
-                $explicitHasSchedule = ((int) $countCandidate) > 0;
-            } else {
-                $explicitHasSchedule = null;
-            }
-
-            $explicitUrl = data_get($rawDay, 'url');
-        }
-
-        $dateStr = $dayCarbon->toDateString();
-        $isSelected = is_bool($explicitSelected)
-            ? $explicitSelected
-            : ($selectedDateStr !== null && $dateStr === $selectedDateStr);
-
-        $isToday = is_bool($explicitToday) ? $explicitToday : ($dateStr === $todayStr);
-        $hasSchedule = is_bool($explicitHasSchedule)
-            ? $explicitHasSchedule
-            : isset($datesWithSchedules[$dateStr]);
+    $normalizedWeekDays = $weekDays->map(function (array $day) use ($selectedCarbon, $todayStr, $datesWithSchedules, $schedulesUrl): array {
+        $date = $day['date'];
+        $dateStr = $date->toDateString();
 
         return [
-            'carbon' => $dayCarbon,
+            'carbon' => $date,
             'date_str' => $dateStr,
-            'day_short' => $shortDayNames[$dayCarbon->dayOfWeek] ?? $dayCarbon->copy()->locale('id')->translatedFormat('D'),
-            'day_full' => $dayCarbon->copy()->locale('id')->translatedFormat('l, d F Y'),
-            'day_num' => $dayCarbon->format('d'),
-            'is_selected' => $isSelected,
-            'is_today' => $isToday,
-            'has_schedule' => $hasSchedule,
-            'url' => is_string($explicitUrl) && $explicitUrl !== '' ? $explicitUrl : ($schedulesUrl . '?date=' . $dateStr),
+            'day_short' => $date->copy()->locale('id')->translatedFormat('D'),
+            'day_full' => $date->copy()->locale('id')->translatedFormat('l, d F Y'),
+            'day_num' => $date->format('d'),
+            'is_selected' => $dateStr === $selectedCarbon->toDateString(),
+            'is_today' => $dateStr === $todayStr,
+            'has_schedule' => $datesWithSchedules->contains($dateStr),
+            'url' => $schedulesUrl.'?date='.$dateStr,
         ];
-    })->values();
+    });
 
-    // Pastikan selalu ada 1 kapsul tanggal aktif menonjol pada strip kalender mingguan (sesuai Layar 2 Referensi)
-    if (! $normalizedWeekDays->contains('is_selected', true) && $normalizedWeekDays->isNotEmpty()) {
-        $fallbackTarget = $selectedDateStr ?? $todayStr;
-        $targetIndex = $normalizedWeekDays->search(fn (array $d) => $d['date_str'] === $fallbackTarget);
-        if ($targetIndex === false) {
-            $targetIndex = 0;
-        }
-        $normalizedWeekDays = $normalizedWeekDays->map(function (array $d, int $idx) use ($targetIndex): array {
-            $d['is_selected'] = ($idx === $targetIndex);
+    $activeDayItem = $normalizedWeekDays->firstWhere('is_selected', true);
 
-            return $d;
-        });
-    }
-
-    $activeDayItem = $normalizedWeekDays->firstWhere('is_selected', true) ?? $normalizedWeekDays->first();
-    $headerReferenceCarbon = $activeDayItem['carbon'] ?? $referenceCarbon;
-
-    $firstWeekDay = $normalizedWeekDays->first()['carbon'] ?? $referenceCarbon->copy()->startOfWeek(Carbon::MONDAY);
-    $lastWeekDay = $normalizedWeekDays->last()['carbon'] ?? $referenceCarbon->copy()->endOfWeek(Carbon::SUNDAY);
+    $firstWeekDay = $normalizedWeekDays->first()['carbon'];
+    $lastWeekDay = $normalizedWeekDays->last()['carbon'];
 
     // Header Bulan & Tahun Tebal (mis. "Desember 2026")
-    $monthYearHeading = $headerReferenceCarbon->copy()->locale('id')->translatedFormat('F Y');
+    $monthYearHeading = $selectedCarbon->copy()->locale('id')->translatedFormat('F Y');
 
     if ($firstWeekDay->month === $lastWeekDay->month) {
-        $weekRangeLabel = $firstWeekDay->format('d') . ' – ' . $lastWeekDay->copy()->locale('id')->translatedFormat('d F Y');
-    } elseif ($firstWeekDay->year === $lastWeekDay->year) {
-        $weekRangeLabel = $firstWeekDay->copy()->locale('id')->translatedFormat('d M')
-            . ' – '
-            . $lastWeekDay->copy()->locale('id')->translatedFormat('d M Y');
+        $weekRangeLabel = $firstWeekDay->format('d').' – '.$lastWeekDay->copy()->locale('id')->translatedFormat('d F Y');
     } else {
-        $weekRangeLabel = $firstWeekDay->copy()->locale('id')->translatedFormat('d M Y')
-            . ' – '
-            . $lastWeekDay->copy()->locale('id')->translatedFormat('d M Y');
+        $firstPattern = $firstWeekDay->year === $lastWeekDay->year ? 'd M' : 'd M Y';
+        $weekRangeLabel = $firstWeekDay->copy()->locale('id')->translatedFormat($firstPattern)
+            .' – '.$lastWeekDay->copy()->locale('id')->translatedFormat('d M Y');
     }
 
-    $prevWeekCarbon = $headerReferenceCarbon->copy()->subWeek();
-    $nextWeekCarbon = $headerReferenceCarbon->copy()->addWeek();
+    $prevWeekUrl = $schedulesUrl.'?date='.$selectedCarbon->copy()->subWeek()->toDateString().'&week='.$firstWeekDay->copy()->subWeek()->toDateString();
+    $nextWeekUrl = $schedulesUrl.'?date='.$selectedCarbon->copy()->addWeek()->toDateString().'&week='.$firstWeekDay->copy()->addWeek()->toDateString();
+    $todayUrl = $schedulesUrl.'?date='.$todayStr;
+    $allWeekUrl = $schedulesUrl.'?week='.$firstWeekDay->toDateString();
 
-    $prevWeekUrl = $schedulesUrl . '?date=' . $prevWeekCarbon->toDateString() . '&week=' . $firstWeekDay->copy()->subWeek()->toDateString();
-    $nextWeekUrl = $schedulesUrl . '?date=' . $nextWeekCarbon->toDateString() . '&week=' . $firstWeekDay->copy()->addWeek()->toDateString();
-    $todayUrl = $schedulesUrl . '?date=' . $todayStr;
-    $allWeekUrl = $schedulesUrl . '?week=' . $firstWeekDay->toDateString();
-
-    $formatDate = static function ($dateValue, string $pattern = 'l, d F Y') use ($toCarbon): string {
-        $parsed = $toCarbon($dateValue);
-        if (! $parsed) {
-            return empty($dateValue) ? '-' : (string) $dateValue;
-        }
-
-        return $parsed->locale('id')->translatedFormat($pattern);
-    };
-
-    $formatTime = static function ($timeValue): string {
-        if (empty($timeValue)) {
-            return '-';
-        }
-        $raw = trim((string) $timeValue);
-        if (str_ends_with(strtoupper($raw), 'WIB')) {
-            return $raw;
-        }
-        try {
-            return Carbon::parse($raw)->format('H:i') . ' WIB';
-        } catch (\Throwable) {
-            return $raw . ' WIB';
-        }
-    };
-
-    $detailUrl = static function ($item) use ($hasShowRoute): string {
-        if (empty($item?->id)) {
-            return '#';
-        }
-        if ($hasShowRoute) {
-            $param = $item instanceof UrlRoutable ? $item : $item->id;
-
-            return route('patient.schedules.show', $param);
-        }
-
-        return url('/kontrol/' . $item->id);
-    };
+    $formatDate = static fn ($date, string $pattern = 'l, d F Y'): string => $date->copy()->locale('id')->translatedFormat($pattern);
+    $formatTime = static fn (?string $time): string => $time ? $time.' WIB' : '-';
+    $detailUrl = static fn ($item): string => route('patient.schedules.show', $item->id);
 @endphp
 
 @section('content')

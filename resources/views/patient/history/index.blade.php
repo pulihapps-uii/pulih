@@ -3,98 +3,19 @@
 @section('title', 'Riwayat Kontrol')
 
 @php
-    use Illuminate\Contracts\Pagination\Paginator as PaginatorContract;
-    use Illuminate\Contracts\Routing\UrlRoutable;
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
     use Illuminate\Support\Str;
 
-    $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
-    $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
-    $hasShowRoute = Route::has('patient.schedules.show');
+    $searchQuery = $search;
+    $historyUrl = route('patient.history.index');
+    $schedulesUrl = route('patient.schedules.index');
 
-    $searchQuery = trim((string) ($search ?? request()->query('search', '')));
+    $formatDate = static fn ($date, string $pattern = 'l, d F Y'): string => $date->copy()->locale('id')->translatedFormat($pattern);
+    $formatTime = static fn (?string $time): string => $time ? $time.' WIB' : '-';
+    $detailUrl = static fn ($item): string => route('patient.schedules.show', $item->id);
 
-    $toCarbon = static function ($value): ?Carbon {
-        if (empty($value)) {
-            return null;
-        }
-        try {
-            return $value instanceof \DateTimeInterface
-                ? Carbon::instance($value)->copy()
-                : Carbon::parse((string) $value);
-        } catch (\Throwable) {
-            return null;
-        }
-    };
-
-    $formatDate = static function ($dateValue, string $pattern = 'l, d F Y') use ($toCarbon): string {
-        $parsed = $toCarbon($dateValue);
-        if (! $parsed) {
-            return empty($dateValue) ? '-' : (string) $dateValue;
-        }
-
-        return $parsed->locale('id')->translatedFormat($pattern);
-    };
-
-    $formatTime = static function ($timeValue): string {
-        if (empty($timeValue)) {
-            return '-';
-        }
-        $raw = trim((string) $timeValue);
-        if (str_ends_with(strtoupper($raw), 'WIB')) {
-            return $raw;
-        }
-        try {
-            return Carbon::parse($raw)->format('H:i') . ' WIB';
-        } catch (\Throwable) {
-            return $raw . ' WIB';
-        }
-    };
-
-    $detailUrl = static function ($item) use ($hasShowRoute): string {
-        if (empty($item?->id)) {
-            return '#';
-        }
-        if ($hasShowRoute) {
-            $param = $item instanceof UrlRoutable ? $item : $item->id;
-
-            return route('patient.schedules.show', $param);
-        }
-
-        return url('/kontrol/' . $item->id);
-    };
-
-    $rawHistories = $histories ?? collect();
-    $isPaginated = $rawHistories instanceof PaginatorContract;
-
-    if ($isPaginated) {
-        $historyItems = $rawHistories;
-        $totalCount = method_exists($rawHistories, 'total')
-            ? $rawHistories->total()
-            : count($rawHistories);
-    } else {
-        $historyCollection = collect($rawHistories);
-
-        // Fallback pencarian ringan apabila view diuji mandiri tanpa pemfilteran dari controller
-        if (! isset($search) && $searchQuery !== '') {
-            $needle = Str::lower($searchQuery);
-            $historyCollection = $historyCollection->filter(static function ($item) use ($needle, $formatDate): bool {
-                $haystack = Str::lower(implode(' ', [
-                    (string) ($item->poli_layanan ?? ''),
-                    (string) ($item->catatan ?? ''),
-                    $formatDate($item->tanggal_kontrol ?? null, 'l, d F Y'),
-                ]));
-
-                return str_contains($haystack, $needle);
-            })->values();
-        }
-
-        $historyItems = $historyCollection;
-        $totalCount = $historyCollection->count();
-    }
-
-    $hasItems = count($historyItems) > 0;
+    $historyItems = $histories;
+    $totalCount = $histories->count();
+    $hasItems = $totalCount > 0;
 @endphp
 
 @section('content')
@@ -203,11 +124,6 @@
                 @endforeach
             </div>
 
-            @if ($isPaginated && method_exists($historyItems, 'hasPages') && $historyItems->hasPages())
-                <div class="mt-4">
-                    {{ $historyItems->withQueryString()->links() }}
-                </div>
-            @endif
         @else
             <div class="pulih-card p-4 p-lg-5 text-center">
                 <div class="pulih-icon-badge pulih-icon-badge--pink mx-auto mb-3">

@@ -1,8 +1,6 @@
 @php
-    use Illuminate\Support\Facades\Route;
-
-    $loginAction = Route::has('patient.login.submit') ? route('patient.login.submit') : url('/login');
-    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
+    $loginAction = route('patient.login.submit');
+    $publicHomeUrl = route('public.home');
 
     $hasErrors = $errors->any();
     $hasNameError = $errors->has('nama_lengkap');

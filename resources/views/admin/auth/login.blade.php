@@ -1,10 +1,6 @@
 @php
-    use Illuminate\Support\Facades\Route;
-
-    $googleRedirectUrl = Route::has('admin.google.redirect')
-        ? route('admin.google.redirect')
-        : url('/admin/auth/google');
-    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
+    $googleRedirectUrl = route('admin.google.redirect');
+    $publicHomeUrl = route('public.home');
 
     $isSimulatorActive = isset($simulator)
         ? (bool) $simulator

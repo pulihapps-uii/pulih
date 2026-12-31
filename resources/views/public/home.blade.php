@@ -4,13 +4,11 @@
 @section('meta_description', 'Website resmi informasi profil, layanan kesehatan, jadwal pelayanan, berita, dan kontak Puskesmas PULIH terintegrasi dengan Portal Pasien PULIH.')
 
 @php
-    use Illuminate\Support\Facades\Route;
-
-    $profileUrl = Route::has('public.profile') ? route('public.profile') : url('/profil');
-    $servicesUrl = Route::has('public.services') ? route('public.services') : url('/layanan');
-    $newsUrl = Route::has('public.news') ? route('public.news') : url('/berita');
-    $contactUrl = Route::has('public.contact') ? route('public.contact') : url('/kontak');
-    $patientLoginUrl = Route::has('patient.login') ? route('patient.login') : url('/login');
+    $profileUrl = route('public.profile');
+    $servicesUrl = route('public.services');
+    $newsUrl = route('public.news');
+    $contactUrl = route('public.contact');
+    $patientLoginUrl = route('patient.login');
 @endphp
 
 @section('content')

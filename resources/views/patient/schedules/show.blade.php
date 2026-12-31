@@ -1,142 +1,44 @@
 @extends('layouts.patient')
 
 @php
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
     use Illuminate\Support\Str;
 
-    $resolvedPatient = $patient ?? null;
-    if (! $resolvedPatient && config('auth.guards.patient')) {
-        $resolvedPatient = auth('patient')->user();
-    }
-    if (! $resolvedPatient) {
-        $resolvedPatient = auth()->user();
-    }
-
-    $scheduleObj = $schedule ?? null;
-    $status = (string) ($scheduleObj?->status ?? 'scheduled');
-    $isCompleted = $status === 'completed';
-    $isCancelled = $status === 'cancelled';
+    $scheduleObj = $schedule;
+    $isCompleted = $schedule->status === 'completed';
+    $isCancelled = $schedule->status === 'cancelled';
+    $isPast = $isCompleted || $isCancelled;
 
     $pageTitle = $isCompleted ? 'Detail Riwayat Kontrol' : 'Detail Jadwal Kontrol';
+    $backUrl = $isPast ? route('patient.history.index') : route('patient.schedules.index');
 
-    $dashboardUrl = Route::has('patient.dashboard') ? route('patient.dashboard') : url('/');
-    $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
-    $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
+    $poliName = trim((string) $schedule->poli_layanan) ?: 'Kontrol Kesehatan';
 
-    $isPast = $isCompleted || $isCancelled;
-    $backUrl = $isPast ? $historyUrl : $schedulesUrl;
-
-    $toCarbon = static function ($value): ?Carbon {
-        if (empty($value)) {
-            return null;
-        }
-        try {
-            return $value instanceof \DateTimeInterface
-                ? Carbon::instance($value)->copy()
-                : Carbon::parse((string) $value);
-        } catch (\Throwable) {
-            return null;
-        }
-    };
-
-    $poliName = trim((string) ($scheduleObj?->poli_layanan ?? 'Kontrol Kesehatan'));
-    if ($poliName === '') {
-        $poliName = 'Kontrol Kesehatan';
-    }
-
-    $scheduleCarbon = $toCarbon($scheduleObj?->tanggal_kontrol ?? null);
-    $dateFullLabel = $scheduleCarbon
-        ? $scheduleCarbon->copy()->locale('id')->translatedFormat('l, d F Y')
-        : (! empty($scheduleObj?->tanggal_kontrol) ? (string) $scheduleObj->tanggal_kontrol : '-');
-
-    $rawTime = trim((string) ($scheduleObj?->waktu_kontrol ?? ''));
-    if ($rawTime === '') {
-        $timeLabel = '-';
-    } elseif (str_ends_with(strtoupper($rawTime), 'WIB')) {
-        $timeLabel = $rawTime;
-    } else {
-        try {
-            $timeLabel = Carbon::parse($rawTime)->format('H:i') . ' WIB';
-        } catch (\Throwable) {
-            $timeLabel = $rawTime . ' WIB';
-        }
-    }
+    $scheduleCarbon = $schedule->tanggal_kontrol;
+    $dateFullLabel = $scheduleCarbon->copy()->locale('id')->translatedFormat('l, d F Y');
+    $timeLabel = $schedule->waktu_kontrol ? $schedule->waktu_kontrol.' WIB' : '-';
 
     $relativeLabel = null;
-    if (! $isCompleted && ! $isCancelled && $scheduleCarbon) {
+    if (! $isPast) {
         $diffDays = (int) today()->diffInDays($scheduleCarbon->copy()->startOfDay(), false);
-        if ($diffDays === 0) {
-            $relativeLabel = 'Hari Ini';
-        } elseif ($diffDays === 1) {
-            $relativeLabel = 'Besok';
-        } elseif ($diffDays > 1 && $diffDays <= 60) {
-            $relativeLabel = $diffDays . ' Hari Lagi';
-        }
+        $relativeLabel = match (true) {
+            $diffDays === 0 => 'Hari Ini',
+            $diffDays === 1 => 'Besok',
+            $diffDays > 1 && $diffDays <= 60 => $diffDays.' Hari Lagi',
+            default => null,
+        };
     }
 
-    $adminNote = trim((string) ($scheduleObj?->catatan ?? ''));
+    $adminNote = trim((string) $schedule->catatan);
 
-    // Chip Kategori Layanan (Layar 3 Referensi — Read-Only)
-    $serviceChips = [
-        [
-            'label' => $poliName,
-            'icon' => 'bi-hospital-fill',
-            'variant' => 'primary',
-        ],
-    ];
-
-    if (Str::lower($poliName) !== 'kontrol ptm') {
-        $serviceChips[] = [
-            'label' => 'Kontrol PTM',
-            'icon' => 'bi-heart-pulse-fill',
-            'variant' => 'indigo',
-        ];
-    } else {
-        $serviceChips[] = [
-            'label' => 'Pemeriksaan Berkala',
-            'icon' => 'bi-heart-pulse-fill',
-            'variant' => 'indigo',
-        ];
-    }
-
-    $serviceChips[] = [
-        'label' => $isCompleted ? 'Kunjungan Selesai' : ($isCancelled ? 'Jadwal Dibatalkan' : 'Kunjungan Terjadwal'),
-        'icon' => $isCompleted ? 'bi-check-circle-fill' : ($isCancelled ? 'bi-x-circle-fill' : 'bi-calendar2-check-fill'),
-        'variant' => $isCompleted ? 'success' : ($isCancelled ? 'danger' : 'pink'),
-    ];
-
-    $serviceChips[] = [
-        'label' => 'Pengingat via Email',
-        'icon' => 'bi-envelope-check-fill',
-        'variant' => 'indigo',
-    ];
-
-    // Koleksi pengingat email terkait jadwal ini
-    $rawReminders = $reminders ?? ($scheduleObj?->emailReminders ?? []);
-    $reminderCollection = collect($rawReminders)
-        ->sortByDesc(function ($r) use ($toCarbon): int {
-            $ts = $toCarbon($r->dikirim_pada ?? $r->created_at ?? null);
-
-            return $ts ? $ts->getTimestamp() : 0;
-        })
-        ->values();
-
-    $latestReminder = $reminderCollection->first();
+    // Pengingat email terbaru untuk jadwal ini
+    $latestReminder = $reminders
+        ->sortByDesc(fn ($reminder) => ($reminder->dikirim_pada ?? $reminder->created_at)?->getTimestamp() ?? 0)
+        ->first();
     $latestReminderStatus = strtolower((string) ($latestReminder?->status_kirim ?? 'none'));
-    $targetEmail = $latestReminder?->email_tujuan ?? $resolvedPatient?->email ?? null;
-
-    $formatDateTime = static function ($dtValue) use ($toCarbon): ?string {
-        $parsed = $toCarbon($dtValue);
-        if (! $parsed) {
-            return null;
-        }
-
-        return $parsed->locale('id')->translatedFormat('d F Y, H:i') . ' WIB';
-    };
-
-    $latestSentAt = $formatDateTime($latestReminder?->dikirim_pada ?? null)
-        ?? $formatDateTime($latestReminder?->created_at ?? null);
+    $targetEmail = $latestReminder?->email_tujuan ?? $patient->email;
+    $latestSentAt = ($latestReminder?->dikirim_pada ?? $latestReminder?->created_at)
+        ?->copy()->locale('id')->translatedFormat('d F Y, H:i');
+    $latestSentAt = $latestSentAt ? $latestSentAt.' WIB' : null;
 @endphp
 
 @section('title', $pageTitle)

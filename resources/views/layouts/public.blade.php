@@ -1,14 +1,12 @@
 @php
-    use Illuminate\Support\Facades\Route;
+    $homeUrl = route('public.home');
+    $profileUrl = route('public.profile');
+    $servicesUrl = route('public.services');
+    $newsUrl = route('public.news');
+    $contactUrl = route('public.contact');
 
-    $homeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
-    $profileUrl = Route::has('public.profile') ? route('public.profile') : url('/profil');
-    $servicesUrl = Route::has('public.services') ? route('public.services') : url('/layanan');
-    $newsUrl = Route::has('public.news') ? route('public.news') : url('/berita');
-    $contactUrl = Route::has('public.contact') ? route('public.contact') : url('/kontak');
-
-    $patientLoginUrl = Route::has('patient.login') ? route('patient.login') : url('/login');
-    $adminLoginUrl = Route::has('admin.login') ? route('admin.login') : url('/admin/login');
+    $patientLoginUrl = route('patient.login');
+    $adminLoginUrl = route('admin.login');
 
     $activePage = $activeNav ?? '';
     $isHomeActive = $activePage === 'home' || request()->routeIs('public.home') || request()->is('puskesmas');

@@ -5,8 +5,7 @@
 ])
 
 @php
-    use Illuminate\Support\Facades\Route;
-    $homeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
+    $homeUrl = route('public.home');
 @endphp
 
 <section class="pk-page-banner" aria-labelledby="pageBannerTitle">
