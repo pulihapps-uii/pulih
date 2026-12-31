@@ -33,7 +33,6 @@ class DashboardController
             ],
             'charts' => $charts->toArray(),
             'upcomingSchedules' => ControlSchedule::query()->upcoming()->with('patient')->limit(5)->get(),
-            'recentReminders' => EmailReminder::query()->with('patient')->latest()->latest('id')->limit(5)->get(),
         ]);
     }
 }

@@ -4,9 +4,8 @@
 @section('meta_description', 'Daftar layanan kesehatan, penjelasan setiap layanan, persyaratan pelayanan, dan jadwal pelayanan Puskesmas PULIH.')
 
 @php
-    use Illuminate\Support\Facades\Route;
-    $patientLoginUrl = Route::has('patient.login') ? route('patient.login') : url('/login');
-    $contactUrl = Route::has('public.contact') ? route('public.contact') : url('/kontak');
+    $patientLoginUrl = route('patient.login');
+    $contactUrl = route('public.contact');
 @endphp
 
 @section('content')

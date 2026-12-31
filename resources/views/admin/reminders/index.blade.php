@@ -3,97 +3,25 @@
 @section('title', 'Kirim Reminder Email Pasien')
 
 @php
-    use Illuminate\Contracts\Pagination\Paginator as PaginatorContract;
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
     use Illuminate\Support\Str;
 
-    $remindersIndexUrl = Route::has('admin.reminders.index') ? route('admin.reminders.index') : url('/admin/reminders');
-    $remindersSendUrl = Route::has('admin.reminders.send') ? route('admin.reminders.send') : url('/admin/reminders');
-    $hasResendRoute = Route::has('admin.reminders.resend');
+    $remindersIndexUrl = route('admin.reminders.index');
+    $remindersSendUrl = route('admin.reminders.send');
 
-    $patientsList = collect($patients ?? []);
+    $patientsList = $patients;
+    $schedulesList = $patients->flatMap->controlSchedules;
 
-    $toCarbon = static function ($value): ?Carbon {
-        if (empty($value)) {
-            return null;
-        }
-        try {
-            return $value instanceof \DateTimeInterface
-                ? Carbon::instance($value)->copy()
-                : Carbon::parse((string) $value);
-        } catch (\Throwable) {
-            return null;
-        }
-    };
+    $preselectedPatientId = (string) old('id_pasien', request()->query('id_pasien', ''));
+    $preselectedScheduleId = (string) old('id_jadwal', '');
 
-    $formatDateLong = static function ($value) use ($toCarbon): string {
-        $c = $toCarbon($value);
+    $formatDateLong = static fn ($date): string => $date?->copy()->locale('id')->translatedFormat('l, j F Y') ?? '';
+    $formatDateShort = static fn ($date): string => $date
+        ? $date->copy()->locale('id')->translatedFormat('d M Y, H:i').' WIB'
+        : '-';
 
-        return $c ? $c->locale('id')->translatedFormat('l, j F Y') : (empty($value) ? '' : (string) $value);
-    };
-
-    $formatDateShort = static function ($value, string $pattern = 'd M Y, H:i') use ($toCarbon): string {
-        $c = $toCarbon($value);
-
-        return $c ? ($c->locale('id')->translatedFormat($pattern) . ' WIB') : '-';
-    };
-
-    $formatTimeClean = static function ($value): string {
-        if (empty($value)) {
-            return '08:30';
-        }
-        $raw = trim((string) $value);
-        try {
-            return Carbon::parse($raw)->format('H:i');
-        } catch (\Throwable) {
-            return str_replace(' WIB', '', $raw);
-        }
-    };
-
-    // Kumpulkan daftar jadwal terkait dari $schedules / $upcomingSchedules atau relasi controlSchedules pasien
-    $schedulesList = collect($schedules ?? $upcomingSchedules ?? []);
-    if ($schedulesList->isEmpty() && $patientsList->isNotEmpty()) {
-        $schedulesList = $patientsList->flatMap(function ($p) {
-            if (is_object($p) && method_exists($p, 'relationLoaded') && $p->relationLoaded('controlSchedules')) {
-                return $p->controlSchedules;
-            }
-
-            return [];
-        })->values();
-    }
-
-    $preselectedPatientId = (string) old('id_pasien', request()->query('id_pasien', request()->query('patient_id', '')));
-    $preselectedScheduleId = (string) old('id_jadwal', request()->query('id_jadwal', request()->query('schedule_id', '')));
-
-    if ($preselectedPatientId === '' && $preselectedScheduleId !== '') {
-        $matchedSchedule = $schedulesList->first(fn ($s) => (string) ($s->id ?? '') === $preselectedScheduleId);
-        if ($matchedSchedule && ! empty($matchedSchedule->id_pasien)) {
-            $preselectedPatientId = (string) $matchedSchedule->id_pasien;
-        }
-    }
-
-    $rawStatusFilter = strtolower(trim((string) ($status ?? $filter ?? request()->query('status', 'all'))));
-    $activeStatusFilter = in_array($rawStatusFilter, ['sent', 'failed', 'queued'], true)
-        ? $rawStatusFilter
-        : 'all';
-
-    $rawReminders = $reminders ?? $emailReminders ?? collect();
-    $isPaginated = $rawReminders instanceof PaginatorContract;
-
-    if ($isPaginated) {
-        $reminderItems = $rawReminders;
-        $totalRemindersCount = method_exists($rawReminders, 'total') ? $rawReminders->total() : count($rawReminders);
-    } else {
-        $reminderCollection = collect($rawReminders);
-        if (! isset($status) && ! isset($filter) && $activeStatusFilter !== 'all') {
-            $reminderCollection = $reminderCollection
-                ->filter(fn ($r) => strtolower((string) ($r->status_kirim ?? 'queued')) === $activeStatusFilter)
-                ->values();
-        }
-        $reminderItems = $reminderCollection;
-        $totalRemindersCount = $reminderCollection->count();
-    }
+    $activeStatusFilter = $status ?? 'all';
+    $reminderItems = $reminders;
+    $totalRemindersCount = $reminders->total();
 @endphp
 
 @section('content')
@@ -192,7 +120,7 @@
                                     @foreach ($schedulesList as $sch)
                                         @php
                                             $schDateLong = $formatDateLong($sch->tanggal_kontrol ?? null);
-                                            $schTimeClean = $formatTimeClean($sch->waktu_kontrol ?? null);
+                                            $schTimeClean = $sch->waktu_kontrol;
                                             $schPoli = $sch->poli_layanan ?? 'Kontrol Kesehatan';
                                             $schPatientName = $sch->patient?->nama_lengkap ?? null;
                                         @endphp
@@ -375,9 +303,7 @@
                                             && $remRow->created_at?->lt(now()->subMinutes(\App\Services\ReminderService::STUCK_AFTER_MINUTES));
                                         $pName = $remRow->patient?->nama_lengkap ?? 'Pasien #' . ($remRow->id_pasien ?? '-');
                                         $targetMail = $remRow->email_tujuan ?? $remRow->patient?->email ?? '-';
-                                        $resendAction = ($hasResendRoute && ! empty($remRow->id))
-                                            ? route('admin.reminders.resend', $remRow->id)
-                                            : url('/admin/reminders/' . ($remRow->id ?? 0) . '/resend');
+                                        $resendAction = route('admin.reminders.resend', $remRow->id);
                                     @endphp
                                     <tr>
                                         <td>
@@ -439,7 +365,7 @@
                         </table>
                     </div>
 
-                    @if ($isPaginated && method_exists($reminderItems, 'hasPages') && $reminderItems->hasPages())
+                    @if ($reminderItems->hasPages())
                         <div class="p-3 border-top">
                             {{ $reminderItems->withQueryString()->links() }}
                         </div>

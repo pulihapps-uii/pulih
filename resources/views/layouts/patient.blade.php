@@ -1,6 +1,5 @@
 @php
     use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
 
     $resolvedPatient = $patient ?? null;
     if (! $resolvedPatient && config('auth.guards.patient')) {
@@ -42,11 +41,11 @@
         }
     }
 
-    $dashboardUrl = Route::has('patient.dashboard') ? route('patient.dashboard') : url('/');
-    $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
-    $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
-    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
-    $logoutUrl = Route::has('patient.logout') ? route('patient.logout') : url('/logout');
+    $dashboardUrl = route('patient.dashboard');
+    $schedulesUrl = route('patient.schedules.index');
+    $historyUrl = route('patient.history.index');
+    $publicHomeUrl = route('public.home');
+    $logoutUrl = route('patient.logout');
 
     $scheduleStatus = isset($schedule) && is_object($schedule) ? ($schedule->status ?? null) : null;
 

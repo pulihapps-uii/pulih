@@ -3,199 +3,48 @@
 @section('title', 'Beranda Pasien')
 
 @php
-    use Illuminate\Contracts\Routing\UrlRoutable;
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Facades\Route;
     use Illuminate\Support\Str;
 
-    $resolvedPatient = $patient ?? null;
-    if (! $resolvedPatient && config('auth.guards.patient')) {
-        $resolvedPatient = auth('patient')->user();
-    }
-    if (! $resolvedPatient) {
-        $resolvedPatient = auth()->user();
-    }
+    $searchQuery = $search;
+    $dashboardUrl = route('patient.dashboard');
+    $historyUrl = route('patient.history.index');
 
-    $patient = $resolvedPatient;
-    $patientDisplayName = trim((string) ($patient?->nama_lengkap ?? $patient?->name ?? 'Pasien PULIH'));
-    if ($patientDisplayName === '') {
-        $patientDisplayName = 'Pasien PULIH';
-    }
-    $patientEmail = $patient?->email ?? null;
+    $formatDate = static fn ($date, string $pattern = 'l, d F Y'): string => $date->copy()->locale('id')->translatedFormat($pattern);
+    $formatTime = static fn (?string $time): string => $time ? $time.' WIB' : '-';
+    $detailUrl = static fn ($item): string => route('patient.schedules.show', $item->id);
 
-    // Normalisasi filter agar kompatibel dengan nilai status DB ('scheduled'/'completed') maupun istilah UI ('jadwal'/'riwayat')
-    $rawFilter = strtolower(trim((string) (
-        (isset($filter) && $filter !== '' && $filter !== 'all')
-            ? $filter
-            : request()->query('filter', $filter ?? 'all')
-    )));
+    $relativeDayLabel = static function ($date): ?string {
+        $diffDays = (int) today()->diffInDays($date->copy()->startOfDay(), false);
 
-    $activeFilter = match ($rawFilter) {
-        'scheduled', 'jadwal', 'upcoming' => 'scheduled',
-        'completed', 'riwayat', 'history' => 'completed',
-        default => 'all',
-    };
-
-    $searchQuery = trim((string) ($search ?? request()->query('search', '')));
-
-    $dashboardUrl = Route::has('patient.dashboard') ? route('patient.dashboard') : url('/');
-    $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
-    $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
-    $hasShowRoute = Route::has('patient.schedules.show');
-
-    $toCarbon = static function ($dateValue): ?Carbon {
-        if (empty($dateValue)) {
-            return null;
-        }
-        try {
-            return $dateValue instanceof \DateTimeInterface
-                ? Carbon::instance($dateValue)->copy()
-                : Carbon::parse((string) $dateValue);
-        } catch (\Throwable) {
-            return null;
-        }
-    };
-
-    $formatDate = static function ($dateValue, string $pattern = 'l, d F Y') use ($toCarbon): string {
-        $parsed = $toCarbon($dateValue);
-        if (! $parsed) {
-            return empty($dateValue) ? '-' : (string) $dateValue;
-        }
-
-        return $parsed->locale('id')->translatedFormat($pattern);
-    };
-
-    $formatTime = static function ($timeValue): string {
-        if (empty($timeValue)) {
-            return '-';
-        }
-        $raw = trim((string) $timeValue);
-        if (str_ends_with(strtoupper($raw), 'WIB')) {
-            return $raw;
-        }
-        try {
-            return Carbon::parse($raw)->format('H:i') . ' WIB';
-        } catch (\Throwable) {
-            return $raw . ' WIB';
-        }
-    };
-
-    $relativeDayLabel = static function ($dateValue) use ($toCarbon): ?string {
-        $parsed = $toCarbon($dateValue);
-        if (! $parsed) {
-            return null;
-        }
-        $diffDays = (int) today()->diffInDays($parsed->copy()->startOfDay(), false);
-        if ($diffDays === 0) {
-            return 'Hari Ini';
-        }
-        if ($diffDays === 1) {
-            return 'Besok';
-        }
-        if ($diffDays > 1 && $diffDays <= 30) {
-            return $diffDays . ' Hari Lagi';
-        }
-
-        return null;
-    };
-
-    $detailUrl = static function ($item) use ($hasShowRoute): string {
-        if (empty($item?->id)) {
-            return '#';
-        }
-        if ($hasShowRoute) {
-            $param = $item instanceof UrlRoutable ? $item : $item->id;
-
-            return route('patient.schedules.show', $param);
-        }
-
-        return url('/kontrol/' . $item->id);
-    };
-
-    $upcomingCollection = collect($upcomingSchedules ?? []);
-
-    // Gabungkan $nextSchedule hanya bila tidak sedang melakukan pencarian yang sudah difilter kosong oleh server
-    if (! empty($nextSchedule)) {
-        $alreadyPresent = $upcomingCollection->contains(
-            fn ($row) => isset($row->id, $nextSchedule->id) && (string) $row->id === (string) $nextSchedule->id
-        );
-        if (! $alreadyPresent && ($searchQuery === '' || ! isset($upcomingSchedules))) {
-            $upcomingCollection = collect([$nextSchedule])->merge($upcomingCollection);
-        }
-    }
-
-    $historyCollection = collect($recentHistory ?? []);
-
-    // Fallback pencarian ringan apabila view diuji secara mandiri tanpa pemfilteran query dari controller
-    if (! isset($search) && $searchQuery !== '') {
-        $needle = Str::lower($searchQuery);
-        $matchesQuery = static function ($item) use ($needle, $formatDate): bool {
-            $haystack = Str::lower(implode(' ', [
-                (string) ($item->poli_layanan ?? ''),
-                (string) ($item->catatan ?? ''),
-                $formatDate($item->tanggal_kontrol ?? null, 'l, d F Y'),
-            ]));
-
-            return str_contains($haystack, $needle);
+        return match (true) {
+            $diffDays === 0 => 'Hari Ini',
+            $diffDays === 1 => 'Besok',
+            $diffDays > 1 && $diffDays <= 30 => $diffDays.' Hari Lagi',
+            default => null,
         };
+    };
 
-        $upcomingCollection = $upcomingCollection->filter($matchesQuery)->values();
-        $historyCollection = $historyCollection->filter($matchesQuery)->values();
+    // Jadwal terdekat tetap tampil walau daftar mendatang disembunyikan filter.
+    $upcomingCollection = $upcomingSchedules;
+    if ($nextSchedule && $searchQuery === '' && ! $upcomingCollection->contains('id', $nextSchedule->id)) {
+        $upcomingCollection = collect([$nextSchedule])->merge($upcomingCollection);
     }
 
-    $highlightSchedules = $upcomingCollection->take(3)->values();
-    $highlightCount = $highlightSchedules->count();
-
-    $highlightGridModifier = match (true) {
-        $highlightCount >= 3 => 'pulih-highlight-grid--3',
-        $highlightCount === 2 => 'pulih-highlight-grid--2',
-        default => 'pulih-highlight-grid--single',
-    };
-
-    $sortKeyFor = static function ($item) use ($toCarbon): string {
-        $datePart = $toCarbon($item->tanggal_kontrol ?? null)?->format('Y-m-d') ?? '0000-00-00';
-        $timePart = ! empty($item->waktu_kontrol) ? substr((string) $item->waktu_kontrol, 0, 5) : '00:00';
-
-        return $datePart . ' ' . $timePart;
-    };
-
-    if ($activeFilter === 'scheduled') {
-        $combinedRecent = $upcomingCollection->values();
-    } elseif ($activeFilter === 'completed') {
-        $combinedRecent = $historyCollection->values();
-    } else {
-        $combinedRecent = $upcomingCollection
-            ->merge($historyCollection)
-            ->unique(fn ($item) => $item->id ?? spl_object_id($item))
-            ->sortByDesc($sortKeyFor)
-            ->values();
-    }
-
-    $buildFilterUrl = static function (string $targetFilter) use ($dashboardUrl, $searchQuery): string {
-        $params = [];
-        if ($targetFilter !== 'all') {
-            $params['filter'] = $targetFilter;
-        }
-        if ($searchQuery !== '') {
-            $params['search'] = $searchQuery;
-        }
-
-        return empty($params) ? $dashboardUrl : ($dashboardUrl . '?' . http_build_query($params));
-    };
+    $historyCollection = $recentHistory;
 @endphp
 
 @section('content')
     @php
         $next = $upcomingCollection->first();
         $after = $upcomingCollection->skip(1)->first();
-        $nextRelative = $next ? $relativeDayLabel($next->tanggal_kontrol ?? null) : null;
+        $nextRelative = $next ? $relativeDayLabel($next->tanggal_kontrol) : null;
         // Saat mencari, tampilkan semua yang cocok. Selain itu cukup 3 riwayat terbaru.
         $historyRows = $searchQuery === '' ? $historyCollection->take(3) : $historyCollection;
     @endphp
 
     <section class="row align-items-center g-3 mb-4" aria-labelledby="patientGreetingHeading">
         <div class="col-12 col-lg-7">
-            <h1 id="patientGreetingHeading" class="pulih-page-title mb-1">Halo, {{ $patient->nama_lengkap ?? $patientDisplayName }}!</h1>
+            <h1 id="patientGreetingHeading" class="pulih-page-title mb-1">Halo, {{ $patient->nama_lengkap }}!</h1>
             <p class="pulih-text-secondary mb-0">
                 @if ($next)
                     Jadwal kontrol Anda {{ $nextRelative ? Str::lower($nextRelative) : 'sudah tercatat' }}.

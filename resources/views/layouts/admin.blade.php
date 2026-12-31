@@ -1,6 +1,4 @@
 @php
-    use Illuminate\Support\Facades\Route;
-
     $resolvedAdmin = $admin ?? null;
     if (! $resolvedAdmin && config('auth.guards.admin')) {
         $resolvedAdmin = auth('admin')->user();
@@ -29,12 +27,12 @@
         $adminInitials = 'AD';
     }
 
-    $dashboardUrl = Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin');
-    $patientsUrl = Route::has('admin.patients.index') ? route('admin.patients.index') : url('/admin/patients');
-    $schedulesUrl = Route::has('admin.schedules.index') ? route('admin.schedules.index') : url('/admin/schedules');
-    $remindersUrl = Route::has('admin.reminders.index') ? route('admin.reminders.index') : url('/admin/reminders');
-    $logoutUrl = Route::has('admin.logout') ? route('admin.logout') : url('/admin/logout');
-    $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
+    $dashboardUrl = route('admin.dashboard');
+    $patientsUrl = route('admin.patients.index');
+    $schedulesUrl = route('admin.schedules.index');
+    $remindersUrl = route('admin.reminders.index');
+    $logoutUrl = route('admin.logout');
+    $publicHomeUrl = route('public.home');
 
     $isDashboardActive = request()->routeIs('admin.dashboard') || request()->is('admin');
     $isPatientsActive = request()->routeIs('admin.patients.*') || request()->is('admin/patients*');
