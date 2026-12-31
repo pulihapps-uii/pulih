@@ -370,6 +370,9 @@
                                         $sendStatus = strtolower((string) ($remRow->status_kirim ?? 'queued'));
                                         $isSent = $sendStatus === 'sent';
                                         $isFailed = $sendStatus === 'failed';
+                                        // Sama dengan aturan di ReminderService::resend().
+                                        $isStuck = $sendStatus === 'queued'
+                                            && $remRow->created_at?->lt(now()->subMinutes(\App\Services\ReminderService::STUCK_AFTER_MINUTES));
                                         $pName = $remRow->patient?->nama_lengkap ?? 'Pasien #' . ($remRow->id_pasien ?? '-');
                                         $targetMail = $remRow->email_tujuan ?? $remRow->patient?->email ?? '-';
                                         $resendAction = ($hasResendRoute && ! empty($remRow->id))
@@ -408,7 +411,7 @@
                                             {{ $formatDateShort($remRow->dikirim_pada ?? $remRow->created_at ?? null) }}
                                         </td>
                                         <td class="text-end">
-                                            @if ($isFailed)
+                                            @if ($isFailed || $isStuck)
                                                 {{-- Tombol Kirim Ulang (POST admin.reminders.resend) --}}
                                                 <form method="POST" action="{{ $resendAction }}" class="d-inline" data-pulih-admin-form>
                                                     @csrf
