@@ -19,7 +19,7 @@ use Throwable;
 class ReminderService
 {
     /** Reminder `queued` yang dibuat lebih lama dari ini dianggap terputus prosesnya. */
-    private const STUCK_AFTER_MINUTES = 5;
+    public const STUCK_AFTER_MINUTES = 5;
 
     public function send(Admin $admin, Patient $patient, ?ControlSchedule $schedule, string $subject, string $message): EmailReminder
     {

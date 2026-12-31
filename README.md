@@ -11,6 +11,7 @@ Tampilan dari frontend belum ada di kode ini. Di laptop, halaman yang belum puny
 
 - PHP 8.4.1 atau lebih baru, dengan ekstensi `pdo_mysql` (aplikasi) dan `pdo_sqlite` (test)
 - Composer
+- Node.js 20 atau lebih baru, beserta npm (untuk tampilan)
 - MySQL atau MariaDB (di laptop: dari XAMPP)
 
 Cek dengan `php -v` dan `composer -V`. Yang dipakai adalah PHP di terminal. Kalau PHP bawaan XAMPP lebih lama dari 8.4.1, pasang PHP yang lebih baru dan pakai XAMPP untuk MySQL saja.
@@ -18,9 +19,13 @@ Cek dengan `php -v` dan `composer -V`. Yang dipakai adalah PHP di terminal. Kala
 ## Menjalankan di laptop (XAMPP)
 
 1. Di XAMPP, jalankan **Apache** (untuk phpMyAdmin) dan **MySQL**.
-2. Di folder proyek, pasang dependensi:
+2. Di folder proyek, pasang dependensi, lalu bangun tampilan:
 
         composer install
+        npm install
+        npm run build
+
+    Jalankan `npm run build` lagi setiap kali CSS atau JavaScript berubah.
 
 3. Salin file pengaturan, hanya bila `.env` belum ada. Di Windows pakai `copy`, bukan `cp`.
 
@@ -133,7 +138,7 @@ Di `.env` server, wajib:
 
 Sesuaikan juga:
 
-- `APP_URL`: alamat asli aplikasi (https).
+- `APP_URL`: alamat asli aplikasi (https), yaitu `https://app.pulih.my.id`.
 - `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: milik server, dengan password yang kuat.
 - `PULIH_LOCAL_OAUTH_SIMULATOR=false`.
 - `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`. Daftarkan `APP_URL` + `/admin/auth/google/callback` sebagai redirect URI di Google Cloud Console.
@@ -143,6 +148,8 @@ Sesuaikan juga:
 Arahkan web server ke folder `public/`, dan pastikan `storage/` serta `bootstrap/cache/` bisa ditulis. Lalu:
 
     composer install --no-dev --optimize-autoloader
+    npm install
+    npm run build
     php artisan key:generate
     php artisan migrate --force
     php artisan config:cache
@@ -152,4 +159,4 @@ Arahkan web server ke folder `public/`, dan pastikan `storage/` serta `bootstrap
 - `key:generate` cukup sekali, saat pertama kali dipasang.
 - Setelah mengubah `.env`, jalankan lagi `config:cache` dan `route:cache`.
 - Jangan impor `pulih_v2.sql` atau menjalankan seeder di server, karena isinya data contoh. Jangan jalankan `migrate:fresh`, karena menghapus semua data.
-- Gabungkan tampilan frontend lebih dulu. Di production, halaman tanpa tampilan akan error (kecuali halaman login).
+- `npm run build` wajib. Tanpa hasil build, halaman tidak bisa dibuka.
