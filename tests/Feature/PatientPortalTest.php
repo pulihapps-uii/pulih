@@ -104,6 +104,20 @@ class PatientPortalTest extends TestCase
         }
     }
 
+    public function test_jadwal_terlewat_yang_belum_ditandai_selesai_tetap_terlihat_di_riwayat(): void
+    {
+        $patient = $this->patient();
+        $overdue = $this->schedule($patient, '2026-12-10');
+        $today = $this->schedule($patient, '2026-12-16');
+
+        $this->actingAs($patient, 'patient');
+
+        $this->assertSame([$overdue->id], $this->get(route('patient.history.index'))->viewData('histories')->pluck('id')->all());
+        $this->assertSame([$today->id], $this->get(route('patient.dashboard'))->viewData('upcomingSchedules')->pluck('id')->all());
+        $this->assertTrue($overdue->isOverdue());
+        $this->assertFalse($today->isOverdue());
+    }
+
     public function test_jadwal_yang_dibatalkan_petugas_masuk_riwayat(): void
     {
         $patient = $this->patient();

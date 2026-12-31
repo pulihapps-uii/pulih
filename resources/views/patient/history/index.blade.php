@@ -27,7 +27,7 @@
             <div class="col-12 col-lg-7">
                 <h1 id="historyPageHeading" class="pulih-page-title mb-1">Riwayat Kontrol</h1>
                 <p class="pulih-text-secondary mb-0">
-                    Kunjungan kontrol yang sudah selesai atau dibatalkan.
+                    Kunjungan kontrol yang sudah lewat atau dibatalkan.
                 </p>
             </div>
 
@@ -83,7 +83,7 @@
                                         </a>
                                     </h3>
 
-                                    <x-status-chip :status="$historyItem->status" />
+                                    <x-status-chip :status="$historyItem->status" :overdue="$historyItem->isOverdue()" />
                                 </div>
 
                                 <div class="pulih-activity-meta pulih-font-readable">

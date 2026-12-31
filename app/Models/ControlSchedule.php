@@ -61,6 +61,12 @@ class ControlSchedule extends Model
     }
 
     /** Hanya jadwal terjadwal yang waktunya belum lewat yang boleh diajukan ganti atau batal oleh pasien. */
+    /** Tanggalnya sudah lewat, tetapi belum ditandai selesai atau dibatalkan. */
+    public function isOverdue(): bool
+    {
+        return $this->status === self::STATUS_SCHEDULED && $this->tanggal_kontrol->lt(today());
+    }
+
     public function canBeChangedByPatient(): bool
     {
         return $this->status === self::STATUS_SCHEDULED
@@ -99,7 +105,12 @@ class ControlSchedule extends Model
      */
     public function scopeHistory(Builder $query): void
     {
-        $query->whereIn('status', [self::STATUS_COMPLETED, self::STATUS_CANCELLED])
+        // Termasuk yang tanggalnya sudah lewat tetapi belum ditandai selesai oleh petugas.
+        $query->where(fn (Builder $history) => $history
+            ->whereIn('status', [self::STATUS_COMPLETED, self::STATUS_CANCELLED])
+            ->orWhere(fn (Builder $overdue) => $overdue
+                ->where('status', self::STATUS_SCHEDULED)
+                ->whereDate('tanggal_kontrol', '<', today())))
             ->orderByDesc('tanggal_kontrol')
             ->orderByDesc('waktu_kontrol');
     }

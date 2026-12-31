@@ -39,6 +39,7 @@ class DashboardCharts
 
     /**
      * Kontrol selesai dan dibatalkan sampai hari ini: hari ini, 7 hari, 4 minggu, 12 bulan, dan semua data.
+     * Pembatalan jadwal yang tanggalnya belum tiba dihitung pada hari dibatalkannya.
      * `all` per bulan bila datanya paling lama setahun, selebihnya per tahun.
      *
      * @return array<string, list<array{label: string, title: string, completed: int, cancelled: int}>>
@@ -47,13 +48,17 @@ class DashboardCharts
     {
         $today = today();
         $thisMonth = $today->copy()->startOfMonth();
-        $statuses = [ControlSchedule::STATUS_COMPLETED, ControlSchedule::STATUS_CANCELLED];
+        $cancelled = $this->cancelledPerDay();
 
-        $oldest = ControlSchedule::query()->whereIn('status', $statuses)->whereDate('tanggal_kontrol', '<=', $today)->min('tanggal_kontrol');
+        $oldest = collect([
+            ControlSchedule::query()->where('status', ControlSchedule::STATUS_COMPLETED)->whereDate('tanggal_kontrol', '<=', $today)->min('tanggal_kontrol'),
+            ...array_keys($cancelled),
+        ])->filter()->min();
         $firstMonth = $oldest ? Carbon::parse($oldest)->startOfMonth() : $thisMonth->copy();
         $yearStart = $thisMonth->copy()->subMonths(11);
 
-        $rows = $this->countPerDay($statuses, $firstMonth->min($yearStart), $today);
+        $rows = $this->countPerDay([ControlSchedule::STATUS_COMPLETED], $firstMonth->min($yearStart), $today);
+        $rows[ControlSchedule::STATUS_CANCELLED] = $cancelled;
 
         $bucket = fn (string $label, string $title, Carbon $from, Carbon $to): array => [
             'label' => $label,
@@ -97,6 +102,20 @@ class DashboardCharts
         }
 
         return ['day' => [$days[6]], 'week' => $days, 'month' => $weeks, 'year' => $year, 'all' => $all];
+    }
+
+    /** @return array<string, int> tanggal => jumlah; yang lebih awal antara tanggal kontrol dan hari dibatalkan */
+    private function cancelledPerDay(): array
+    {
+        return ControlSchedule::query()
+            ->where('status', ControlSchedule::STATUS_CANCELLED)
+            ->get(['tanggal_kontrol', 'updated_at'])
+            ->countBy(function (ControlSchedule $schedule): string {
+                $date = $schedule->tanggal_kontrol->toDateString();
+
+                return min($date, $schedule->updated_at?->toDateString() ?? $date);
+            })
+            ->all();
     }
 
     /**

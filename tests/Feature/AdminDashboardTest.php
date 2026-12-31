@@ -37,7 +37,8 @@ class AdminDashboardTest extends TestCase
         $charts = $this->charts();
 
         $this->assertCount(7, $charts['visits']['week']);
-        $this->assertSame(['label' => 'Rab 23', 'title' => 'Rabu, 23 Des', 'completed' => 1, 'cancelled' => 0], $charts['visits']['week'][6]);
+        // Jadwal 28 Des belum tiba: pembatalannya dihitung pada hari ini.
+        $this->assertSame(['label' => 'Rab 23', 'title' => 'Rabu, 23 Des', 'completed' => 1, 'cancelled' => 1], $charts['visits']['week'][6]);
         $this->assertSame(1, $charts['visits']['week'][4]['cancelled']);
         $this->assertSame(['26 Nov–2 Des', '3–9 Des', '10–16 Des', '17–23 Des'], array_column($charts['visits']['month'], 'label'));
         $this->assertSame([1, 0, 0, 1], array_column($charts['visits']['month'], 'completed'));

@@ -5,7 +5,7 @@
 
 @section('content')
     <x-public.breadcrumb
-        title="Kontak &amp; Lokasi"
+        title="Kontak & Lokasi"
         description="Informasi alamat resmi, saluran komunikasi, jam operasional, serta panduan lokasi Puskesmas PULIH."
         :items="[['label' => 'Kontak']]"
     />
@@ -86,7 +86,7 @@
 
                 {{-- Kolom Kanan: Formulir Pertanyaan / Saran Masyarakat --}}
                 <div class="col-lg-7">
-                    <x-public.info-card icon="bi-chat-left-text-fill" title="Formulir Pertanyaan &amp; Masukan Layanan">
+                    <x-public.info-card icon="bi-chat-left-text-fill" title="Formulir Pertanyaan & Masukan Layanan">
                         <p class="small pulih-text-secondary mb-4">
                             Sampaikan pertanyaan umum terkait informasi pelayanan atau masukan peningkatan mutu Puskesmas PULIH. Untuk kondisi gawat darurat medis, harap segera menuju fasilitas kesehatan terdekat.
                         </p>

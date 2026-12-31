@@ -50,7 +50,8 @@
     $scheduleStatus = isset($schedule) && is_object($schedule) ? ($schedule->status ?? null) : null;
 
     // Jadwal selesai dan dibatalkan termasuk riwayat.
-    $isPastSchedule = in_array($scheduleStatus, ['completed', 'cancelled'], true);
+    $isPastSchedule = in_array($scheduleStatus, ['completed', 'cancelled'], true)
+        || ($scheduleStatus === 'scheduled' && $schedule->isOverdue());
 
     $isDashboardActive = request()->routeIs('patient.dashboard') || request()->is('/');
     $isSchedulesActive = request()->routeIs('patient.schedules.index')

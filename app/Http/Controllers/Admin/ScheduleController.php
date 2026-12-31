@@ -93,7 +93,7 @@ class ScheduleController
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal kontrol tersimpan.');
     }
 
-    public function update(UpdateScheduleRequest $request, ControlSchedule $schedule): RedirectResponse
+    public function update(UpdateScheduleRequest $request, ControlSchedule $schedule, ScheduleChangeService $changes): RedirectResponse
     {
         if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
             return $this->rejected('diubah');
@@ -102,10 +102,19 @@ class ScheduleController
         $data = $request->validated();
         // Di form ubah, catatan yang dikosongkan memang berarti dihapus.
         $data['catatan'] ??= null;
+        $moved = $data['tanggal_kontrol'] !== $schedule->tanggal_kontrol->toDateString()
+            || $data['waktu_kontrol'] !== $schedule->waktu_kontrol;
         $schedule->update($data);
 
+        $message = 'Jadwal diperbarui.';
+        // Permintaan pasien dibuat untuk jadwal lama, jadi ditutup agar tidak menimpa jadwal baru.
+        if ($moved && $schedule->changeRequests()->pending()->exists()) {
+            $changes->closePending($schedule, $request->user('admin'), 'Jadwal sudah diubah petugas.');
+            $message .= ' Permintaan pasien untuk jadwal lama ditutup.';
+        }
+
         return redirect()->route('admin.schedules.index')
-            ->with('success', 'Jadwal diperbarui. Kirim reminder baru bila tanggal atau jamnya berubah.');
+            ->with('success', "{$message} Kirim reminder baru bila tanggal atau jamnya berubah.");
     }
 
     public function cancel(Request $request, ControlSchedule $schedule, ScheduleChangeService $changes, ReminderService $reminders): RedirectResponse

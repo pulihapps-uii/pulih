@@ -60,6 +60,11 @@ class ScheduleChangeService
                 return 'Jadwalnya sudah tidak terjadwal. Tolak permintaan ini.';
             }
 
+            if ($schedule->tanggal_kontrol->toDateString() !== $change->tanggal_lama->toDateString()
+                || $schedule->waktu_kontrol !== $change->waktu_lama) {
+                return 'Jadwalnya sudah diubah sejak pasien mengajukan. Tolak permintaan ini.';
+            }
+
             if ($change->jenis === ScheduleChangeRequest::TYPE_CANCEL) {
                 $schedule->update(['status' => ControlSchedule::STATUS_CANCELLED]);
             } else {

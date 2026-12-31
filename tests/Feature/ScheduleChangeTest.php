@@ -155,6 +155,48 @@ class ScheduleChangeTest extends TestCase
         $this->assertScheduleUntouched();
     }
 
+    private function editByAdmin(array $data)
+    {
+        return $this->actingAs($this->admin(), 'admin')->put(route('admin.schedules.update', $this->schedule), $data + [
+            'tanggal_kontrol' => '2026-12-18',
+            'waktu_kontrol' => '08:30',
+            'poli_layanan' => $this->schedule->poli_layanan,
+        ]);
+    }
+
+    public function test_petugas_memindah_jadwal_menutup_permintaan_lama(): void
+    {
+        $this->ask();
+
+        $this->editByAdmin(['tanggal_kontrol' => '2026-12-28'])->assertSessionHas('success');
+
+        $change = ScheduleChangeRequest::query()->sole();
+        $this->assertSame(ScheduleChangeRequest::STATUS_REJECTED, $change->status);
+        $this->assertSame('Jadwal sudah diubah petugas.', $change->catatan_admin);
+        $this->decide('approve')->assertSessionHas('error');
+        $this->assertSame('2026-12-28', $this->schedule->fresh()->tanggal_kontrol->toDateString());
+    }
+
+    public function test_mengubah_catatan_saja_tidak_menutup_permintaan(): void
+    {
+        $this->ask();
+
+        $this->editByAdmin(['catatan' => 'Bawa buku kontrol.'])->assertSessionHas('success');
+
+        $this->assertSame(ScheduleChangeRequest::STATUS_PENDING, ScheduleChangeRequest::query()->sole()->status);
+    }
+
+    public function test_permintaan_untuk_jadwal_yang_sudah_berubah_tidak_bisa_disetujui(): void
+    {
+        $this->ask();
+        // Berubah lewat jalur lain, mis. langsung di database.
+        $this->schedule->update(['tanggal_kontrol' => '2026-12-29']);
+
+        $this->decide('approve')->assertSessionHas('error');
+
+        $this->assertSame('2026-12-29', $this->schedule->fresh()->tanggal_kontrol->toDateString());
+    }
+
     public function test_tidak_bisa_disetujui_bila_waktu_yang_diminta_sudah_lewat(): void
     {
         $this->ask();
