@@ -260,4 +260,14 @@ class ApiJadwalTest extends TestCase
             'CONTENT_TYPE' => 'application/json',
         ], content: '{rusak')->assertBadRequest();
     }
+
+    public function test_422_poli_di_luar_daftar(): void
+    {
+        $this->withToken('token-admin')->postJson('/api/jadwal', $this->body(['poli_layanan' => 'Poli Gigi']))
+            ->assertUnprocessable()->assertJsonValidationErrors('poli_layanan');
+
+        $schedule = $this->schedule($this->subject, '2026-12-19');
+        $this->withToken('token-admin')->putJson("/api/jadwal?id={$schedule->id}", $this->body(['poli_layanan' => 'Poli Gigi']))
+            ->assertUnprocessable()->assertJsonValidationErrors('poli_layanan');
+    }
 }

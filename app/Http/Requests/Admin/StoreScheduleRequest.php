@@ -7,6 +7,7 @@ namespace App\Http\Requests\Admin;
 use App\Models\ControlSchedule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /** Aturan jadwal baru, dipakai form admin dan POST /api/jadwal. */
@@ -17,14 +18,17 @@ class StoreScheduleRequest extends FormRequest
         return true;
     }
 
-    /** @return array<string, list<string>> */
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
+        // Jadwal lama boleh tetap memakai polinya walau tidak ada di daftar.
+        $poli = array_filter([...config('pulih.poli'), $this->route('schedule')?->poli_layanan]);
+
         return [
             'id_pasien' => ['required', 'integer', 'exists:patients,id'],
             'tanggal_kontrol' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'waktu_kontrol' => ['required', 'date_format:H:i'],
-            'poli_layanan' => ['required', 'string', 'max:100'],
+            'poli_layanan' => ['required', 'string', Rule::in($poli)],
             'catatan' => ['nullable', 'string', 'max:2000'],
         ];
     }
@@ -69,6 +73,7 @@ class StoreScheduleRequest extends FormRequest
         return [
             'required' => ':attribute wajib diisi.',
             'max' => ':attribute terlalu panjang.',
+            'poli_layanan.in' => 'Pilih Poli/Layanan dari daftar.',
             'id_pasien.integer' => 'Pilih pasien dari daftar.',
             'id_pasien.exists' => 'Pasien tidak ditemukan.',
             'tanggal_kontrol.date_format' => 'Tanggal Kontrol tidak dikenali.',

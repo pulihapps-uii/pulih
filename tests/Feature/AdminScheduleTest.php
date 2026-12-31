@@ -222,4 +222,30 @@ class AdminScheduleTest extends TestCase
         $this->assertStringContainsString('Menampilkan', $links);
         $this->assertStringContainsString('Berikutnya', $links);
     }
+
+    public function test_poli_harus_dipilih_dari_daftar(): void
+    {
+        $patient = $this->patient();
+        $input = ['id_pasien' => $patient->id, 'tanggal_kontrol' => '2026-12-18', 'waktu_kontrol' => '08:30'];
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->post(route('admin.schedules.store'), $input + ['poli_layanan' => 'poli umum'])
+            ->assertSessionHasErrors(['poli_layanan' => 'Pilih Poli/Layanan dari daftar.']);
+        $this->post(route('admin.schedules.store'), $input + ['poli_layanan' => 'Kontrol PTM'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('Kontrol PTM', ControlSchedule::sole()->poli_layanan);
+    }
+
+    public function test_poli_lama_di_luar_daftar_tetap_boleh_saat_diubah(): void
+    {
+        $schedule = $this->schedule($this->patient(), '2026-12-18', attributes: ['poli_layanan' => 'Poli Gigi']);
+        $input = ['tanggal_kontrol' => '2026-12-18', 'waktu_kontrol' => '09:00'];
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->put(route('admin.schedules.update', $schedule), $input + ['poli_layanan' => 'Poli Mata'])
+            ->assertSessionHasErrors('poli_layanan');
+        $this->put(route('admin.schedules.update', $schedule), $input + ['poli_layanan' => 'Poli Gigi'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('09:00', $schedule->fresh()->waktu_kontrol);
+    }
 }

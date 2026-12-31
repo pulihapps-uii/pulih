@@ -36,6 +36,15 @@ return [
         'jam' => env('PULIH_FASKES_JAM'),
     ],
 
+    // Pilihan Poli/Layanan pada jadwal, supaya penulisannya seragam.
+    'poli' => [
+        'Poli Umum',
+        'Poli Penyakit Dalam',
+        'Poli Jantung',
+        'Kontrol PTM',
+        'Cek Tensi',
+    ],
+
     /*
      * Template cepat untuk form reminder (FR-05). Sengaja tanpa poli atau diagnosis (BR-06).
      * Tanggal dan jam jadwal ditambahkan otomatis oleh template email.
