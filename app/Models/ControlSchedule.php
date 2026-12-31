@@ -93,13 +93,13 @@ class ControlSchedule extends Model
     }
 
     /**
-     * Riwayat kontrol, dari yang terbaru.
+     * Riwayat kontrol (selesai dan dibatalkan), dari yang terbaru.
      *
      * @param  Builder<ControlSchedule>  $query
      */
     public function scopeHistory(Builder $query): void
     {
-        $query->where('status', self::STATUS_COMPLETED)
+        $query->whereIn('status', [self::STATUS_COMPLETED, self::STATUS_CANCELLED])
             ->orderByDesc('tanggal_kontrol')
             ->orderByDesc('waktu_kontrol');
     }

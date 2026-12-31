@@ -103,4 +103,26 @@ class PatientPortalTest extends TestCase
             $this->get(route($route))->assertRedirect(route('patient.login'));
         }
     }
+
+    public function test_jadwal_yang_dibatalkan_petugas_masuk_riwayat(): void
+    {
+        $patient = $this->patient();
+        $cancelled = $this->schedule($patient, '2026-12-20');
+        $done = $this->schedule($patient, '2026-11-01', ControlSchedule::STATUS_COMPLETED);
+        $this->actingAs($this->admin(), 'admin')->patch(route('admin.schedules.cancel', $cancelled));
+
+        $this->actingAs($patient, 'patient');
+        $dashboard = $this->get(route('patient.dashboard'));
+        // Tanggal terbaru dulu, dan tidak ikut di jadwal mendatang.
+        $this->assertSame([$cancelled->id, $done->id], $dashboard->viewData('recentHistory')->pluck('id')->all());
+        $this->assertSame([], $dashboard->viewData('upcomingSchedules')->pluck('id')->all());
+        $this->assertNull($dashboard->viewData('nextSchedule'));
+        $this->assertSame([$cancelled->id, $done->id], $this->get(route('patient.history.index'))->viewData('histories')->pluck('id')->all());
+        $this->assertSame([], $this->get(route('patient.schedules.index'))->viewData('schedules')->pluck('id')->all());
+
+        $this->actingAs($this->patient(), 'patient');
+        $this->assertSame([], $this->get(route('patient.history.index'))->viewData('histories')->pluck('id')->all());
+        $this->assertSame([], $this->get(route('patient.dashboard'))->viewData('recentHistory')->pluck('id')->all());
+        $this->get(route('patient.schedules.show', $cancelled))->assertNotFound();
+    }
 }
