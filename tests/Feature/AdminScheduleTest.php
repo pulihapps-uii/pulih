@@ -206,4 +206,20 @@ class AdminScheduleTest extends TestCase
             ->getJson(route('admin.schedules.data'))
             ->assertRedirect(route('admin.login'));
     }
+
+    public function test_pagination_memakai_bootstrap_berbahasa_indonesia(): void
+    {
+        $patient = $this->patient();
+        foreach (range(1, 16) as $day) {
+            $this->schedule($patient, "2027-01-{$day}");
+        }
+
+        $links = (string) $this->actingAs($this->admin(), 'admin')
+            ->get(route('admin.schedules.index'))->viewData('schedules')->links();
+
+        $this->assertStringContainsString('page-link', $links);
+        $this->assertStringNotContainsString('<svg', $links);
+        $this->assertStringContainsString('Menampilkan', $links);
+        $this->assertStringContainsString('Berikutnya', $links);
+    }
 }
