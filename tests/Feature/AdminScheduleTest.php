@@ -248,4 +248,30 @@ class AdminScheduleTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertSame('09:00', $schedule->fresh()->waktu_kontrol);
     }
+
+    public function test_tanggal_kontrol_paling_jauh_6_bulan(): void
+    {
+        $patient = $this->patient();
+        $input = ['id_pasien' => $patient->id, 'waktu_kontrol' => '08:30', 'poli_layanan' => 'Poli Umum'];
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->post(route('admin.schedules.store'), $input + ['tanggal_kontrol' => '2027-06-17'])
+            ->assertSessionHasErrors(['tanggal_kontrol' => 'Tanggal Kontrol paling jauh 6 bulan dari hari ini.']);
+        $this->post(route('admin.schedules.store'), $input + ['tanggal_kontrol' => '2027-06-16'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(1, ControlSchedule::count());
+    }
+
+    public function test_batas_6_bulan_tidak_meleset_di_akhir_bulan(): void
+    {
+        // 31 Agustus + 6 bulan = 28 Februari, bukan melompat ke Maret.
+        $this->travelTo('2026-08-31 09:00');
+        $input = ['id_pasien' => $this->patient()->id, 'waktu_kontrol' => '08:30', 'poli_layanan' => 'Poli Umum'];
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->post(route('admin.schedules.store'), $input + ['tanggal_kontrol' => '2027-03-01'])
+            ->assertSessionHasErrors('tanggal_kontrol');
+        $this->post(route('admin.schedules.store'), $input + ['tanggal_kontrol' => '2027-02-28'])
+            ->assertSessionHasNoErrors();
+    }
 }

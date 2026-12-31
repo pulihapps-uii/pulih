@@ -270,4 +270,12 @@ class ApiJadwalTest extends TestCase
         $this->withToken('token-admin')->putJson("/api/jadwal?id={$schedule->id}", $this->body(['poli_layanan' => 'Poli Gigi']))
             ->assertUnprocessable()->assertJsonValidationErrors('poli_layanan');
     }
+
+    public function test_422_tanggal_lebih_dari_6_bulan(): void
+    {
+        $this->withToken('token-admin')->postJson('/api/jadwal', $this->body(['tanggal_kontrol' => '2027-06-17']))
+            ->assertUnprocessable()->assertJsonValidationErrors('tanggal_kontrol');
+        $this->withToken('token-admin')->postJson('/api/jadwal', $this->body(['tanggal_kontrol' => '2027-06-16']))
+            ->assertCreated();
+    }
 }

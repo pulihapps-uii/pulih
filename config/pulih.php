@@ -45,6 +45,9 @@ return [
         'Cek Tensi',
     ],
 
+    // Jadwal kontrol paling jauh sekian bulan dari hari ini.
+    'maks_bulan_kontrol' => 6,
+
     /*
      * Template cepat untuk form reminder (FR-05). Sengaja tanpa poli atau diagnosis (BR-06).
      * Tanggal dan jam jadwal ditambahkan otomatis oleh template email.

@@ -274,4 +274,14 @@ class ScheduleChangeTest extends TestCase
         $this->actingAs($this->patient(), 'patient')
             ->delete(route('patient.schedules.request.withdraw', $this->schedule))->assertNotFound();
     }
+
+    public function test_tanggal_baru_paling_jauh_6_bulan(): void
+    {
+        $this->ask(['tanggal_baru' => '2027-06-17'])
+            ->assertSessionHasErrors(['tanggal_baru' => 'Tanggal baru paling jauh 6 bulan dari hari ini.']);
+        $this->assertSame(0, ScheduleChangeRequest::count());
+
+        $this->ask(['tanggal_baru' => '2027-06-16'])->assertSessionHasNoErrors();
+        $this->assertSame(1, ScheduleChangeRequest::count());
+    }
 }

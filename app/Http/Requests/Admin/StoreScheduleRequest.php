@@ -24,9 +24,11 @@ class StoreScheduleRequest extends FormRequest
         // Jadwal lama boleh tetap memakai polinya walau tidak ada di daftar.
         $poli = array_filter([...config('pulih.poli'), $this->route('schedule')?->poli_layanan]);
 
+        $batas = today()->addMonthsNoOverflow(config('pulih.maks_bulan_kontrol'))->toDateString();
+
         return [
             'id_pasien' => ['required', 'integer', 'exists:patients,id'],
-            'tanggal_kontrol' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'tanggal_kontrol' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', "before_or_equal:{$batas}"],
             'waktu_kontrol' => ['required', 'date_format:H:i'],
             'poli_layanan' => ['required', 'string', Rule::in($poli)],
             'catatan' => ['nullable', 'string', 'max:2000'],
@@ -78,6 +80,7 @@ class StoreScheduleRequest extends FormRequest
             'id_pasien.exists' => 'Pasien tidak ditemukan.',
             'tanggal_kontrol.date_format' => 'Tanggal Kontrol tidak dikenali.',
             'tanggal_kontrol.after_or_equal' => 'Tanggal Kontrol tidak boleh sebelum hari ini.',
+            'tanggal_kontrol.before_or_equal' => 'Tanggal Kontrol paling jauh '.config('pulih.maks_bulan_kontrol').' bulan dari hari ini.',
             'waktu_kontrol.date_format' => 'Jam Kontrol harus berformat 08:30.',
         ];
     }

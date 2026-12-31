@@ -34,9 +34,11 @@ class StoreScheduleChangeRequest extends FormRequest
     {
         $exclude = 'exclude_if:jenis,'.ScheduleChangeRequest::TYPE_CANCEL;
 
+        $batas = today()->addMonthsNoOverflow(config('pulih.maks_bulan_kontrol'))->toDateString();
+
         return [
             'jenis' => ['required', Rule::in([ScheduleChangeRequest::TYPE_RESCHEDULE, ScheduleChangeRequest::TYPE_CANCEL])],
-            'tanggal_baru' => [$exclude, 'required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'tanggal_baru' => [$exclude, 'required', 'date_format:Y-m-d', 'after_or_equal:today', "before_or_equal:{$batas}"],
             'waktu_baru' => [$exclude, 'required', 'date_format:H:i'],
             'alasan' => ['required', 'string', 'max:500'],
         ];
@@ -74,6 +76,7 @@ class StoreScheduleChangeRequest extends FormRequest
             'jenis.in' => 'Jenis permintaan tidak dikenali.',
             'tanggal_baru.date_format' => 'Tanggal baru tidak dikenali.',
             'tanggal_baru.after_or_equal' => 'Tanggal baru tidak boleh sebelum hari ini.',
+            'tanggal_baru.before_or_equal' => 'Tanggal baru paling jauh '.config('pulih.maks_bulan_kontrol').' bulan dari hari ini.',
             'waktu_baru.date_format' => 'Jam baru harus berformat 08:30.',
         ];
     }
