@@ -25,6 +25,7 @@ class ControlReminderMail extends Mailable
 
         // Hanya tanggal dan jam. Poli dan catatan jadwal bisa mengungkap penyakit (BR-06).
         return new Content(view: 'emails.control-reminder', with: [
+            'heading' => $this->reminder->subjek,
             'patientName' => $this->reminder->patient->nama_lengkap,
             'messageText' => $this->reminder->isi_pesan,
             'scheduleDate' => $schedule?->tanggal_kontrol->locale('id')->translatedFormat('l, j F Y'),

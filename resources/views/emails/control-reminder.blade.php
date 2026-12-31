@@ -16,7 +16,7 @@
                     <tr>
                         <td style="padding:32px 32px 36px; background-color:#2A59AF; background-image:linear-gradient(150deg, #21479D 0%, #3873CA 100%); border-radius:24px; color:#FFFFFF;">
                             <div style="font-size:26px; font-weight:bold;">PULIH</div>
-                            <div style="margin-top:32px; font-size:28px; font-weight:bold; line-height:1.3;">Pengingat jadwal kontrol Anda.</div>
+                            <div style="margin-top:32px; font-size:28px; font-weight:bold; line-height:1.3;">{{ $heading }}</div>
                             <div style="margin-top:12px; font-size:16px; line-height:1.5;">{{ $faskes['nama'] }}</div>
                         </td>
                     </tr>
@@ -24,7 +24,7 @@
                     {{-- Isi pesan --}}
                     <tr>
                         <td style="padding:32px 20px 24px; font-size:18px; line-height:1.6;">
-                            <p style="margin:0 0 16px;">Pengingat untuk <strong>Bapak/Ibu {{ $patientName }}</strong></p>
+                            <p style="margin:0 0 16px;">Untuk <strong>Bapak/Ibu {{ $patientName }}</strong></p>
 
                             <p style="margin:0 0 24px; color:#495669;">{!! nl2br(e($messageText)) !!}</p>
 

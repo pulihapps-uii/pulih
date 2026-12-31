@@ -284,4 +284,16 @@ class ScheduleChangeTest extends TestCase
         $this->ask(['tanggal_baru' => '2027-06-16'])->assertSessionHasNoErrors();
         $this->assertSame(1, ScheduleChangeRequest::count());
     }
+
+    public function test_menyetujui_pembatalan_hanya_mengirim_satu_email(): void
+    {
+        Mail::fake();
+        $this->ask(['jenis' => 'cancel']);
+        $this->decide('approve');
+        // Tombol batalkan petugas sesudahnya tidak mengirim email kedua.
+        $this->patch(route('admin.schedules.cancel', $this->schedule))->assertSessionHas('error');
+
+        Mail::assertSentCount(1);
+        $this->assertSame('Permintaan pembatalan disetujui', EmailReminder::sole()->subjek);
+    }
 }

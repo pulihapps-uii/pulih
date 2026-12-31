@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ControlReminderMail;
 use App\Models\ControlSchedule;
 use App\Models\EmailReminder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 /** FR-04: Admin menambah jadwal dan menandainya selesai. */
@@ -273,5 +276,44 @@ class AdminScheduleTest extends TestCase
             ->assertSessionHasErrors('tanggal_kontrol');
         $this->post(route('admin.schedules.store'), $input + ['tanggal_kontrol' => '2027-02-28'])
             ->assertSessionHasNoErrors();
+    }
+
+    public function test_batal_oleh_petugas_mengirim_email_yang_tercatat(): void
+    {
+        Mail::fake();
+        $schedule = $this->schedule($this->patient(), '2026-12-18', attributes: ['waktu_kontrol' => '08:30', 'catatan' => 'Cek gula darah.']);
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->patch(route('admin.schedules.cancel', $schedule))->assertSessionHas('success')->assertSessionMissing('warning');
+
+        $email = EmailReminder::sole();
+        $this->assertSame('Jadwal kontrol dibatalkan', $email->subjek);
+        $this->assertSame('Jadwal kontrol Anda pada Jumat, 18 Desember 2026 pukul 08:30 WIB dibatalkan oleh petugas. Silakan hubungi petugas administrasi untuk jadwal pengganti.', $email->isi_pesan);
+        $this->assertSame(EmailReminder::STATUS_SENT, $email->status_kirim);
+        $this->assertNull($email->id_jadwal);
+        Mail::assertSent(ControlReminderMail::class, function (ControlReminderMail $mail) {
+            $mail->assertSeeInHtml('Jadwal kontrol dibatalkan')->assertDontSeeInHtml('Pengingat jadwal kontrol Anda.')
+                ->assertDontSeeInHtml('Poli Umum')->assertDontSeeInHtml('gula darah');
+
+            return true;
+        });
+
+        // Klik kedua tidak mengubah apa pun dan tidak mengirim email lagi.
+        $this->patch(route('admin.schedules.cancel', $schedule))->assertSessionHas('error');
+        Mail::assertSentCount(1);
+        $this->assertSame(1, EmailReminder::count());
+    }
+
+    public function test_email_gagal_jadwal_tetap_batal(): void
+    {
+        $schedule = $this->schedule($this->patient(), '2026-12-18');
+        Mail::shouldReceive('to->send')->andThrow(new RuntimeException('SMTP mati'));
+
+        $this->actingAs($this->admin(), 'admin')->patch(route('admin.schedules.cancel', $schedule))
+            ->assertSessionHas('warning', 'Jadwal dibatalkan, tetapi email ke pasien gagal. Kirim ulang dari Reminder Email.')
+            ->assertSessionMissing('success');
+
+        $this->assertSame(ControlSchedule::STATUS_CANCELLED, $schedule->fresh()->status);
+        $this->assertSame(EmailReminder::STATUS_FAILED, EmailReminder::sole()->status_kirim);
     }
 }

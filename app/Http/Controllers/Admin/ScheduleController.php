@@ -9,8 +9,10 @@ use App\Http\Controllers\Concerns\RendersPage;
 use App\Http\Requests\Admin\StoreScheduleRequest;
 use App\Http\Requests\Admin\UpdateScheduleRequest;
 use App\Models\ControlSchedule;
+use App\Models\EmailReminder;
 use App\Models\Patient;
 use App\Models\ScheduleChangeRequest;
+use App\Services\ReminderService;
 use App\Services\ScheduleChangeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -106,16 +108,36 @@ class ScheduleController
             ->with('success', 'Jadwal diperbarui. Kirim reminder baru bila tanggal atau jamnya berubah.');
     }
 
-    public function cancel(Request $request, ControlSchedule $schedule, ScheduleChangeService $changes): RedirectResponse
+    public function cancel(Request $request, ControlSchedule $schedule, ScheduleChangeService $changes, ReminderService $reminders): RedirectResponse
     {
-        if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
+        // Update bersyarat: dari dua klik bersamaan, hanya satu yang mengubah baris dan mengirim email.
+        $cancelled = ControlSchedule::query()
+            ->whereKey($schedule->id)
+            ->where('status', ControlSchedule::STATUS_SCHEDULED)
+            ->update(['status' => ControlSchedule::STATUS_CANCELLED]);
+
+        if ($cancelled === 0) {
             return $this->rejected('dibatalkan');
         }
 
-        $schedule->update(['status' => ControlSchedule::STATUS_CANCELLED]);
-        $changes->closePending($schedule, $request->user('admin'), 'Jadwal sudah dibatalkan oleh petugas.');
+        $admin = $request->user('admin');
+        $changes->closePending($schedule, $admin, 'Jadwal sudah dibatalkan oleh petugas.');
 
-        return redirect()->route('admin.schedules.index')->with('success', 'Jadwal dibatalkan.');
+        // Tanpa poli dan catatan (BR-06). Jadwalnya tidak dilampirkan agar tidak tampil sebagai jadwal aktif.
+        $when = $schedule->tanggal_kontrol->locale('id')->translatedFormat('l, j F Y')." pukul {$schedule->waktu_kontrol} WIB";
+        $email = $reminders->send(
+            $admin,
+            $schedule->patient,
+            null,
+            'Jadwal kontrol dibatalkan',
+            "Jadwal kontrol Anda pada {$when} dibatalkan oleh petugas. Silakan hubungi petugas administrasi untuk jadwal pengganti.",
+        );
+
+        $back = redirect()->route('admin.schedules.index');
+
+        return $email->status_kirim === EmailReminder::STATUS_SENT
+            ? $back->with('success', 'Jadwal dibatalkan.')
+            : $back->with('warning', 'Jadwal dibatalkan, tetapi email ke pasien gagal. Kirim ulang dari Reminder Email.');
     }
 
     private function rejected(string $action): RedirectResponse
