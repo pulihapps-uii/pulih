@@ -19,6 +19,8 @@ COPY docker/nginx/frontend.conf /etc/nginx/conf.d/default.conf
 RUN find resources/views -name '*.php' -exec perl -0pi -e \
     's{(brand-mark[^>]*>\s*)<svg.*?</svg>}{$1<img src="/icons/logo.svg" width="24" alt="Logo">}gs' {} +
 RUN composer install --no-dev --optimize-autoloader && chown -R www-data storage bootstrap/cache
+# nginx (www-data) harus bisa membaca file statis, apa pun izin file di server
+RUN chmod -R a+rX public
 CMD ["sh", "-c", "php-fpm -D && exec nginx -g 'daemon off;'"]
 
 # 3. Container storage: logo, icon, foto
