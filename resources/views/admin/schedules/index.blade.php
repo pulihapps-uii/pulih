@@ -24,6 +24,75 @@
         </button>
     </section>
 
+    @php $changeRequests = $changeRequests ?? collect(); @endphp
+    @if ($changeRequests->isNotEmpty())
+        <section class="pulih-card overflow-hidden mb-4" aria-label="Permintaan pasien">
+            <h2 class="h6 fw-bold p-3 mb-0">Permintaan pasien menunggu keputusan ({{ $changeRequests->count() }})</h2>
+            <div class="table-responsive">
+                <table class="table pulih-admin-table pulih-stack align-middle mb-0">
+                    <thead>
+                        <tr><th>Pasien</th><th>Jadwal sekarang</th><th>Permintaan</th><th>Alasan</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($changeRequests as $change)
+                            <tr>
+                                <td>
+                                    <div class="fw-bold pulih-text-primary">{{ $change->schedule->patient?->nama_lengkap ?? '-' }}</div>
+                                    <div class="small">{{ $change->schedule->poli_layanan }}</div>
+                                </td>
+                                <td>{{ $change->schedule->tanggal_kontrol->locale('id')->translatedFormat('D, j M Y') }}, {{ $change->schedule->waktu_kontrol }}</td>
+                                <td>
+                                    @if ($change->jenis === 'cancel')
+                                        <span class="pulih-status-chip pulih-badge-danger">Batalkan</span>
+                                    @else
+                                        <span class="pulih-status-chip pulih-badge-indigo">Ganti ke</span>
+                                        <div class="fw-semibold">{{ $change->tanggal_baru->locale('id')->translatedFormat('D, j M Y') }}, {{ $change->waktu_baru }}</div>
+                                    @endif
+                                </td>
+                                <td class="small">{{ $change->alasan }}</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <form method="POST" action="{{ route('admin.requests.approve', $change->id) }}" class="m-0" data-pulih-admin-form
+                                            data-pulih-confirm="Setujui permintaan {{ $change->schedule->patient?->nama_lengkap }}?">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="pulih-table-btn" data-pulih-submit-btn>Setujui</button>
+                                        </form>
+                                        <button type="button" class="pulih-table-btn pulih-table-btn--danger" data-bs-toggle="modal" data-bs-target="#reject{{ $change->id }}">Tolak</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        @foreach ($changeRequests as $change)
+            <div class="modal fade" id="reject{{ $change->id }}" tabindex="-1" aria-label="Tolak permintaan" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <form method="POST" action="{{ route('admin.requests.reject', $change->id) }}" class="modal-content" data-pulih-admin-form>
+                        @csrf
+                        @method('PATCH')
+                        <div class="modal-header">
+                            <h2 class="modal-title h5">Tolak Permintaan</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Jadwal {{ $change->schedule->patient?->nama_lengkap }} tidak berubah.</p>
+                            <label for="rejectNote{{ $change->id }}" class="form-label pulih-field-label">Catatan untuk pasien <span class="fw-normal">(opsional)</span></label>
+                            <textarea id="rejectNote{{ $change->id }}" name="catatan_admin" rows="3" maxlength="500" class="form-control pulih-form-control"></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-pulih-soft" data-bs-dismiss="modal">Tutup</button>
+                            <button type="submit" class="btn-pulih-danger">Tolak</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endforeach
+    @endif
+
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
         <nav class="d-flex flex-wrap gap-2" aria-label="Filter status">
             @foreach ($tabs as $key => $label)
