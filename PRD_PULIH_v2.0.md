@@ -22,7 +22,7 @@
 > 2. **Registrasi Awal oleh Administrasi (Akun Otomatis):** Pasien tidak mendaftar mandiri. Petugas administrasi mencatat data pasien saat kontrol awal (Nama Lengkap, Tanggal Lahir, NIK, Email, No. HP, Alamat, dll.) dan sistem **secara otomatis membuat akun pasien** (`active`).
 > 3. **Login Pasien Super Sederhana:** Pasien masuk ke website **hanya menggunakan Nama Lengkap dan Tanggal Lahir** (tanpa kata sandi/PIN).
 > 4. **Login Admin via Google OAuth Faskes:** Admin masuk menggunakan **Akun Google (*Sign in with Google*)**, dibatasi **hanya email resmi layanan kesehatan** (email umum seperti `@gmail.com` ditolak).
-> 5. **Reminder Khusus via Email & Portal Web Read-Only:** Admin menulis reminder di website dan mengirimkannya ke **email pasien**. Pasien **hanya menerima reminder melalui email**, sedangkan website digunakan pasien untuk **melihat Jadwal Kontrol** dan **melihat Riwayat Kontrol**.
+> 5. **Reminder Khusus via Email & Portal Web Read-Only:** Admin menulis reminder di website dan mengirimkannya ke **email pasien**. Pasien **hanya menerima reminder melalui email**, sedangkan website digunakan pasien untuk **melihat Jadwal Kontrol** dan **melihat Riwayat Kontrol**. Sejak versi 2.2, pasien juga dapat **mengajukan** ganti atau batal jadwal; jadwal baru berubah setelah disetujui Admin.
 > 6. **Referensi Desain Portal Pasien:** Tampilan portal pasien mengadaptasi estetika modern bersih dari [referensi UI terlampir](docs/ui-reference-patient.jpg) (kartu membulat, palet biru-indigo lembut, strip kalender mingguan) yang disesuaikan ulang untuk **website responsif ramah lansia**.
 
 ---
@@ -180,6 +180,8 @@ flowchart LR
 | FR-10 | **Lihat Riwayat & Detail Kontrol**    | Pasien melihat daftar riwayat kontrol sebelumnya (`completed`) serta membuka detail masing-masing jadwal/riwayat kontrol.                                                     | Pasien        | Must      |
 | FR-11 | **Navigasi Website Responsif**        | Pada mobile (`< 992px`), portal pasien menyediakan **menu hamburger di header atas (drawer)** tanpa bottom nav; pada desktop (`≥ 992px`), navigasi menyesuaikan layar lebar.  | Pasien        | Must      |
 | FR-12 | **Terima Reminder via Email**         | Pasien menerima isi reminder yang dikirim Admin langsung di kotak masuk email miliknya dengan format rapi dan mudah dibaca.                                                   | Pasien        | Must      |
+| FR-13 | **Ajukan Ganti / Batal Jadwal** | Pasien mengajukan ganti tanggal dan jam atau pembatalan dari detail jadwal, melihat statusnya, dan dapat menariknya. | Pasien | Should |
+| FR-14 | **Putuskan Permintaan Jadwal** | Admin menyetujui atau menolak permintaan; bila disetujui, jadwal otomatis diperbarui dan pasien diberi tahu lewat email. | Admin | Should |
 
 ### 6.3 Aturan Bisnis Kritis
 
@@ -187,9 +189,10 @@ flowchart LR
 - **BR-02:** Pasien tidak mendaftar sendiri; akun pasien dibuat **secara otomatis** oleh sistem saat petugas administrasi menyimpan data registrasi awal pasien.
 - **BR-03:** Login pasien **hanya** menggunakan kombinasi **Nama Lengkap** dan **Tanggal Lahir** yang sesuai dengan data registrasi administrasi yang berstatus `active`.
 - **BR-04:** Pasien **hanya menerima reminder melalui email**. Isi reminder dibuat Admin melalui website dan dikirim langsung ke alamat email pasien yang tercatat.
-- **BR-05:** Pasien hanya dapat melihat jadwal kontrol dan riwayat kontrol miliknya sendiri (*read-only*), tanpa fitur tambah/ubah jadwal dan tanpa akses ke data pasien lain.
+- **BR-05:** Pasien hanya dapat melihat jadwal kontrol dan riwayat kontrol miliknya sendiri, tanpa akses ke data pasien lain. Pasien tidak dapat mengubah jadwal secara langsung; pasien hanya dapat mengajukan permintaan ganti atau batal (BR-08).
 - **BR-06:** Isi reminder email wajib singkat, sopan, jelas, dan **tidak memuat data medis sensitif** (seperti diagnosis detail atau hasil laboratorium).
 - **BR-07:** Setiap pengiriman email reminder wajib tercatat di database lengkap dengan Admin pengirim, Pasien penerima, email tujuan, waktu kirim, dan status pengirimannya.
+- **BR-08:** Permintaan ganti atau batal jadwal dari pasien **tidak mengubah jadwal sebelum disetujui Admin**. Hanya untuk jadwal terjadwal yang belum lewat, maksimal satu permintaan menunggu per jadwal, dan dapat ditarik selama belum diputuskan. Tanggal baru tidak boleh sudah lewat atau bentrok dengan jadwal lain pasien itu. Keputusan diberitahukan lewat email tanpa memuat alasan pasien maupun catatan petugas.
 
 ---
 
@@ -360,3 +363,4 @@ flowchart TD
 | 2.0     | 8 Desember 2026      | Penyederhanaan awal (pivot MVP) berfokus pada alur notifikasi pasien.                                                                                                                                                                                |
 | 2.0 Rev | 10 Desember 2026     | Penyesuaian alur: registrasi awal oleh Administrasi (akun otomatis), login Admin via Google OAuth khusus email faskes, login Pasien (Nama & Tgl Lahir), reminder khusus via Email, lihat Jadwal & Riwayat di web, stack Laravel + Bootstrap + Vite + MySQL (XAMPP). |
 | **2.1** | **16 Desember 2026** | **Penulisan ulang PRD lengkap & penambahan Spesifikasi UI/UX Website Responsif:** Melampirkan gambar referensi tampilan portal pasien ([ui-reference-patient.jpg](docs/ui-reference-patient.jpg)), mendefinisikan sistem desain (palet biru-indigo & kartu membulat), pemetaan layar ke halaman pasien (*read-only* tanpa tombol `+`), serta aturan tegas navigasi website: **menu hamburger di atas (off-canvas) pada tampilan mobile** (menghapus *bottom navigation bar*) dan **tata letak adaptif layar lebar pada tampilan desktop**. |
+| **2.2** | **31 Desember 2026** | Pasien dapat mengajukan ganti atau batal jadwal dengan persetujuan Admin (FR-13, FR-14, BR-08; BR-05 direvisi). |

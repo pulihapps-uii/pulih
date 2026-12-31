@@ -61,11 +61,16 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
         ->whereNumber('schedule')
         ->name('schedules.complete');
 
+    // Permintaan yang ditarik pasien sudah tidak ada, jadi admin diberi pesan, bukan halaman 404.
+    $withdrawn = fn () => redirect()->route('admin.schedules.index')->with('error', 'Permintaan ini sudah ditarik pasien.');
+
     Route::patch('requests/{changeRequest}/approve', [AdminScheduleChangeController::class, 'approve'])
         ->whereNumber('changeRequest')
+        ->missing($withdrawn)
         ->name('requests.approve');
     Route::patch('requests/{changeRequest}/reject', [AdminScheduleChangeController::class, 'reject'])
         ->whereNumber('changeRequest')
+        ->missing($withdrawn)
         ->name('requests.reject');
 
     Route::get('reminders', [AdminReminderController::class, 'index'])->name('reminders.index');
@@ -96,4 +101,7 @@ Route::middleware(EnsurePatient::class)->name('patient.')->group(function () {
     Route::post('kontrol/{schedule}/permintaan', [PatientScheduleChangeController::class, 'store'])
         ->whereNumber('schedule')
         ->name('schedules.request');
+    Route::delete('kontrol/{schedule}/permintaan', [PatientScheduleChangeController::class, 'destroy'])
+        ->whereNumber('schedule')
+        ->name('schedules.request.withdraw');
 });

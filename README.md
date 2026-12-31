@@ -79,7 +79,7 @@ Tanggal jadwal di file SQL tetap (dibuat 16 Desember 2026), jadi lama-lama jadwa
 
 ## Ganti atau batal jadwal oleh pasien
 
-Dari halaman detail jadwal, pasien bisa mengajukan ganti tanggal dan jam, atau pembatalan. Jadwal tidak berubah sampai admin menyetujui di halaman **Jadwal Kontrol**.
+Dari halaman detail jadwal, pasien bisa mengajukan ganti tanggal dan jam, atau pembatalan, dan menariknya selama belum diputuskan. Jadwal tidak berubah sampai admin menyetujui di halaman **Jadwal Kontrol**. Setelah diputuskan, pasien mendapat email, dan email itu tercatat di **Reminder Email**.
 
 Fitur ini memakai tabel baru. Di database yang sudah berisi data, jalankan sekali: `php artisan migrate` (di Docker: `docker compose exec frontend php artisan migrate --force`).
 
