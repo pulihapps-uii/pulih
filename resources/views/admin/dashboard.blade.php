@@ -62,12 +62,9 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                     <h2 id="visitsHeading" class="pulih-dash-title">Kunjungan kontrol</h2>
                     <div class="pulih-segment" role="group" aria-label="Pilih periode">
-                        <button type="button" data-period="days" aria-pressed="true">7 hari</button>
-                        <button type="button" data-period="weeks" aria-pressed="false">4 minggu</button>
-                        <button type="button" data-period="months" aria-pressed="false">6 bulan</button>
-                        @if (! empty($charts['visits']['year']))
-                            <button type="button" data-period="year" aria-pressed="false">1 tahun</button>
-                        @endif
+                        @foreach (['day' => '1 hari', 'week' => '1 minggu', 'month' => '1 bulan', 'year' => '1 tahun', 'all' => 'Semua'] as $periode => $nama)
+                            <button type="button" data-period="{{ $periode }}" aria-pressed="false">{{ $nama }}</button>
+                        @endforeach
                     </div>
                 </div>
                 <div class="pulih-visit-totals" aria-live="polite">
