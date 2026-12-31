@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Patient;
 
 use App\Http\Controllers\Concerns\RendersPage;

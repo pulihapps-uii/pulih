@@ -44,6 +44,62 @@ class AdminScheduleTest extends TestCase
         $this->assertSame(0, ControlSchedule::count());
     }
 
+    public function test_jam_yang_sudah_lewat_hari_ini_ditolak(): void
+    {
+        $patient = $this->patient();
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['id_pasien' => $patient->id, 'tanggal_kontrol' => '2026-12-16', 'poli_layanan' => 'Poli Umum'];
+
+        // Sekarang 2026-12-16 10:00.
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '09:59'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame(0, ControlSchedule::count());
+
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '10:01'])
+            ->assertSessionHas('success');
+        $this->assertSame(1, ControlSchedule::count());
+    }
+
+    public function test_jadwal_bentrok_untuk_pasien_yang_sama_ditolak(): void
+    {
+        $patient = $this->patient();
+        $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30']);
+        $this->schedule($patient, '2026-12-18', ControlSchedule::STATUS_CANCELLED, ['waktu_kontrol' => '09:00']);
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['id_pasien' => $patient->id, 'tanggal_kontrol' => '2026-12-18', 'poli_layanan' => 'Poli Umum'];
+
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '08:30'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame(2, ControlSchedule::count());
+
+        // Jadwal yang batal tidak menghalangi, begitu juga jadwal milik pasien lain.
+        $this->post(route('admin.schedules.store'), $data + ['waktu_kontrol' => '09:00'])
+            ->assertSessionHas('success');
+        $this->post(route('admin.schedules.store'), ['id_pasien' => $this->patient()->id, 'waktu_kontrol' => '08:30'] + $data)
+            ->assertSessionHas('success');
+        $this->assertSame(4, ControlSchedule::count());
+    }
+
+    public function test_ubah_jadwal_tidak_bentrok_dengan_dirinya_sendiri(): void
+    {
+        $patient = $this->patient();
+        $schedule = $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30']);
+        $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '09:00']);
+        $this->actingAs($this->admin(), 'admin');
+        $data = ['tanggal_kontrol' => '2026-12-18', 'poli_layanan' => 'Poli Jantung'];
+
+        $this->put(route('admin.schedules.update', $schedule), $data + ['waktu_kontrol' => '08:30'])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success');
+        $this->assertSame('Poli Jantung', $schedule->fresh()->poli_layanan);
+
+        $this->put(route('admin.schedules.update', $schedule), $data + ['waktu_kontrol' => '09:00'])
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->put(route('admin.schedules.update', $schedule), ['tanggal_kontrol' => '2026-12-16', 'waktu_kontrol' => '09:00'] + $data)
+            ->assertSessionHasErrors('waktu_kontrol');
+        $this->assertSame('08:30', $schedule->fresh()->waktu_kontrol);
+    }
+
     public function test_tandai_selesai_memindahkan_ke_riwayat_pasien(): void
     {
         $patient = $this->patient();
@@ -57,6 +113,23 @@ class AdminScheduleTest extends TestCase
 
         $histories = $this->actingAs($patient, 'patient')->get(route('patient.history.index'))->viewData('histories');
         $this->assertSame([$schedule->id], $histories->pluck('id')->all());
+    }
+
+    public function test_hanya_jadwal_hari_ini_atau_lewat_yang_bisa_ditandai_selesai(): void
+    {
+        $patient = $this->patient();
+        $lewat = $this->schedule($patient, '2026-12-15');
+        $besok = $this->schedule($patient, '2026-12-17');
+        $this->actingAs($this->admin(), 'admin');
+
+        // Hari ini 2026-12-16 (jadwal hari ini diuji di test sebelumnya).
+        $this->patch(route('admin.schedules.complete', $besok))
+            ->assertRedirect(route('admin.schedules.index'))
+            ->assertSessionHas('error');
+        $this->assertSame(ControlSchedule::STATUS_SCHEDULED, $besok->fresh()->status);
+
+        $this->patch(route('admin.schedules.complete', $lewat))->assertSessionHas('success');
+        $this->assertSame(ControlSchedule::STATUS_COMPLETED, $lewat->fresh()->status);
     }
 
     public function test_jadwal_batal_tidak_bisa_ditandai_selesai(): void
@@ -80,5 +153,57 @@ class AdminScheduleTest extends TestCase
         $this->assertSame(1, $response->viewData('patientCount'));
         $this->assertSame(1, $response->viewData('activeScheduleCount'));
         $this->assertSame(['queued' => 0, 'sent' => 0, 'failed' => 1], $response->viewData('reminderCounts'));
+    }
+
+    public function test_data_jadwal_hanya_berisi_kolom_yang_diizinkan(): void
+    {
+        $patient = $this->patient(['nama_lengkap' => 'Siti Aminah']);
+        $schedule = $this->schedule($patient, '2026-12-18', attributes: ['waktu_kontrol' => '08:30', 'catatan' => 'CATATAN-MEDIS']);
+
+        // assertExactJson gagal bila ada kolom tambahan, mis. NIK, email, atau catatan.
+        $this->actingAs($this->admin(), 'admin')->getJson(route('admin.schedules.data'))
+            ->assertOk()
+            ->assertExactJson(['data' => [[
+                'id' => $schedule->id,
+                'nama_pasien' => 'Siti Aminah',
+                'tanggal_kontrol' => '2026-12-18',
+                'waktu_kontrol' => '08:30',
+                'poli_layanan' => 'Poli Umum',
+                'status' => ControlSchedule::STATUS_SCHEDULED,
+            ]]]);
+    }
+
+    public function test_data_jadwal_mengikuti_pencarian_dan_maksimal_10(): void
+    {
+        $siti = $this->patient(['nama_lengkap' => 'Siti Aminah']);
+        $budi = $this->patient(['nama_lengkap' => 'Budi Santoso']);
+        $milikSiti = $this->schedule($siti, '2026-12-18');
+        $jantung = $this->schedule($budi, '2026-12-19', attributes: ['poli_layanan' => 'Poli Jantung', 'catatan' => 'rahasia']);
+        $this->actingAs($this->admin(), 'admin');
+        $ids = fn (string $search) => $this->getJson(route('admin.schedules.data', ['search' => $search]))
+            ->assertOk()->json('data.*.id');
+
+        $this->assertSame([$milikSiti->id], $ids('siti'));
+        $this->assertSame([$jantung->id], $ids('jantung'));
+        // Sama seperti halaman jadwal: catatan tidak dicari, dan % bukan wildcard.
+        $this->assertSame([], $ids('rahasia'));
+        $this->assertSame([], $ids('%'));
+
+        foreach (range(1, 10) as $hari) {
+            $this->schedule($siti, today()->addDays($hari + 10)->toDateString());
+        }
+        $this->assertCount(10, $ids(''));
+        $this->assertCount(10, $ids('siti'));
+    }
+
+    public function test_data_jadwal_ditolak_untuk_tamu_dan_pasien(): void
+    {
+        $patient = $this->patient();
+        $this->schedule($patient, '2026-12-18');
+
+        $this->getJson(route('admin.schedules.data'))->assertRedirect(route('admin.login'));
+        $this->actingAs($patient, 'patient')
+            ->getJson(route('admin.schedules.data'))
+            ->assertRedirect(route('admin.login'));
     }
 }

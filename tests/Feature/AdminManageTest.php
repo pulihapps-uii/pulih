@@ -59,6 +59,45 @@ class AdminManageTest extends TestCase
         $this->patch("/admin/patients/{$patient->id}/account", ['status' => 'hapus'])->assertSessionHasErrors('status');
     }
 
+    public function test_hapus_pasien_beserta_akunnya(): void
+    {
+        $patient = $this->patient();
+
+        $this->actingAs($this->admin(), 'admin')
+            ->delete(route('admin.patients.destroy', $patient))
+            ->assertRedirect(route('admin.patients.index'))
+            ->assertSessionHas('success');
+
+        $this->assertModelMissing($patient);
+        $this->assertDatabaseMissing('patient_accounts', ['id_pasien' => $patient->id]);
+    }
+
+    public function test_pasien_yang_punya_jadwal_tidak_bisa_dihapus(): void
+    {
+        $patient = $this->patient();
+        $this->schedule($patient, '2026-12-20', ControlSchedule::STATUS_CANCELLED);
+
+        $this->actingAs($this->admin(), 'admin')
+            ->delete(route('admin.patients.destroy', $patient))
+            ->assertRedirect(route('admin.patients.index'))
+            ->assertSessionHas('error');
+
+        $this->assertModelExists($patient);
+        $this->assertDatabaseHas('patient_accounts', ['id_pasien' => $patient->id]);
+    }
+
+    public function test_tamu_dan_pasien_tidak_bisa_menghapus_pasien(): void
+    {
+        $patient = $this->patient();
+
+        $this->delete(route('admin.patients.destroy', $patient))->assertRedirect(route('admin.login'));
+        $this->actingAs($patient, 'patient')
+            ->delete(route('admin.patients.destroy', $patient))
+            ->assertRedirect(route('admin.login'));
+
+        $this->assertModelExists($patient);
+    }
+
     public function test_ubah_dan_batalkan_jadwal(): void
     {
         $schedule = $this->schedule($this->patient(), '2026-12-20', attributes: ['catatan' => 'Lama']);

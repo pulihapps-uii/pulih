@@ -90,6 +90,25 @@ class PatientLoginTest extends TestCase
         $this->assertGuest('patient');
     }
 
+    public function test_berganti_ip_tidak_melewati_batas_per_nama(): void
+    {
+        $this->siti();
+
+        // 20 percobaan gagal, masing-masing dari IP berbeda.
+        foreach (range(1, 20) as $n) {
+            $this->withServerVariables(['REMOTE_ADDR' => "10.0.0.{$n}"])->login(birthDate: '1958-04-01')
+                ->assertInvalid(['nama_lengkap' => 'Nama atau tanggal lahir tidak cocok']);
+        }
+
+        // IP yang belum pernah mencoba pun ditahan, walau datanya benar.
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.1.1'])->login()
+            ->assertInvalid(['nama_lengkap' => 'Terlalu banyak percobaan']);
+        $this->assertGuest('patient');
+
+        $this->travel(61)->seconds();
+        $this->login()->assertRedirect(route('patient.dashboard'));
+    }
+
     public function test_akun_yang_dinonaktifkan_langsung_dikeluarkan(): void
     {
         $patient = $this->siti();

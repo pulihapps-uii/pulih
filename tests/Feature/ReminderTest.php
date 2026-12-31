@@ -6,7 +6,10 @@ use App\Mail\ControlReminderMail;
 use App\Models\ControlSchedule;
 use App\Models\EmailReminder;
 use App\Models\Patient;
+use App\Services\ReminderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -90,6 +93,47 @@ class ReminderTest extends TestCase
             ->assertSessionHas('error');
 
         Mail::assertNothingSent();
+    }
+
+    public function test_antrean_lebih_dari_5_menit_bisa_dikirim_ulang(): void
+    {
+        Mail::fake();
+        $factory = EmailReminder::factory()->forSchedule($this->appointment);
+        $baru = $factory->create(['created_at' => now()->subMinutes(4)]);
+        $lama = $factory->create(['created_at' => now()->subMinutes(6)]);
+        $this->actingAs($this->admin(), 'admin');
+
+        $this->post(route('admin.reminders.resend', $baru))->assertSessionHas('error');
+        Mail::assertNothingSent();
+
+        $this->post(route('admin.reminders.resend', $lama))->assertSessionHas('success');
+        Mail::assertSent(ControlReminderMail::class, 1);
+        $this->assertSame(EmailReminder::STATUS_SENT, $lama->fresh()->status_kirim);
+        $this->assertSame(EmailReminder::STATUS_QUEUED, $baru->fresh()->status_kirim);
+    }
+
+    public function test_dua_klik_bersamaan_hanya_mengirim_satu_email(): void
+    {
+        $reminder = EmailReminder::factory()->forSchedule($this->appointment)
+            ->create(['created_at' => now()->subMinutes(6)]);
+        $service = app(ReminderService::class);
+        // Salinan yang dibaca sebelum klik pertama selesai.
+        $salinan = $reminder->fresh();
+
+        // Klik kedua masuk tepat saat email dari klik pertama sedang dikirim.
+        $klikKedua = [];
+        Event::listen(MessageSending::class, function () use (&$klikKedua, $service, $salinan) {
+            if ($klikKedua === []) {
+                $klikKedua[] = 'berjalan';
+                $klikKedua[] = $service->resend($salinan);
+            }
+        });
+
+        $this->assertNotNull($service->resend($reminder));
+        $this->assertSame(['berjalan', null], $klikKedua);
+        // Klik yang datang sesudahnya dengan salinan lama juga ditolak.
+        $this->assertNull($service->resend($salinan));
+        $this->assertCount(1, Mail::mailer()->getSymfonyTransport()->messages());
     }
 
     public function test_jadwal_batal_tidak_diingatkan_lagi(): void

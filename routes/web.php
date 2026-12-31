@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PatientController as AdminPatientController;
 use App\Http\Controllers\Admin\ReminderController as AdminReminderController;
@@ -9,6 +11,7 @@ use App\Http\Controllers\Auth\PatientAuthController;
 use App\Http\Controllers\Patient\DashboardController as PatientDashboardController;
 use App\Http\Controllers\Patient\HistoryController as PatientHistoryController;
 use App\Http\Controllers\Patient\ScheduleController as PatientScheduleController;
+use App\Http\Controllers\PublicController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsurePatient;
 use Illuminate\Support\Facades\Route;
@@ -39,8 +42,12 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
     Route::patch('patients/{patient}/account', [AdminPatientController::class, 'account'])
         ->whereNumber('patient')
         ->name('patients.account');
+    Route::delete('patients/{patient}', [AdminPatientController::class, 'destroy'])
+        ->whereNumber('patient')
+        ->name('patients.destroy');
 
     Route::get('schedules', [AdminScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('schedules/data', [AdminScheduleController::class, 'data'])->name('schedules.data');
     Route::post('schedules', [AdminScheduleController::class, 'store'])->name('schedules.store');
     Route::put('schedules/{schedule}', [AdminScheduleController::class, 'update'])
         ->whereNumber('schedule')
@@ -57,6 +64,15 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
     Route::post('reminders/{reminder}/resend', [AdminReminderController::class, 'resend'])
         ->whereNumber('reminder')
         ->name('reminders.resend');
+});
+
+// Halaman informasi puskesmas, tanpa login.
+Route::name('public.')->controller(PublicController::class)->group(function () {
+    Route::get('puskesmas', 'home')->name('home');
+    Route::get('profil', 'profile')->name('profile');
+    Route::get('layanan', 'services')->name('services');
+    Route::get('berita', 'news')->name('news');
+    Route::get('kontak', 'contact')->name('contact');
 });
 
 // Portal pasien hanya baca (BR-05): tidak ada route POST/PATCH di sini.
