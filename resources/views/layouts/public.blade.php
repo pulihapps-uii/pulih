@@ -82,9 +82,10 @@
                             data-bs-toggle="offcanvas"
                             data-bs-target="#publicMobileDrawer"
                             aria-controls="publicMobileDrawer"
+                            aria-expanded="false"
                             aria-label="Buka menu navigasi website"
                         >
-                            <i class="bi bi-list fs-4" aria-hidden="true"></i>
+                            <span class="pulih-hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                         </button>
 
                         <a href="{{ $homeUrl }}" class="pulih-brand min-w-0" aria-label="Beranda Puskesmas PULIH">
@@ -132,30 +133,11 @@
 
         {{-- Mobile Offcanvas Drawer (< 992px) --}}
         <div
-            class="offcanvas offcanvas-start pulih-offcanvas d-lg-none"
+            class="offcanvas offcanvas-top pulih-offcanvas d-lg-none"
             tabindex="-1"
             id="publicMobileDrawer"
-            aria-labelledby="publicMobileDrawerLabel"
+            aria-label="Menu navigasi"
         >
-            <div class="offcanvas-header">
-                <div class="pulih-brand min-w-0" id="publicMobileDrawerLabel">
-                    <x-brand-mark />
-                    <span class="pulih-brand-text min-w-0">
-                        <span class="pulih-brand-title fs-6 text-truncate">Puskesmas PULIH</span>
-                        <span class="pulih-brand-subtitle">Menu Navigasi</span>
-                    </span>
-                </div>
-
-                <button
-                    type="button"
-                    class="pulih-offcanvas-close"
-                    data-bs-dismiss="offcanvas"
-                    aria-label="Tutup menu navigasi"
-                >
-                    <i class="bi bi-x-lg" aria-hidden="true"></i>
-                </button>
-            </div>
-
             <div class="offcanvas-body d-flex flex-column p-3">
                 <nav class="pulih-drawer-nav" aria-label="Menu navigasi mobile">
                     @foreach ($navItems as $item)

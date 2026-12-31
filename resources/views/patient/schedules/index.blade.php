@@ -256,7 +256,7 @@
         <div class="col-12 col-lg-5">
             <section class="pulih-card-lg pulih-calendar-panel" aria-labelledby="calendarMonthHeading">
                 {{-- Header Bulan & Tahun Tebal + Navigasi Minggu --}}
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <div class="pulih-calendar-head d-flex align-items-center justify-content-between gap-2 mb-3">
                     <div>
                         <h2 id="calendarMonthHeading" class="pulih-month-heading mb-0">
                             {{ $monthYearHeading }}

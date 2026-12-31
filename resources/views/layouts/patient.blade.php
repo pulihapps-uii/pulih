@@ -46,8 +46,6 @@
     $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
     $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
     $publicHomeUrl = Route::has('public.home') ? route('public.home') : url('/puskesmas');
-    $hasProfileRoute = Route::has('patient.profile');
-    $profileUrl = $hasProfileRoute ? route('patient.profile') : '#patientProfileModal';
     $logoutUrl = Route::has('patient.logout') ? route('patient.logout') : url('/logout');
 
     $scheduleStatus = isset($schedule) && is_object($schedule) ? ($schedule->status ?? null) : null;
@@ -62,7 +60,12 @@
     $isHistoryActive = request()->routeIs('patient.history.*')
         || request()->is('riwayat*')
         || (request()->routeIs('patient.schedules.show') && $isPastSchedule);
-    $isProfileActive = request()->routeIs('patient.profile*');
+
+    $navItems = [
+        ['label' => 'Beranda', 'url' => $dashboardUrl, 'icon' => 'bi-house-door', 'active' => $isDashboardActive],
+        ['label' => 'Jadwal Kontrol', 'url' => $schedulesUrl, 'icon' => 'bi-calendar', 'active' => $isSchedulesActive],
+        ['label' => 'Riwayat Kontrol', 'url' => $historyUrl, 'icon' => 'bi-clock-history', 'active' => $isHistoryActive],
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale() ?: 'id') }}">
@@ -85,264 +88,9 @@
     <a href="#main-content" class="pulih-skip-link">Lewati ke konten utama</a>
 
     <div class="pulih-shell">
-        {{-- ==============================================================
-             TOP HEADER & NAVBAR WEBSITE RESPONSIF (TANPA BOTTOM NAV BAR)
-             - Mobile (< 992px): Hamburger di kiri atas -> Offcanvas + Avatar di kanan atas
-             - Desktop (>= 992px): Logo di kiri, Menu di tengah, Profil & Keluar di kanan
-             ============================================================== --}}
-        <header class="pulih-topbar">
-            <div class="pulih-container">
-                {{-- Tampilan Mobile (< 992px) --}}
-                <div class="pulih-topbar-mobile d-flex d-lg-none">
-                    <div class="d-flex align-items-center gap-2">
-                        <button
-                            type="button"
-                            class="pulih-hamburger-btn"
-                            data-bs-toggle="offcanvas"
-                            data-bs-target="#patientMobileDrawer"
-                            aria-controls="patientMobileDrawer"
-                            aria-label="Buka menu navigasi"
-                        >
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="4" y1="6" x2="20" y2="6"></line>
-                                <line x1="4" y1="12" x2="20" y2="12"></line>
-                                <line x1="4" y1="18" x2="20" y2="18"></line>
-                            </svg>
-                        </button>
-
-                        <a href="{{ $dashboardUrl }}" class="pulih-brand ms-1" aria-label="Beranda PULIH">
-                            <x-brand-mark />
-                            <span class="pulih-brand-text">
-                                <span class="pulih-brand-title">PULIH</span>
-                            </span>
-                        </a>
-                    </div>
-
-                    @if ($hasProfileRoute)
-                        <a
-                            href="{{ $profileUrl }}"
-                            class="pulih-avatar-btn"
-                            aria-label="Profil {{ $patientName }}"
-                            title="{{ $patientName }}"
-                        >
-                            <span class="pulih-avatar-circle pulih-avatar-circle--mobile">{{ $patientInitials }}</span>
-                        </a>
-                    @else
-                        <button
-                            type="button"
-                            class="pulih-avatar-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#patientProfileModal"
-                            aria-label="Buka profil {{ $patientName }}"
-                            title="{{ $patientName }}"
-                        >
-                            <span class="pulih-avatar-circle pulih-avatar-circle--mobile">{{ $patientInitials }}</span>
-                        </button>
-                    @endif
-                </div>
-
-                {{-- Tampilan Desktop (>= 992px) --}}
-                <div class="pulih-topbar-desktop d-none d-lg-flex">
-                    {{-- Kiri: Logo PULIH --}}
-                    <a href="{{ $dashboardUrl }}" class="pulih-brand">
-                        <x-brand-mark />
-                        <span class="pulih-brand-text">
-                            <span class="pulih-brand-title">PULIH</span>
-                            <span class="pulih-brand-subtitle">Puskesmas PULIH</span>
-                        </span>
-                    </a>
-
-                    {{-- Tengah: Navigasi Utama --}}
-                    <nav aria-label="Navigasi utama portal pasien">
-                        <div class="pulih-desktop-nav">
-                            <a
-                                href="{{ $dashboardUrl }}"
-                                class="pulih-nav-link {{ $isDashboardActive ? 'is-active' : '' }}"
-                                @if ($isDashboardActive) aria-current="page" @endif
-                            >
-                                <i class="bi bi-house-door-fill" aria-hidden="true"></i>
-                                <span>Beranda</span>
-                            </a>
-
-                            <a
-                                href="{{ $schedulesUrl }}"
-                                class="pulih-nav-link {{ $isSchedulesActive ? 'is-active' : '' }}"
-                                @if ($isSchedulesActive) aria-current="page" @endif
-                            >
-                                <i class="bi bi-calendar2-week-fill" aria-hidden="true"></i>
-                                <span>Jadwal Kontrol</span>
-                            </a>
-
-                            <a
-                                href="{{ $historyUrl }}"
-                                class="pulih-nav-link {{ $isHistoryActive ? 'is-active' : '' }}"
-                                @if ($isHistoryActive) aria-current="page" @endif
-                            >
-                                <i class="bi bi-clock-history" aria-hidden="true"></i>
-                                <span>Riwayat Kontrol</span>
-                            </a>
-                        </div>
-                    </nav>
-
-                    {{-- Kanan: Profil Pasien & Tombol Keluar --}}
-                    <div class="d-flex align-items-center gap-2">
-                        @if ($hasProfileRoute)
-                            <a
-                                href="{{ $profileUrl }}"
-                                class="pulih-avatar-btn pulih-avatar-btn--desktop"
-                                aria-label="Profil {{ $patientName }}"
-                            >
-                                <span class="pulih-avatar-circle">{{ $patientInitials }}</span>
-                                <span class="pulih-profile-meta">
-                                    <span class="pulih-profile-name">{{ $patientName }}</span>
-                                    <span class="pulih-profile-role">Profil Pasien</span>
-                                </span>
-                            </a>
-                        @else
-                            <button
-                                type="button"
-                                class="pulih-avatar-btn pulih-avatar-btn--desktop"
-                                data-bs-toggle="modal"
-                                data-bs-target="#patientProfileModal"
-                                aria-label="Buka profil {{ $patientName }}"
-                            >
-                                <span class="pulih-avatar-circle">{{ $patientInitials }}</span>
-                                <span class="pulih-profile-meta">
-                                    <span class="pulih-profile-name">{{ $patientName }}</span>
-                                    <span class="pulih-profile-role">Profil Pasien</span>
-                                </span>
-                            </button>
-                        @endif
-
-                        <form method="POST" action="{{ $logoutUrl }}" class="m-0">
-                            @csrf
-                            <button type="submit" class="pulih-logout-btn">
-                                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                                <span>Keluar</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        {{-- ==============================================================
-             BOOTSTRAP 5 OFFCANVAS DRAWER (MENU HAMBURGER MOBILE < 992px)
-             Menu: Beranda, Jadwal Kontrol, Riwayat Kontrol, Profil, Keluar
-             ============================================================== --}}
-        <div
-            class="offcanvas offcanvas-start pulih-offcanvas d-lg-none"
-            tabindex="-1"
-            id="patientMobileDrawer"
-            aria-labelledby="patientMobileDrawerLabel"
-        >
-            <div class="offcanvas-header">
-                <div class="pulih-brand" id="patientMobileDrawerLabel">
-                    <x-brand-mark />
-                    <span class="pulih-brand-text">
-                        <span class="pulih-brand-title">PULIH</span>
-                        <span class="pulih-brand-subtitle">Menu Portal Pasien</span>
-                    </span>
-                </div>
-
-                <button
-                    type="button"
-                    class="pulih-offcanvas-close"
-                    data-bs-dismiss="offcanvas"
-                    aria-label="Tutup menu navigasi"
-                >
-                    <i class="bi bi-x-lg" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="offcanvas-body d-flex flex-column p-3">
-                {{-- Ringkasan Identitas Pasien --}}
-                <div class="pulih-drawer-patient-card">
-                    <span class="pulih-avatar-circle pulih-avatar-circle--lg">{{ $patientInitials }}</span>
-                    <div class="min-w-0">
-                        <div class="fw-bold text-truncate pulih-text-primary">{{ $patientName }}</div>
-                        @if ($patientEmail)
-                            <div class="small text-truncate pulih-text-secondary">{{ $patientEmail }}</div>
-                        @elseif ($patientBirthDate)
-                            <div class="small pulih-text-secondary pulih-font-readable">{{ $patientBirthDate }}</div>
-                        @else
-                            <div class="small pulih-text-secondary">Akun Pasien Aktif</div>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- Daftar Navigasi Drawer Mobile --}}
-                <nav aria-label="Menu navigasi mobile" class="pulih-drawer-nav">
-                    <a
-                        href="{{ $dashboardUrl }}"
-                        class="pulih-drawer-link {{ $isDashboardActive ? 'is-active' : '' }}"
-                        @if ($isDashboardActive) aria-current="page" @endif
-                    >
-                        <span class="pulih-drawer-link-icon">
-                            <i class="bi bi-house-door-fill" aria-hidden="true"></i>
-                        </span>
-                        <span>Beranda</span>
-                    </a>
-
-                    <a
-                        href="{{ $schedulesUrl }}"
-                        class="pulih-drawer-link {{ $isSchedulesActive ? 'is-active' : '' }}"
-                        @if ($isSchedulesActive) aria-current="page" @endif
-                    >
-                        <span class="pulih-drawer-link-icon">
-                            <i class="bi bi-calendar2-week-fill" aria-hidden="true"></i>
-                        </span>
-                        <span>Jadwal Kontrol</span>
-                    </a>
-
-                    <a
-                        href="{{ $historyUrl }}"
-                        class="pulih-drawer-link {{ $isHistoryActive ? 'is-active' : '' }}"
-                        @if ($isHistoryActive) aria-current="page" @endif
-                    >
-                        <span class="pulih-drawer-link-icon pulih-drawer-link-icon--pink">
-                            <i class="bi bi-clock-history" aria-hidden="true"></i>
-                        </span>
-                        <span>Riwayat Kontrol</span>
-                    </a>
-
-                    @if ($hasProfileRoute)
-                        <a
-                            href="{{ $profileUrl }}"
-                            class="pulih-drawer-link {{ $isProfileActive ? 'is-active' : '' }}"
-                            @if ($isProfileActive) aria-current="page" @endif
-                        >
-                            <span class="pulih-drawer-link-icon">
-                                <i class="bi bi-person-badge-fill" aria-hidden="true"></i>
-                            </span>
-                            <span>Profil</span>
-                        </a>
-                    @else
-                        <button
-                            type="button"
-                            class="pulih-drawer-link {{ $isProfileActive ? 'is-active' : '' }}"
-                            data-pulih-modal-from-offcanvas="#patientProfileModal"
-                        >
-                            <span class="pulih-drawer-link-icon">
-                                <i class="bi bi-person-badge-fill" aria-hidden="true"></i>
-                            </span>
-                            <span>Profil</span>
-                        </button>
-                    @endif
-                </nav>
-
-                {{-- Tombol Keluar di Bagian Bawah Drawer --}}
-                <div class="pulih-drawer-footer">
-                    <form method="POST" action="{{ $logoutUrl }}" class="m-0">
-                        @csrf
-                        <button type="submit" class="pulih-drawer-logout-btn">
-                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                            <span>Keluar dari Akun</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
+        <x-app-header id="patientMobileDrawer" :home="$dashboardUrl" subtitle="Portal Pasien" :items="$navItems"
+            :name="$patientName" role="Profil Pasien" :initials="$patientInitials"
+            profile="patientProfileModal" :logout="$logoutUrl" />
 
         {{-- ==============================================================
              KONTEN UTAMA PORTAL PASIEN (max-width: 1200px)
@@ -403,7 +151,6 @@
     </div>
 
     {{-- Modal Profil Pasien (Read-Only sesuai BR-02 & BR-05) --}}
-    @unless ($hasProfileRoute)
         <div
             class="modal fade"
             id="patientProfileModal"
@@ -475,15 +222,18 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
-                        <button type="button" class="btn-pulih-soft w-100" data-bs-dismiss="modal">
-                            Tutup
-                        </button>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4 flex-nowrap">
+                        <button type="button" class="btn-pulih-soft flex-fill" data-bs-dismiss="modal">Tutup</button>
+                        <form method="POST" action="{{ $logoutUrl }}" class="flex-fill">
+                            @csrf
+                            <button type="submit" class="pulih-drawer-logout-btn">
+                                <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Keluar</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-    @endunless
 
     @stack('modals')
     @stack('scripts')

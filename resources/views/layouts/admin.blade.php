@@ -1,5 +1,4 @@
 @php
-    use Illuminate\Support\Carbon;
     use Illuminate\Support\Facades\Route;
 
     $resolvedAdmin = $admin ?? null;
@@ -41,8 +40,6 @@
     $isPatientsActive = request()->routeIs('admin.patients.*') || request()->is('admin/patients*');
     $isSchedulesActive = request()->routeIs('admin.schedules.*') || request()->is('admin/schedules*');
     $isRemindersActive = request()->routeIs('admin.reminders.*') || request()->is('admin/reminders*');
-
-    $todayFormatted = Carbon::now()->locale('id')->translatedFormat('l, d F Y');
 
     // Permintaan ganti/batal jadwal dari pasien yang belum diputuskan.
     $pendingRequests = \App\Models\ScheduleChangeRequest::query()->pending()->count();
@@ -95,275 +92,123 @@
 <body class="pulih-admin-body">
     <a href="#admin-main-content" class="pulih-skip-link">Lewati ke konten utama</a>
 
-    {{-- ==================================================================
-         TOPBAR MOBILE (< 992px): Hamburger Kiri Atas -> Offcanvas + Avatar Kanan
-         ================================================================== --}}
-    <header class="pulih-topbar d-lg-none">
-        <div class="container-fluid px-3">
-            <div class="pulih-topbar-mobile">
-                <div class="d-flex align-items-center gap-2">
-                    <button
-                        type="button"
-                        class="pulih-hamburger-btn"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#adminMobileDrawer"
-                        aria-controls="adminMobileDrawer"
-                        aria-label="Buka menu navigasi administrasi"
-                    >
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="4" y1="6" x2="20" y2="6"></line>
-                            <line x1="4" y1="12" x2="20" y2="12"></line>
-                            <line x1="4" y1="18" x2="20" y2="18"></line>
-                        </svg>
-                    </button>
+    <div class="pulih-shell">
+        <x-app-header id="adminMobileDrawer" :home="$dashboardUrl" subtitle="Petugas Administrasi" :items="$navItems"
+            :name="$adminName" role="Profil Petugas" :initials="$adminInitials" :avatar="$adminAvatar"
+            profile="adminProfileModal" :logout="$logoutUrl" />
 
-                    <a href="{{ $dashboardUrl }}" class="pulih-brand ms-1" aria-label="Dashboard Admin PULIH">
-                        <x-brand-mark />
-                        <span class="pulih-brand-text">
-                            <span class="pulih-brand-title">PULIH</span>
-                            <span class="pulih-brand-subtitle">Admin Faskes</span>
-                        </span>
-                    </a>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-                    @if ($adminAvatar)
-                        <img
-                            src="{{ $adminAvatar }}"
-                            alt="{{ $adminName }}"
-                            class="pulih-admin-avatar-img"
-                            referrerpolicy="no-referrer"
-                        >
-                    @else
-                        <span class="pulih-avatar-circle pulih-avatar-circle--mobile" title="{{ $adminName }}">
-                            {{ $adminInitials }}
-                        </span>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </header>
-
-    {{-- ==================================================================
-         OFFCANVAS SIDEBAR DRAWER MOBILE (< 992px)
-         ================================================================== --}}
-    <div
-        class="offcanvas offcanvas-start pulih-offcanvas d-lg-none"
-        tabindex="-1"
-        id="adminMobileDrawer"
-        aria-labelledby="adminMobileDrawerLabel"
-    >
-        <div class="offcanvas-header">
-            <div class="pulih-brand" id="adminMobileDrawerLabel">
-                <x-brand-mark />
-                <span class="pulih-brand-text">
-                    <span class="pulih-brand-title">PULIH</span>
-                    <span class="pulih-brand-subtitle">Panel Administrasi Faskes</span>
-                </span>
-            </div>
-
-            <button
-                type="button"
-                class="pulih-offcanvas-close"
-                data-bs-dismiss="offcanvas"
-                aria-label="Tutup menu navigasi"
-            >
-                <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-        </div>
-
-        <div class="offcanvas-body d-flex flex-column p-3">
-            <div class="pulih-drawer-patient-card">
-                @if ($adminAvatar)
-                    <img
-                        src="{{ $adminAvatar }}"
-                        alt="{{ $adminName }}"
-                        class="pulih-admin-avatar-img pulih-admin-avatar-img--lg"
-                        referrerpolicy="no-referrer"
-                    >
-                @else
-                    <span class="pulih-avatar-circle pulih-avatar-circle--lg">{{ $adminInitials }}</span>
+        <main id="admin-main-content" class="pulih-main">
+            <div class="pulih-container">
+                @if (session('success') || session('status'))
+                    <div class="pulih-card p-3 mb-4 border-success-subtle d-flex align-items-center justify-content-between gap-3" role="status">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pulih-icon-badge pulih-badge-success pulih-icon-badge--sm">
+                                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            </span>
+                            <div class="fw-semibold pulih-text-primary">
+                                {{ session('success') ?? session('status') }}
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=status]').remove()" aria-label="Tutup pesan"></button>
+                    </div>
                 @endif
-                <div class="min-w-0">
-                    <div class="fw-bold text-truncate pulih-text-primary">{{ $adminName }}</div>
-                    <div class="small text-truncate pulih-text-secondary">{{ $adminEmail }}</div>
+
+                @if (session('warning'))
+                    <div class="pulih-card p-3 mb-4 border-warning-subtle d-flex align-items-center justify-content-between gap-3" role="alert">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pulih-icon-badge pulih-badge-warning pulih-icon-badge--sm">
+                                <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                            </span>
+                            <div class="fw-semibold pulih-text-primary">
+                                {{ session('warning') }}
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=alert]').remove()" aria-label="Tutup peringatan"></button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="pulih-card p-3 mb-4 border-danger-subtle d-flex align-items-center justify-content-between gap-3" role="alert">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pulih-icon-badge pulih-badge-danger pulih-icon-badge--sm">
+                                <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                            </span>
+                            <div class="fw-semibold pulih-text-primary">
+                                {{ session('error') }}
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=alert]').remove()" aria-label="Tutup pesan kesalahan"></button>
+                    </div>
+                @endif
+
+                @yield('content')
+                {{ $slot ?? '' }}
+            </div>
+        </main>
+
+        <footer class="pulih-footer">
+            <div class="pulih-container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-hospital text-primary" aria-hidden="true"></i>
+                    <span>Panel Administrasi PULIH — Puskesmas PULIH</span>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
+                        <i class="bi bi-globe2" aria-hidden="true"></i>
+                        <span>Website Puskesmas PULIH</span>
+                    </a>
+                    <span class="fw-semibold pulih-text-primary">
+                        &copy; {{ date('Y') }} PULIH
+                    </span>
                 </div>
             </div>
-
-            <nav aria-label="Menu administrasi mobile" class="pulih-drawer-nav">
-                @foreach ($navItems as $item)
-                    <a
-                        href="{{ $item['url'] }}"
-                        class="pulih-drawer-link {{ $item['active'] ? 'is-active' : '' }}"
-                        @if ($item['active']) aria-current="page" @endif
-                    >
-                        <span class="pulih-drawer-link-icon">
-                            <i class="bi {{ $item['icon'] }}" aria-hidden="true"></i>
-                        </span>
-                        <span>{{ $item['label'] }}</span>
-                        @if (! empty($item['badge']))
-                            <span class="badge rounded-pill text-bg-danger ms-auto" aria-label="{{ $item['badge'] }} permintaan menunggu">{{ $item['badge'] }}</span>
-                        @endif
-                    </a>
-                @endforeach
-            </nav>
-
-            <div class="pulih-drawer-footer">
-                <form method="POST" action="{{ $logoutUrl }}" class="m-0">
-                    @csrf
-                    <button type="submit" class="pulih-drawer-logout-btn">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                        <span>Keluar dari Panel Admin</span>
-                    </button>
-                </form>
-            </div>
-        </div>
+        </footer>
     </div>
 
-    {{-- ==================================================================
-         STRUKTUR UTAMA DESKTOP (SIDEBAR KIRI TETAP >= 992px + AREA KONTEN)
-         ================================================================== --}}
-    <div class="pulih-admin-layout">
-        {{-- Sidebar Kiri Tetap Desktop (>= 992px) --}}
-        <aside class="pulih-admin-sidebar d-none d-lg-flex" aria-label="Navigasi panel administrasi">
-            <div class="pulih-admin-sidebar-brand">
-                <a href="{{ $dashboardUrl }}" class="pulih-side-brand">
-                    <b>PULIH</b>
-                    <span>Petugas administrasi</span>
-                </a>
-            </div>
-
-            <nav class="pulih-admin-sidebar-nav" aria-label="Menu utama admin">
-                @foreach ($navItems as $item)
-                    <a
-                        href="{{ $item['url'] }}"
-                        class="pulih-admin-nav-item {{ $item['active'] ? 'is-active' : '' }}"
-                        @if ($item['active']) aria-current="page" @endif
-                    >
-                        <span class="pulih-admin-nav-icon" aria-hidden="true">
-                            <i class="bi {{ $item['icon'] }}"></i>
-                        </span>
-                        <span>{{ $item['label'] }}</span>
-                        @if (! empty($item['badge']))
-                            <span class="badge rounded-pill text-bg-danger ms-auto" aria-label="{{ $item['badge'] }} permintaan menunggu">{{ $item['badge'] }}</span>
+    {{-- Modal Profil Petugas, susunannya sama dengan profil pasien --}}
+    <div class="modal fade" id="adminProfileModal" tabindex="-1" aria-labelledby="adminProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content pulih-modal-content">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <div class="d-flex align-items-center gap-3">
+                        @if ($adminAvatar)
+                            <img src="{{ $adminAvatar }}" alt="" class="pulih-admin-avatar-img pulih-admin-avatar-img--lg" referrerpolicy="no-referrer">
+                        @else
+                            <span class="pulih-avatar-circle pulih-avatar-circle--lg">{{ $adminInitials }}</span>
                         @endif
-                    </a>
-                @endforeach
-            </nav>
-
-            <div class="pulih-admin-sidebar-footer">
-                <div class="pulih-admin-profile-box">
-                    @if ($adminAvatar)
-                        <img
-                            src="{{ $adminAvatar }}"
-                            alt="{{ $adminName }}"
-                            class="pulih-admin-avatar-img"
-                            referrerpolicy="no-referrer"
-                        >
-                    @else
-                        <span class="pulih-avatar-circle">{{ $adminInitials }}</span>
-                    @endif
-                    <div class="min-w-0 flex-grow-1">
-                        <div class="pulih-admin-profile-name text-truncate">{{ $adminName }}</div>
-                        <div class="pulih-admin-profile-email text-truncate" title="{{ $adminEmail }}">{{ $adminEmail }}</div>
+                        <div>
+                            <h2 class="h5 mb-1 fw-bold" id="adminProfileModalLabel">Profil Petugas</h2>
+                            <p class="mb-0 pulih-text-secondary small">Akun petugas administrasi</p>
+                        </div>
                     </div>
-                </div>
-
-                <form method="POST" action="{{ $logoutUrl }}" class="m-0">
-                    @csrf
-                    <button type="submit" class="pulih-side-logout">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                        <span>Keluar</span>
+                    <button type="button" class="pulih-offcanvas-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup profil petugas">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
                     </button>
-                </form>
-            </div>
-        </aside>
+                </div>
 
-        {{-- Area Konten Utama Panel Admin --}}
-        <div class="pulih-admin-workspace">
-            {{-- Header Bar Atas Desktop --}}
-            <div class="pulih-admin-desktop-header d-none d-lg-flex">
-                <div class="pulih-admin-content-container d-flex align-items-center justify-content-between gap-3">
-                    <div class="d-flex align-items-center gap-2 pulih-text-secondary">
-                        <i class="bi bi-calendar3 text-primary" aria-hidden="true"></i>
-                        <span class="fw-semibold pulih-font-readable">{{ $todayFormatted }}</span>
+                <div class="modal-body p-4">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="pulih-profile-detail-item">
+                            <div class="small fw-semibold pulih-text-secondary mb-1">Nama</div>
+                            <div class="fw-bold pulih-text-primary">{{ $adminName }}</div>
+                        </div>
+                        <div class="pulih-profile-detail-item">
+                            <div class="small fw-semibold pulih-text-secondary mb-1">Email</div>
+                            <div class="fw-bold pulih-text-primary text-break">{{ $adminEmail }}</div>
+                        </div>
                     </div>
+                </div>
 
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="pulih-pill-badge pulih-badge-indigo">
-                            <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
-                            <span>Akses Resmi Layanan Kesehatan</span>
-                        </span>
-                    </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4 flex-nowrap">
+                    <button type="button" class="btn-pulih-soft flex-fill" data-bs-dismiss="modal">Tutup</button>
+                    <form method="POST" action="{{ $logoutUrl }}" class="flex-fill">
+                        @csrf
+                        <button type="submit" class="pulih-drawer-logout-btn">
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Keluar</span>
+                        </button>
+                    </form>
                 </div>
             </div>
-
-            <main id="admin-main-content" class="pulih-admin-main">
-                <div class="pulih-admin-content-container">
-                    @if (session('success') || session('status'))
-                        <div class="pulih-card p-3 mb-4 border-success-subtle d-flex align-items-center justify-content-between gap-3" role="status">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="pulih-icon-badge pulih-badge-success pulih-icon-badge--sm">
-                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                                </span>
-                                <div class="fw-semibold pulih-text-primary">
-                                    {{ session('success') ?? session('status') }}
-                                </div>
-                            </div>
-                            <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=status]').remove()" aria-label="Tutup pesan"></button>
-                        </div>
-                    @endif
-
-                    @if (session('warning'))
-                        <div class="pulih-card p-3 mb-4 border-warning-subtle d-flex align-items-center justify-content-between gap-3" role="alert">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="pulih-icon-badge pulih-badge-warning pulih-icon-badge--sm">
-                                    <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-                                </span>
-                                <div class="fw-semibold pulih-text-primary">
-                                    {{ session('warning') }}
-                                </div>
-                            </div>
-                            <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=alert]').remove()" aria-label="Tutup peringatan"></button>
-                        </div>
-                    @endif
-
-                    @if (session('error'))
-                        <div class="pulih-card p-3 mb-4 border-danger-subtle d-flex align-items-center justify-content-between gap-3" role="alert">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="pulih-icon-badge pulih-badge-danger pulih-icon-badge--sm">
-                                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
-                                </span>
-                                <div class="fw-semibold pulih-text-primary">
-                                    {{ session('error') }}
-                                </div>
-                            </div>
-                            <button type="button" class="btn-close pulih-touch-target" onclick="this.closest('[role=alert]').remove()" aria-label="Tutup pesan kesalahan"></button>
-                        </div>
-                    @endif
-
-                    @yield('content')
-                    {{ $slot ?? '' }}
-                </div>
-            </main>
-
-            <footer class="pulih-footer">
-                <div class="pulih-admin-content-container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-hospital text-primary" aria-hidden="true"></i>
-                        <span>Panel Administrasi PULIH — Puskesmas PULIH</span>
-                    </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3">
-                        <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
-                            <i class="bi bi-globe2" aria-hidden="true"></i>
-                            <span>Website Puskesmas PULIH</span>
-                        </a>
-                        <span class="fw-semibold pulih-text-primary">
-                            &copy; {{ date('Y') }} PULIH
-                        </span>
-                    </div>
-                </div>
-            </footer>
         </div>
     </div>
 

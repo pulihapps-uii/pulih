@@ -72,6 +72,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Tombol garis tiga berubah menjadi silang selama menu terbuka
+    document.querySelectorAll('.pulih-offcanvas').forEach((menu) => {
+        const tombol = document.querySelector(`.pulih-hamburger-btn[data-bs-target="#${menu.id}"]`);
+        const tandai = (terbuka) => {
+            if (terbuka) {
+                const bawah = tombol?.closest('header')?.getBoundingClientRect().bottom ?? 0;
+                menu.style.setProperty('--pulih-menu-top', `${bawah}px`);
+            }
+            tombol?.setAttribute('aria-expanded', String(terbuka));
+            tombol?.setAttribute('aria-label', terbuka ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        };
+        menu.addEventListener('show.bs.offcanvas', () => tandai(true));
+        menu.addEventListener('hide.bs.offcanvas', () => tandai(false));
+    });
+
     // Automatically close mobile navigation drawers when viewport expands to desktop (>= 992px)
     const desktopMedia = window.matchMedia('(min-width: 992px)');
     const handleViewportChange = (mq) => {
