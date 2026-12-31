@@ -13,11 +13,8 @@
         </button>
     </section>
 
-    <form method="GET" action="{{ route('admin.patients.index') }}" role="search" class="d-flex gap-2 mb-3" style="max-width: 440px">
-        <input type="search" name="search" value="{{ $search }}" class="form-control pulih-form-control"
-            placeholder="Cari nama, NIK, atau email" aria-label="Cari data pasien">
-        <button type="submit" class="btn-pulih-soft">Cari</button>
-    </form>
+    <x-search-box :action="route('admin.patients.index')" :value="$search" :reset-url="route('admin.patients.index')"
+        placeholder="Cari nama, NIK, atau email" label="Cari data pasien" class="mb-3" style="max-width: 440px" />
 
     <div class="pulih-card overflow-hidden">
         @if ($patients->isEmpty())

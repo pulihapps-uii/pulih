@@ -205,17 +205,8 @@
             </p>
         </div>
         <div class="col-12 col-lg-5">
-            <form method="GET" action="{{ $dashboardUrl }}" role="search">
-                <div class="pulih-search-box">
-                    <span class="pulih-search-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
-                    <input type="search" name="search" value="{{ $searchQuery }}" class="form-control pulih-search-input"
-                        placeholder="Cari jadwal atau riwayat" aria-label="Cari jadwal atau riwayat kontrol">
-                    @if ($searchQuery !== '')
-                        <a href="{{ $dashboardUrl }}" class="pulih-search-clear" aria-label="Hapus pencarian"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
-                    @endif
-                    <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
-                </div>
-            </form>
+            <x-search-box :action="$dashboardUrl" :value="$searchQuery" :reset-url="$dashboardUrl"
+                placeholder="Cari jadwal atau riwayat" label="Cari jadwal atau riwayat kontrol" />
         </div>
     </section>
 

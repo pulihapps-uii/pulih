@@ -3785,3 +3785,6 @@ a.pulih-card-list:hover,
 
 /* Di HP, tombol "Lihat Detail" berada di bawah isi kartu, sama seperti di riwayat */
 @media (max-width: 575.98px) { .pulih-schedule-float-card { flex-direction: column; align-items: stretch; } }
+
+/* Tombol Cari berbentuk pil mengikuti kotaknya */
+.btn-pulih-primary.pulih-search-submit { border-radius: var(--pulih-radius-pill); }

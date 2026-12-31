@@ -95,11 +95,10 @@
                     class="pulih-filter-pill {{ (string) $status === (string) $key ? 'is-active' : '' }}">{{ $label }}</a>
             @endforeach
         </nav>
-        <form method="GET" action="{{ route('admin.schedules.index') }}" role="search" class="d-flex gap-2">
+        <x-search-box :action="route('admin.schedules.index')" :value="$search" :reset-url="route('admin.schedules.index', array_filter(['status' => $status]))"
+            placeholder="Cari nama atau poli" label="Cari jadwal" class="flex-grow-1" style="max-width: 400px">
             @if ($status) <input type="hidden" name="status" value="{{ $status }}"> @endif
-            <input type="search" name="search" value="{{ $search }}" class="form-control pulih-form-control" placeholder="Cari nama atau poli" aria-label="Cari jadwal">
-            <button type="submit" class="btn-pulih-soft">Cari</button>
-        </form>
+        </x-search-box>
     </div>
 
     <div class="pulih-card overflow-hidden">

@@ -111,34 +111,8 @@
             </div>
 
             <div class="col-12 col-lg-5">
-                <form method="GET" action="{{ $historyUrl }}" role="search" aria-label="Cari riwayat kontrol">
-                    <div class="pulih-search-box">
-                        <span class="pulih-search-icon" aria-hidden="true">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input
-                            type="search"
-                            name="search"
-                            value="{{ $searchQuery }}"
-                            class="form-control pulih-search-input"
-                            placeholder="Cari poli, layanan, atau catatan riwayat..."
-                            aria-label="Cari poli, layanan, atau catatan riwayat"
-                        >
-                        @if ($searchQuery !== '')
-                            <a
-                                href="{{ $historyUrl }}"
-                                class="pulih-search-clear"
-                                aria-label="Hapus kata kunci pencarian"
-                                title="Hapus pencarian"
-                            >
-                                <i class="bi bi-x-lg" aria-hidden="true"></i>
-                            </a>
-                        @endif
-                        <button type="submit" class="btn-pulih-primary pulih-search-submit">
-                            Cari
-                        </button>
-                    </div>
-                </form>
+                <x-search-box :action="$historyUrl" :value="$searchQuery" :reset-url="$historyUrl"
+                    placeholder="Cari poli, layanan, atau catatan riwayat..." label="Cari poli, layanan, atau catatan riwayat" />
             </div>
         </div>
     </section>
