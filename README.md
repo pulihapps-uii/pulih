@@ -121,7 +121,7 @@ Body PUT:
 - `id_pasien`, `id_admin`, dan `status` tidak bisa diubah.
 - Hanya jadwal berstatus `scheduled` yang bisa diubah. Selain itu 409.
 
-DELETE menghapus jadwal `scheduled` atau `cancelled`. Jadwal `completed` ditolak (409) karena riwayat pasien.
+DELETE menghapus jadwal `scheduled` atau `cancelled`. Jadwal `completed` (riwayat pasien) dan jadwal yang sudah punya reminder ditolak (409).
 
 `id` yang kosong atau bukan angka dibalas 400, dan `id` yang tidak ada dibalas 404.
 

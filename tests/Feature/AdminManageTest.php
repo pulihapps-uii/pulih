@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ControlSchedule;
+use App\Models\EmailReminder;
 use App\Models\PatientAccount;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -84,6 +85,26 @@ class AdminManageTest extends TestCase
 
         $this->assertModelExists($patient);
         $this->assertDatabaseHas('patient_accounts', ['id_pasien' => $patient->id]);
+    }
+
+    public function test_pasien_yang_hanya_punya_reminder_tidak_bisa_dihapus(): void
+    {
+        $admin = $this->admin();
+        $patient = $this->patient();
+        EmailReminder::query()->create([
+            'id_admin' => $admin->id,
+            'id_pasien' => $patient->id,
+            'subjek' => 'Pengingat',
+            'isi_pesan' => 'Halo',
+            'email_tujuan' => $patient->email,
+            'status_kirim' => EmailReminder::STATUS_SENT,
+        ]);
+
+        $this->actingAs($admin, 'admin')
+            ->delete(route('admin.patients.destroy', $patient))
+            ->assertSessionHas('error');
+
+        $this->assertModelExists($patient);
     }
 
     public function test_tamu_dan_pasien_tidak_bisa_menghapus_pasien(): void

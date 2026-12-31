@@ -5,3 +5,4 @@ node_modules
 vendor
 public/hot
 public/storage
+storage/logs/*.log

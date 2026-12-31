@@ -68,7 +68,7 @@ class AdminLoginTest extends TestCase
 
     public function test_email_umum_tetap_ditolak_walau_masuk_daftar_env(): void
     {
-        config(['pulih.admin_allowed_email_domains' => ['pulih.my.id']]);
+        config(['pulih.admin_allowed_email_domains' => ['gmail.com']]);
 
         $this->assertFalse((new HealthcareEmailPolicy)->allows('petugas@gmail.com'));
     }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ControlSchedule;
+use App\Models\EmailReminder;
 use App\Models\Patient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -193,6 +194,24 @@ class ApiJadwalTest extends TestCase
     public function test_delete_409_jadwal_selesai(): void
     {
         $schedule = $this->schedule($this->subject, '2026-12-15', ControlSchedule::STATUS_COMPLETED);
+
+        $this->withToken('token-admin')->deleteJson("/api/jadwal?id={$schedule->id}")->assertConflict();
+
+        $this->assertModelExists($schedule);
+    }
+
+    public function test_delete_409_jadwal_yang_punya_reminder(): void
+    {
+        $schedule = $this->schedule($this->subject, '2026-12-18');
+        EmailReminder::query()->create([
+            'id_admin' => $this->subject->id_admin,
+            'id_pasien' => $this->subject->id,
+            'id_jadwal' => $schedule->id,
+            'subjek' => 'Pengingat',
+            'isi_pesan' => 'Halo',
+            'email_tujuan' => $this->subject->email,
+            'status_kirim' => EmailReminder::STATUS_FAILED,
+        ]);
 
         $this->withToken('token-admin')->deleteJson("/api/jadwal?id={$schedule->id}")->assertConflict();
 

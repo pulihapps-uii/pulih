@@ -70,6 +70,9 @@ class JadwalController extends Controller
         $jadwal = $this->jadwal($request);
         abort_if($jadwal->status === ControlSchedule::STATUS_COMPLETED, 409, 'Jadwal yang sudah selesai adalah riwayat pasien, jadi tidak bisa dihapus.');
 
+        // Menghapusnya membuat reminder kehilangan jadwal, padahal yang gagal masih bisa dikirim ulang.
+        abort_if($jadwal->emailReminders()->exists(), 409, 'Jadwal yang sudah punya reminder tidak bisa dihapus. Batalkan lewat panel admin.');
+
         $jadwal->delete();
 
         return response()->json(['message' => 'Jadwal dihapus.']);

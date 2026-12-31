@@ -112,6 +112,13 @@
                         </form>
                     </div>
                     <div class="modal-footer justify-content-between">
+                        <div class="d-flex flex-wrap gap-2">
+                        <form method="POST" action="{{ route('admin.patients.destroy', $patient->id) }}" class="m-0"
+                            data-pulih-confirm="Hapus pasien {{ $patient->nama_lengkap }} beserta akunnya? Tindakan ini tidak bisa dikembalikan.">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-pulih-danger">Hapus Pasien</button>
+                        </form>
                         <form method="POST" action="{{ route('admin.patients.account', $patient->id) }}" class="m-0"
                             @if ($active) data-pulih-confirm="Nonaktifkan akun {{ $patient->nama_lengkap }}? Pasien tidak bisa masuk ke portal sampai diaktifkan lagi." @endif>
                             @csrf
@@ -119,6 +126,7 @@
                             <input type="hidden" name="status" value="{{ $active ? 'inactive' : 'active' }}">
                             <button type="submit" class="{{ $active ? 'btn-pulih-danger' : 'btn-pulih-soft' }}">{{ $active ? 'Nonaktifkan Akun' : 'Aktifkan Akun' }}</button>
                         </form>
+                        </div>
                         <button type="submit" form="editPatient{{ $patient->id }}" class="btn-pulih-primary">Simpan Perubahan</button>
                     </div>
                 </div>
