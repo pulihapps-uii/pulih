@@ -1,7 +1,7 @@
 @extends('layouts.public', ['activeNav' => 'home'])
 
 @section('title', 'Beranda')
-@section('meta_description', 'Website resmi informasi profil, layanan kesehatan, jadwal pelayanan, berita, dan kontak UPTD Puskesmas Sukamaju terintegrasi dengan Portal Pasien PULIH.')
+@section('meta_description', 'Website resmi informasi profil, layanan kesehatan, jadwal pelayanan, berita, dan kontak Puskesmas PULIH terintegrasi dengan Portal Pasien PULIH.')
 
 @php
     use Illuminate\Support\Facades\Route;
@@ -23,7 +23,7 @@
                 <div class="col-lg-7">
                     <span class="pk-hero-eyebrow">
                         <i class="bi bi-hospital-fill" aria-hidden="true"></i>
-                        <span>UPTD Puskesmas Sukamaju</span>
+                        <span>Puskesmas PULIH</span>
                     </span>
 
                     <h1 id="heroHeading" class="pk-hero-title">
@@ -31,7 +31,7 @@
                     </h1>
 
                     <p class="pk-hero-lead">
-                        Temukan informasi profil fasilitas, layanan kesehatan, jadwal pelayanan, serta pengumuman terbaru UPTD Puskesmas Sukamaju. Pasien kontrol rutin juga dapat memantau jadwal dan riwayat kunjungan melalui Portal Pasien PULIH.
+                        Temukan informasi profil fasilitas, layanan kesehatan, jadwal pelayanan, serta pengumuman terbaru Puskesmas PULIH. Pasien kontrol rutin juga dapat memantau jadwal dan riwayat kunjungan melalui Portal Pasien PULIH.
                     </p>
 
                     <div class="pk-hero-actions">
@@ -63,7 +63,7 @@
                                 </span>
                                 <div>
                                     <div class="fw-bold text-white">Jam Operasional Pelayanan</div>
-                                    <div class="small text-white-50">[Diisi hari &amp; jam pelayanan resmi UPTD Puskesmas Sukamaju]</div>
+                                    <div class="small text-white-50">[Diisi hari &amp; jam pelayanan resmi Puskesmas PULIH]</div>
                                 </div>
                             </div>
 
@@ -73,7 +73,7 @@
                                 </span>
                                 <div>
                                     <div class="fw-bold text-white">Lokasi Puskesmas</div>
-                                    <div class="small text-white-50">[Alamat lengkap resmi UPTD Puskesmas Sukamaju]</div>
+                                    <div class="small text-white-50">[Alamat lengkap resmi Puskesmas PULIH]</div>
                                 </div>
                             </div>
 
@@ -105,7 +105,7 @@
     </section>
 
     {{-- ==============================================================
-         2. SAMBUTAN & PENGENALAN UPTD PUSKESMAS SUKAMAJU
+         2. SAMBUTAN & PENGENALAN PUSKESMAS PULIH
          ============================================================== --}}
     <section class="pk-section pk-section--white" aria-labelledby="welcomeHeading">
         <div class="pulih-container">
@@ -115,8 +115,8 @@
                         eyebrow="Sambutan & Pengenalan"
                         eyebrow-icon="bi-building-check"
                         heading-id="welcomeHeading"
-                        title="Selamat Datang di Website Resmi UPTD Puskesmas Sukamaju"
-                        description="UPTD Puskesmas Sukamaju berperan sebagai fasilitas pelayanan kesehatan tingkat pertama yang menyelenggarakan upaya kesehatan masyarakat dan upaya kesehatan perseorangan secara terpadu, berkesinambungan, dan mudah dijangkau masyarakat."
+                        title="Selamat Datang di Website Resmi Puskesmas PULIH"
+                        description="Puskesmas PULIH berperan sebagai fasilitas pelayanan kesehatan tingkat pertama yang menyelenggarakan upaya kesehatan masyarakat dan upaya kesehatan perseorangan secara terpadu, berkesinambungan, dan mudah dijangkau masyarakat."
                     />
 
                     <p class="mb-3">
@@ -144,12 +144,12 @@
                         :accent="true"
                     >
                         <p class="mb-3 pulih-text-secondary">
-                            "[Sambutan resmi Kepala UPTD Puskesmas Sukamaju mengenai komitmen mutu pelayanan kesehatan masyarakat, kemudahan akses informasi, serta pemanfaatan layanan digital PULIH.]"
+                            "[Sambutan resmi Kepala Puskesmas PULIH mengenai komitmen mutu pelayanan kesehatan masyarakat, kemudahan akses informasi, serta pemanfaatan layanan digital PULIH.]"
                         </p>
 
                         <div class="p-3 rounded-3 border" style="background-color: var(--pulih-bg-page);">
-                            <div class="fw-bold pulih-text-primary">[Nama Kepala UPTD Puskesmas Sukamaju]</div>
-                            <div class="small pulih-text-muted">Kepala UPTD Puskesmas Sukamaju</div>
+                            <div class="fw-bold pulih-text-primary">[Nama Kepala Puskesmas PULIH]</div>
+                            <div class="small pulih-text-muted">Kepala Puskesmas PULIH</div>
                         </div>
                     </x-public.info-card>
                 </div>
@@ -167,7 +167,7 @@
                 eyebrow-icon="bi-heart-pulse-fill"
                 heading-id="servicesSummaryHeading"
                 title="Ringkasan Layanan Kesehatan"
-                description="Beragam pelayanan kesehatan dasar dan program kesehatan masyarakat yang tersedia di UPTD Puskesmas Sukamaju. Rincian jadwal dan persyaratan mengikuti ketetapan resmi Puskesmas."
+                description="Beragam pelayanan kesehatan dasar dan program kesehatan masyarakat yang tersedia di Puskesmas PULIH. Rincian jadwal dan persyaratan mengikuti ketetapan resmi Puskesmas."
                 :split="true"
             >
                 <a href="{{ $servicesUrl }}" class="btn-pulih-secondary">
@@ -265,7 +265,7 @@
                 eyebrow-icon="bi-calendar2-week-fill"
                 heading-id="scheduleSummaryHeading"
                 title="Informasi Jadwal Pelayanan"
-                description="Struktur jadwal pelayanan UPTD Puskesmas Sukamaju disusun jelas agar pengunjung mudah merencanakan waktu kunjungan."
+                description="Struktur jadwal pelayanan Puskesmas PULIH disusun jelas agar pengunjung mudah merencanakan waktu kunjungan."
                 :split="true"
             >
                 <span class="pk-placeholder-note">
@@ -333,7 +333,7 @@
                         :tinted="true"
                     >
                         <p class="mb-3">
-                            Bagi pasien Penyakit Tidak Menular (PTM) yang telah terdaftar di meja administrasi UPTD Puskesmas Sukamaju, Anda dapat melihat jadwal kontrol berikutnya dan riwayat kunjungan langsung melalui Portal Pasien PULIH.
+                            Bagi pasien Penyakit Tidak Menular (PTM) yang telah terdaftar di meja administrasi Puskesmas PULIH, Anda dapat melihat jadwal kontrol berikutnya dan riwayat kunjungan langsung melalui Portal Pasien PULIH.
                         </p>
                         <ul class="ps-3 mb-4 small pulih-text-secondary">
                             <li class="mb-1">Masuk mudah hanya dengan Nama Lengkap &amp; Tanggal Lahir.</li>
@@ -360,7 +360,7 @@
                 eyebrow-icon="bi-newspaper"
                 heading-id="latestNewsHeading"
                 title="Berita &amp; Pengumuman Terbaru"
-                description="Ikuti pembaruan kegiatan Puskesmas, pengumuman layanan, serta edukasi kesehatan masyarakat dari UPTD Puskesmas Sukamaju."
+                description="Ikuti pembaruan kegiatan Puskesmas, pengumuman layanan, serta edukasi kesehatan masyarakat dari Puskesmas PULIH."
                 :split="true"
             >
                 <a href="{{ $newsUrl }}" class="btn-pulih-secondary">
@@ -377,9 +377,9 @@
                         tone="warning"
                         icon="bi-megaphone-fill"
                         date="[Tanggal Pengumuman Resmi]"
-                        title="[Pengumuman Resmi Pelayanan UPTD Puskesmas Sukamaju]"
+                        title="[Pengumuman Resmi Pelayanan Puskesmas PULIH]"
                         excerpt="Slot pengumuman resmi terkait penyesuaian jam layanan, jadwal imunisasi, atau pemberitahuan penting bagi pengunjung Puskesmas."
-                        full-content="Slot ini disiapkan untuk menampilkan pengumuman resmi UPTD Puskesmas Sukamaju (misalnya perubahan jadwal layanan hari libur nasional, agenda pelayanan luar gedung, atau informasi pendaftaran). Konten akan diperbarui langsung oleh pengelola resmi Puskesmas."
+                        full-content="Slot ini disiapkan untuk menampilkan pengumuman resmi Puskesmas PULIH (misalnya perubahan jadwal layanan hari libur nasional, agenda pelayanan luar gedung, atau informasi pendaftaran). Konten akan diperbarui langsung oleh pengelola resmi Puskesmas."
                     />
                 </div>
 
@@ -403,9 +403,9 @@
                         tone="neutral"
                         icon="bi-calendar-event-fill"
                         date="[Tanggal Kegiatan Resmi]"
-                        title="[Dokumentasi Kegiatan Kesehatan Masyarakat UPTD Puskesmas Sukamaju]"
+                        title="[Dokumentasi Kegiatan Kesehatan Masyarakat Puskesmas PULIH]"
                         excerpt="Slot publikasi kegiatan penyuluhan, posyandu, skrining kesehatan, dan kolaborasi lintas sektor di wilayah kerja Puskesmas."
-                        full-content="Slot ini disiapkan untuk memuat dokumentasi serta laporan resmi kegiatan UPTD Puskesmas Sukamaju bersama masyarakat di wilayah kerja setempat. Seluruh informasi tanggal, lokasi, dan dokumentasi akan diisi berdasarkan data resmi Puskesmas."
+                        full-content="Slot ini disiapkan untuk memuat dokumentasi serta laporan resmi kegiatan Puskesmas PULIH bersama masyarakat di wilayah kerja setempat. Seluruh informasi tanggal, lokasi, dan dokumentasi akan diisi berdasarkan data resmi Puskesmas."
                     />
                 </div>
             </div>
@@ -422,7 +422,7 @@
                 eyebrow-icon="bi-geo-alt-fill"
                 heading-id="homeContactHeading"
                 title="Informasi Kontak &amp; Lokasi Puskesmas"
-                description="Hubungi atau kunjungi UPTD Puskesmas Sukamaju untuk informasi pelayanan lebih lanjut."
+                description="Hubungi atau kunjungi Puskesmas PULIH untuk informasi pelayanan lebih lanjut."
                 :split="true"
             >
                 <a href="{{ $contactUrl }}" class="btn-pulih-primary">
@@ -439,7 +439,7 @@
                         </span>
                         <div>
                             <h3 class="h6 fw-bold mb-1">Alamat Resmi</h3>
-                            <p class="small mb-0 pk-placeholder-value">[Alamat lengkap UPTD Puskesmas Sukamaju]</p>
+                            <p class="small mb-0 pk-placeholder-value">[Alamat lengkap Puskesmas PULIH]</p>
                         </div>
                     </div>
                 </div>
@@ -463,7 +463,7 @@
                         </span>
                         <div>
                             <h3 class="h6 fw-bold mb-1">Email Resmi</h3>
-                            <p class="small mb-0 pk-placeholder-value">[Email resmi UPTD Puskesmas Sukamaju]</p>
+                            <p class="small mb-0 pk-placeholder-value">[Email resmi Puskesmas PULIH]</p>
                         </div>
                     </div>
                 </div>

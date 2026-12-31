@@ -1,12 +1,12 @@
 @extends('layouts.public', ['activeNav' => 'profile'])
 
 @section('title', 'Profil Puskesmas')
-@section('meta_description', 'Profil lengkap UPTD Puskesmas Sukamaju: sejarah, visi dan misi, struktur organisasi, informasi fasilitas, serta tenaga kesehatan.')
+@section('meta_description', 'Profil lengkap Puskesmas PULIH: sejarah, visi dan misi, struktur organisasi, informasi fasilitas, serta tenaga kesehatan.')
 
 @section('content')
     <x-public.breadcrumb
-        title="Profil UPTD Puskesmas Sukamaju"
-        description="Mengenal sejarah, visi dan misi, struktur organisasi, ketersediaan fasilitas, serta unsur tenaga kesehatan UPTD Puskesmas Sukamaju."
+        title="Profil Puskesmas PULIH"
+        description="Mengenal sejarah, visi dan misi, struktur organisasi, ketersediaan fasilitas, serta unsur tenaga kesehatan Puskesmas PULIH."
         :items="[['label' => 'Profil Puskesmas']]"
     />
 
@@ -17,8 +17,8 @@
                 eyebrow="Sejarah Institusi"
                 eyebrow-icon="bi-journal-bookmark-fill"
                 heading-id="historyHeading"
-                title="Sejarah UPTD Puskesmas Sukamaju"
-                description="Informasi mengenai latar belakang pendirian, perkembangan wilayah kerja, dan peningkatan mutu layanan UPTD Puskesmas Sukamaju."
+                title="Sejarah Puskesmas PULIH"
+                description="Informasi mengenai latar belakang pendirian, perkembangan wilayah kerja, dan peningkatan mutu layanan Puskesmas PULIH."
                 :split="true"
             >
                 <span class="pk-placeholder-note">
@@ -31,10 +31,10 @@
                 <div class="col-lg-8">
                     <x-public.info-card :accent="true">
                         <p class="mb-3">
-                            <strong>[Ringkasan Sejarah Resmi UPTD Puskesmas Sukamaju]</strong> — Bagian ini disediakan untuk memuat narasi resmi mengenai tahun berdirinya UPTD Puskesmas Sukamaju, dasar penetapan unit pelaksana teknis daerah, serta cakupan wilayah kerja pelayanan kesehatan masyarakat.
+                            <strong>[Ringkasan Sejarah Resmi Puskesmas PULIH]</strong> — Bagian ini disediakan untuk memuat narasi resmi mengenai tahun berdirinya Puskesmas PULIH, dasar penetapan unit pelaksana teknis daerah, serta cakupan wilayah kerja pelayanan kesehatan masyarakat.
                         </p>
                         <p class="mb-0">
-                            Seiring perkembangan kebutuhan masyarakat, UPTD Puskesmas Sukamaju terus memperkuat layanan promotif, preventif, kuratif, dan rehabilitatif tingkat pertama, termasuk pemanfaatan sistem informasi digital <strong>PULIH</strong> untuk mendukung pemantauan kontrol pasien secara terstruktur.
+                            Seiring perkembangan kebutuhan masyarakat, Puskesmas PULIH terus memperkuat layanan promotif, preventif, kuratif, dan rehabilitatif tingkat pertama, termasuk pemanfaatan sistem informasi digital <strong>PULIH</strong> untuk mendukung pemantauan kontrol pasien secara terstruktur.
                         </p>
                     </x-public.info-card>
                 </div>
@@ -43,7 +43,7 @@
                     <x-public.info-card icon="bi-building-fill" title="Identitas Singkat" :tinted="true">
                         <dl class="mb-0 small">
                             <dt class="pulih-text-primary">Nama Fasilitas</dt>
-                            <dd class="pulih-text-secondary mb-3">UPTD Puskesmas Sukamaju</dd>
+                            <dd class="pulih-text-secondary mb-3">Puskesmas PULIH</dd>
 
                             <dt class="pulih-text-primary">Jenis Fasilitas</dt>
                             <dd class="pulih-text-secondary mb-3">Fasilitas Pelayanan Kesehatan Tingkat Pertama (FKTP)</dd>
@@ -68,7 +68,7 @@
                 eyebrow-icon="bi-compass-fill"
                 heading-id="visionMissionHeading"
                 title="Visi dan Misi"
-                description="Landasan komitmen UPTD Puskesmas Sukamaju dalam memberikan pelayanan kesehatan yang bermutu dan berorientasi pada masyarakat."
+                description="Landasan komitmen Puskesmas PULIH dalam memberikan pelayanan kesehatan yang bermutu dan berorientasi pada masyarakat."
             />
 
             <div class="row g-4">
@@ -81,10 +81,10 @@
                         :accent="true"
                     >
                         <p class="fs-5 fw-semibold pulih-text-primary mb-2">
-                            "[Rumusan Visi Resmi UPTD Puskesmas Sukamaju]"
+                            "[Rumusan Visi Resmi Puskesmas PULIH]"
                         </p>
                         <p class="small pulih-text-muted mb-0">
-                            Ditetapkan berdasarkan dokumen perencanaan dan profil resmi UPTD Puskesmas Sukamaju.
+                            Ditetapkan berdasarkan dokumen perencanaan dan profil resmi Puskesmas PULIH.
                         </p>
                     </x-public.info-card>
                 </div>
@@ -97,10 +97,10 @@
                         badge-tone="warning"
                     >
                         <ol class="mb-0 ps-3 d-flex flex-column gap-2 pulih-text-secondary">
-                            <li>[Butir Misi Resmi 1 UPTD Puskesmas Sukamaju — penyelenggaraan pelayanan kesehatan bermutu dan mudah diakses.]</li>
-                            <li>[Butir Misi Resmi 2 UPTD Puskesmas Sukamaju — penguatan upaya promotif dan preventif kesehatan masyarakat.]</li>
-                            <li>[Butir Misi Resmi 3 UPTD Puskesmas Sukamaju — peningkatan kompetensi sumber daya manusia dan tata kelola layanan.]</li>
-                            <li>[Butir Misi Resmi 4 UPTD Puskesmas Sukamaju — penguatan kemitraan lintas sektor dan pemberdayaan masyarakat.]</li>
+                            <li>[Butir Misi Resmi 1 Puskesmas PULIH — penyelenggaraan pelayanan kesehatan bermutu dan mudah diakses.]</li>
+                            <li>[Butir Misi Resmi 2 Puskesmas PULIH — penguatan upaya promotif dan preventif kesehatan masyarakat.]</li>
+                            <li>[Butir Misi Resmi 3 Puskesmas PULIH — peningkatan kompetensi sumber daya manusia dan tata kelola layanan.]</li>
+                            <li>[Butir Misi Resmi 4 Puskesmas PULIH — penguatan kemitraan lintas sektor dan pemberdayaan masyarakat.]</li>
                         </ol>
                     </x-public.info-card>
                 </div>
@@ -116,14 +116,14 @@
                 eyebrow-icon="bi-diagram-3-fill"
                 heading-id="orgStructureHeading"
                 title="Struktur Organisasi"
-                description="Susunan penanggung jawab tata kelola pelayanan di UPTD Puskesmas Sukamaju. Nama pejabat diisi sesuai Surat Keputusan (SK) resmi yang berlaku."
+                description="Susunan penanggung jawab tata kelola pelayanan di Puskesmas PULIH. Nama pejabat diisi sesuai Surat Keputusan (SK) resmi yang berlaku."
             />
 
             <div class="row justify-content-center mb-4">
                 <div class="col-md-8 col-lg-5">
                     <div class="pk-org-node pk-org-node--head text-center">
                         <span class="pulih-pill-badge pulih-badge-indigo mb-2 small">Pimpinan Unit</span>
-                        <h3 class="pk-org-role">Kepala UPTD Puskesmas Sukamaju</h3>
+                        <h3 class="pk-org-role">Kepala Puskesmas PULIH</h3>
                         <p class="pk-org-holder">[Nama Pejabat Resmi Kepala Puskesmas]</p>
                     </div>
                 </div>
@@ -220,7 +220,7 @@
                 eyebrow-icon="bi-person-hearts"
                 heading-id="staffHeading"
                 title="Informasi Tenaga Kesehatan"
-                description="Pelayanan UPTD Puskesmas Sukamaju didukung oleh tenaga medis, tenaga kesehatan, dan tenaga administrasi profesional sesuai standar pelayanan Puskesmas."
+                description="Pelayanan Puskesmas PULIH didukung oleh tenaga medis, tenaga kesehatan, dan tenaga administrasi profesional sesuai standar pelayanan Puskesmas."
                 :split="true"
             >
                 <span class="pk-placeholder-note">

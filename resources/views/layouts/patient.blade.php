@@ -155,7 +155,7 @@
                         </span>
                         <span class="pulih-brand-text">
                             <span class="pulih-brand-title">PULIH</span>
-                            <span class="pulih-brand-subtitle">UPTD Puskesmas Sukamaju</span>
+                            <span class="pulih-brand-subtitle">Puskesmas PULIH</span>
                         </span>
                     </a>
 
@@ -404,7 +404,7 @@
                 <div class="d-flex flex-wrap align-items-center gap-3">
                     <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
                         <i class="bi bi-hospital" aria-hidden="true"></i>
-                        <span>Website UPTD Puskesmas Sukamaju</span>
+                        <span>Website Puskesmas PULIH</span>
                     </a>
                     <span class="fw-semibold pulih-text-primary">
                         &copy; {{ date('Y') }} PULIH

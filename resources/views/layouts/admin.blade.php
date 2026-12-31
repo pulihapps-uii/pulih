@@ -351,7 +351,7 @@
                 <div class="pulih-admin-content-container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-hospital text-primary" aria-hidden="true"></i>
-                        <span>Panel Administrasi PULIH — UPTD Puskesmas Sukamaju</span>
+                        <span>Panel Administrasi PULIH — Puskesmas PULIH</span>
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-3">
                         <a href="{{ $publicHomeUrl }}" class="pk-text-link small">

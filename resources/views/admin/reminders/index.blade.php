@@ -311,7 +311,7 @@
         <div class="col-12 col-xl-4">
             <h2 class="h6 fw-bold mb-2">Yang diterima pasien</h2>
             <div class="pulih-card overflow-hidden">
-                <div class="pulih-mail-head"><b>PULIH</b><span>UPTD Puskesmas Sukamaju</span></div>
+                <div class="pulih-mail-head"><b>PULIH</b><span>Puskesmas PULIH</span></div>
                 <div class="p-3">
                     <div class="fw-bold mb-2" data-pulih-preview-subject>Subjek pesan</div>
                     <div class="small" style="white-space: pre-line" data-pulih-preview-body>Isi pesan akan tampil di sini.</div>

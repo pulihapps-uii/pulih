@@ -188,7 +188,7 @@
                 </p>
                 <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                    <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
+                    <span>Kembali ke Website Puskesmas PULIH</span>
                 </a>
             </section>
         </div>

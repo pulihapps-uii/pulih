@@ -1,12 +1,12 @@
 @extends('layouts.public', ['activeNav' => 'contact'])
 
 @section('title', 'Kontak')
-@section('meta_description', 'Informasi alamat resmi, nomor telepon, email resmi, jam operasional, dan peta lokasi UPTD Puskesmas Sukamaju.')
+@section('meta_description', 'Informasi alamat resmi, nomor telepon, email resmi, jam operasional, dan peta lokasi Puskesmas PULIH.')
 
 @section('content')
     <x-public.breadcrumb
         title="Kontak &amp; Lokasi"
-        description="Informasi alamat resmi, saluran komunikasi, jam operasional, serta panduan lokasi UPTD Puskesmas Sukamaju."
+        description="Informasi alamat resmi, saluran komunikasi, jam operasional, serta panduan lokasi Puskesmas PULIH."
         :items="[['label' => 'Kontak']]"
     />
 
@@ -16,8 +16,8 @@
                 eyebrow="Hubungi Kami"
                 eyebrow-icon="bi-telephone-fill"
                 heading-id="contactMainHeading"
-                title="Saluran Resmi UPTD Puskesmas Sukamaju"
-                description="Seluruh rincian alamat, nomor telepon, email, dan koordinat peta resmi ditampilkan berdasarkan data terverifikasi pengelola UPTD Puskesmas Sukamaju."
+                title="Saluran Resmi Puskesmas PULIH"
+                description="Seluruh rincian alamat, nomor telepon, email, dan koordinat peta resmi ditampilkan berdasarkan data terverifikasi pengelola Puskesmas PULIH."
                 :split="true"
             >
                 <span class="pk-placeholder-note">
@@ -38,7 +38,7 @@
                                 <div>
                                     <div class="fw-bold pulih-text-primary mb-1">Alamat Puskesmas</div>
                                     <p class="small mb-0 pk-placeholder-value">
-                                        [Jalan / Nomor, Kelurahan/Desa Sukamaju, Kecamatan ..., Kabupaten/Kota ..., Kode Pos ...]
+                                        [Jalan / Nomor, Kelurahan/Desa ..., Kecamatan ..., Kabupaten/Kota ..., Kode Pos ...]
                                     </p>
                                 </div>
                             </div>
@@ -50,7 +50,7 @@
                                 <div>
                                     <div class="fw-bold pulih-text-primary mb-1">Nomor Telepon Resmi</div>
                                     <p class="small mb-0 pk-placeholder-value">
-                                        [Nomor telepon layanan / informasi resmi UPTD Puskesmas Sukamaju]
+                                        [Nomor telepon layanan / informasi resmi Puskesmas PULIH]
                                     </p>
                                 </div>
                             </div>
@@ -88,7 +88,7 @@
                 <div class="col-lg-7">
                     <x-public.info-card icon="bi-chat-left-text-fill" title="Formulir Pertanyaan &amp; Masukan Layanan">
                         <p class="small pulih-text-secondary mb-4">
-                            Sampaikan pertanyaan umum terkait informasi pelayanan atau masukan peningkatan mutu UPTD Puskesmas Sukamaju. Untuk kondisi gawat darurat medis, harap segera menuju fasilitas kesehatan terdekat.
+                            Sampaikan pertanyaan umum terkait informasi pelayanan atau masukan peningkatan mutu Puskesmas PULIH. Untuk kondisi gawat darurat medis, harap segera menuju fasilitas kesehatan terdekat.
                         </p>
 
                         <div id="contactFormFeedback" class="pulih-alert pulih-alert--success mb-4 pk-is-hidden" role="status">
@@ -98,7 +98,7 @@
                             <div>
                                 <div class="fw-bold mb-1">Formulir Tervalidasi</div>
                                 <p class="small mb-0">
-                                    Terima kasih atas pesan Anda. Setelah saluran backend resmi diaktifkan oleh pengelola UPTD Puskesmas Sukamaju, pesan Anda akan diteruskan kepada petugas informasi.
+                                    Terima kasih atas pesan Anda. Setelah saluran backend resmi diaktifkan oleh pengelola Puskesmas PULIH, pesan Anda akan diteruskan kepada petugas informasi.
                                 </p>
                             </div>
                         </div>
@@ -193,21 +193,21 @@
                 eyebrow="Peta Lokasi"
                 eyebrow-icon="bi-map-fill"
                 heading-id="mapLocationHeading"
-                title="Lokasi UPTD Puskesmas Sukamaju"
-                description="Area penyematan peta lokasi resmi (Google Maps / OpenStreetMap) sesuai titik koordinat resmi UPTD Puskesmas Sukamaju."
+                title="Lokasi Puskesmas PULIH"
+                description="Area penyematan peta lokasi resmi (Google Maps / OpenStreetMap) sesuai titik koordinat resmi Puskesmas PULIH."
             />
 
             <div class="pk-map-placeholder">
                 <span class="pulih-icon-badge pulih-badge-indigo mb-3" aria-hidden="true">
                     <i class="bi bi-geo-alt-fill fs-4"></i>
                 </span>
-                <h3 class="h5 fw-bold pulih-text-primary mb-2">Slot Peta Lokasi Resmi UPTD Puskesmas Sukamaju</h3>
+                <h3 class="h5 fw-bold pulih-text-primary mb-2">Slot Peta Lokasi Resmi Puskesmas PULIH</h3>
                 <p class="pulih-text-secondary mb-3" style="max-width: 54ch;">
-                    Peta interaktif belum menampilkan titik koordinat agar tidak menggunakan lokasi fiktif. Pengelola dapat menyematkan <code>&lt;iframe&gt;</code> peta resmi dengan koordinat UPTD Puskesmas Sukamaju pada kontainer ini.
+                    Peta interaktif belum menampilkan titik koordinat agar tidak menggunakan lokasi fiktif. Pengelola dapat menyematkan <code>&lt;iframe&gt;</code> peta resmi dengan koordinat Puskesmas PULIH pada kontainer ini.
                 </p>
                 <span class="pk-placeholder-note">
                     <i class="bi bi-pin-map-fill" aria-hidden="true"></i>
-                    <span>Menunggu Koordinat Resmi UPTD Puskesmas Sukamaju</span>
+                    <span>Menunggu Koordinat Resmi Puskesmas PULIH</span>
                 </span>
             </div>
         </div>
