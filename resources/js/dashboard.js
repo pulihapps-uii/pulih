@@ -34,7 +34,8 @@ const visitsChart = (root) => {
             root.querySelector(`[data-total="${key}"]`).textContent = rows.reduce((sum, row) => sum + row[key], 0);
         });
 
-        plot.classList.toggle('is-year', period === 'year');
+        // Lebih dari 7 batang memakai ukuran rapat.
+        plot.classList.toggle('is-year', rows.length > 7);
         plot.replaceChildren();
         for (let i = 0; i <= 3; i += 1) {
             const line = el('pulih-visit-line');
@@ -86,8 +87,8 @@ const visitsChart = (root) => {
     };
 
     buttons.forEach((button) => button.addEventListener('click', () => draw(button.dataset.period)));
-    // Mulai dari periode terpendek yang ada isinya.
-    draw(Object.keys(data).find((period) => data[period].some((row) => row.completed + row.cancelled > 0)) ?? 'days');
+    // Mulai dari periode terpendek (minimal seminggu) yang ada isinya.
+    draw(['week', 'month', 'year', 'all'].find((period) => data[period].some((row) => row.completed + row.cancelled > 0)) ?? 'week');
 };
 
 const densityMap = (root) => {
