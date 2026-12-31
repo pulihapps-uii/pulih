@@ -227,6 +227,12 @@
                 @endif
                 @if ($isWaiting)
                     <div class="small mt-2">Jadwal di atas tetap berlaku sampai petugas menyetujui.</div>
+                    <form method="POST" action="{{ route('patient.schedules.request.withdraw', $scheduleObj->id) }}" class="mt-3 mb-0"
+                        data-pulih-confirm="Tarik permintaan ini? Jadwal Anda tidak berubah.">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-pulih-soft">Tarik Permintaan</button>
+                    </form>
                 @endif
             </section>
         @endif
