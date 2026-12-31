@@ -6,11 +6,6 @@
     $search = trim((string) ($search ?? ''));
     $preselected = (string) (old('_form') === 'new' ? old('id_pasien') : request()->query('id_pasien', ''));
     $tabs = ['' => 'Semua', 'scheduled' => 'Terjadwal', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
-    $chips = [
-        'scheduled' => ['Terjadwal', 'pulih-badge-indigo'],
-        'completed' => ['Selesai', 'pulih-badge-success'],
-        'cancelled' => ['Dibatalkan', 'pulih-badge-danger'],
-    ];
 @endphp
 
 @section('content')
@@ -118,7 +113,6 @@
                     </thead>
                     <tbody>
                         @foreach ($schedules as $schedule)
-                            @php [$label, $chip] = $chips[$schedule->status] ?? [$schedule->status, 'pulih-badge-indigo']; @endphp
                             <tr>
                                 <td class="text-nowrap">
                                     <div class="fw-bold pulih-text-primary">{{ $schedule->tanggal_kontrol->locale('id')->translatedFormat('D, j M Y') }}</div>
@@ -129,7 +123,7 @@
                                     <div class="fw-semibold">{{ $schedule->poli_layanan }}</div>
                                     <div class="small">{{ \Illuminate\Support\Str::limit($schedule->catatan, 70) }}</div>
                                 </td>
-                                <td><span class="pulih-status-chip {{ $chip }}">{{ $label }}</span></td>
+                                <td><x-status-chip :status="$schedule->status" /></td>
                                 <td>
                                     @if ($schedule->status === 'scheduled')
                                         <div class="d-flex gap-2">

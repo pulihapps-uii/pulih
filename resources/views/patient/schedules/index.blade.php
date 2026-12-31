@@ -225,10 +225,6 @@
     <section class="mb-4" aria-labelledby="schedulePageHeading">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
-                <span class="pulih-pill-badge pulih-badge-indigo mb-2">
-                    <i class="bi bi-calendar2-week-fill" aria-hidden="true"></i>
-                    <span>Kalender Kunjungan Pasien</span>
-                </span>
                 <h1 id="schedulePageHeading" class="pulih-page-title mb-1">Jadwal Kontrol</h1>
                 <p class="pulih-text-secondary mb-0">
                     Pilih tanggal pada kalender mingguan untuk melihat jadwal kunjungan kontrol Anda.
@@ -398,9 +394,6 @@
                         @foreach ($schedulesCollection as $scheduleItem)
                             @php
                                 $status = (string) ($scheduleItem->status ?? 'scheduled');
-                                $isCompleted = $status === 'completed';
-                                $isCancelled = $status === 'cancelled';
-                                $usePinkAccent = $loop->even || $isCompleted;
                                 $poliName = $scheduleItem->poli_layanan ?? 'Kontrol Kesehatan';
                                 $dateFormatted = $formatDate($scheduleItem->tanggal_kontrol ?? null, 'l, d F Y');
                                 $timeFormatted = $formatTime($scheduleItem->waktu_kontrol ?? null);
@@ -410,25 +403,13 @@
                                 class="pulih-card pulih-schedule-float-card text-decoration-none"
                             >
                                 <div class="d-flex align-items-start align-items-sm-center gap-3 min-w-0 flex-grow-1">
-                                    {{-- Badge Ikon di Sisi Kiri --}}
-                                    <span
-                                        class="pulih-icon-badge pulih-schedule-card-icon {{ $usePinkAccent ? 'pulih-icon-badge--pink' : 'pulih-icon-badge--indigo' }}"
-                                        aria-hidden="true"
-                                    >
-                                        <i class="bi {{ $isCompleted ? 'bi-clipboard2-check-fill' : 'bi-heart-pulse-fill' }}"></i>
-                                    </span>
+                                    <x-poli-icon :poli="$poliName" />
 
                                     {{-- Informasi Poli/Layanan, Tanggal, Jam & Catatan Singkat --}}
                                     <div class="min-w-0 flex-grow-1">
                                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                             <h3 class="pulih-schedule-card-title mb-0">{{ $poliName }}</h3>
-                                            @if ($isCompleted)
-                                                <span class="pulih-status-chip pulih-badge-success">Selesai</span>
-                                            @elseif ($isCancelled)
-                                                <span class="pulih-status-chip pulih-badge-danger">Dibatalkan</span>
-                                            @else
-                                                <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
-                                            @endif
+                                            <x-status-chip :status="$status" />
                                         </div>
 
                                         <div class="pulih-activity-meta pulih-font-readable">
@@ -450,10 +431,12 @@
                                     </div>
                                 </div>
 
-                                {{-- Indikator Detail di Sisi Kanan --}}
-                                <span class="pulih-activity-action flex-shrink-0 align-self-center">
-                                    <span class="d-none d-sm-inline">Detail</span>
-                                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                {{-- Tampilan tombol saja, karena seluruh kartu sudah berupa tautan --}}
+                                <span class="pulih-history-card-actions flex-shrink-0">
+                                    <span class="btn-pulih-soft pulih-history-detail-btn">
+                                        <span>Lihat Detail</span>
+                                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                    </span>
                                 </span>
                             </a>
                         @endforeach

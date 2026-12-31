@@ -52,13 +52,16 @@
 
     $scheduleStatus = isset($schedule) && is_object($schedule) ? ($schedule->status ?? null) : null;
 
+    // Jadwal selesai dan dibatalkan termasuk riwayat.
+    $isPastSchedule = in_array($scheduleStatus, ['completed', 'cancelled'], true);
+
     $isDashboardActive = request()->routeIs('patient.dashboard') || request()->is('/');
     $isSchedulesActive = request()->routeIs('patient.schedules.index')
         || request()->is('jadwal*')
-        || (request()->routeIs('patient.schedules.show') && $scheduleStatus !== 'completed');
+        || (request()->routeIs('patient.schedules.show') && ! $isPastSchedule);
     $isHistoryActive = request()->routeIs('patient.history.*')
         || request()->is('riwayat*')
-        || (request()->routeIs('patient.schedules.show') && $scheduleStatus === 'completed');
+        || (request()->routeIs('patient.schedules.show') && $isPastSchedule);
     $isProfileActive = request()->routeIs('patient.profile*');
 @endphp
 <!DOCTYPE html>
