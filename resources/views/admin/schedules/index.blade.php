@@ -142,12 +142,6 @@
         @endif
     </div>
 
-    <datalist id="poliChoices">
-        @foreach (['Poli Penyakit Dalam', 'Kontrol PTM', 'Cek Tensi', 'Poli Jantung', 'Poli Umum'] as $choice)
-            <option value="{{ $choice }}"></option>
-        @endforeach
-    </datalist>
-
     <div class="modal fade" id="scheduleNew" tabindex="-1" aria-label="Tambah jadwal kontrol" aria-hidden="true"
         @if (old('_form') === 'new' || request()->filled('id_pasien')) data-pulih-open @endif>
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">

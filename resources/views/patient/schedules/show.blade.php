@@ -271,7 +271,7 @@
                                     <div class="row g-3 mb-3">
                                         <div class="col-7">
                                             <label for="tanggal_baru" class="form-label pulih-field-label">Tanggal baru</label>
-                                            <input type="date" id="tanggal_baru" name="tanggal_baru" min="{{ today()->toDateString() }}" value="{{ old('tanggal_baru') }}" required class="form-control pulih-form-control">
+                                            <input type="date" id="tanggal_baru" name="tanggal_baru" min="{{ today()->toDateString() }}" max="{{ today()->addMonthsNoOverflow(config('pulih.maks_bulan_kontrol', 6))->toDateString() }}" value="{{ old('tanggal_baru') }}" required class="form-control pulih-form-control">
                                             <div class="pulih-field-error">{{ $errors->first('tanggal_baru') }}</div>
                                         </div>
                                         <div class="col-5">
