@@ -65,6 +65,9 @@
                         <button type="button" data-period="days" aria-pressed="true">7 hari</button>
                         <button type="button" data-period="weeks" aria-pressed="false">4 minggu</button>
                         <button type="button" data-period="months" aria-pressed="false">6 bulan</button>
+                        @if (! empty($charts['visits']['year']))
+                            <button type="button" data-period="year" aria-pressed="false">1 tahun</button>
+                        @endif
                     </div>
                 </div>
                 <div class="pulih-visit-totals" aria-live="polite">
@@ -111,19 +114,24 @@
             <section class="pulih-card pulih-dash-card" aria-labelledby="densityHeading" data-pulih-density>
                 <h2 id="densityHeading" class="pulih-dash-title">Kepadatan jadwal</h2>
                 <p class="pulih-text-secondary mb-3">Makin tua, makin padat</p>
-                <div class="pulih-density">
+                {{-- Nama hari di luar area gulir, supaya selalu terlihat. --}}
+                <div class="pulih-density-heads" aria-hidden="true">
                     @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $head)
-                        <span class="pulih-density-head" aria-hidden="true">{{ $head }}</span>
+                        <span class="pulih-density-head">{{ $head }}</span>
                     @endforeach
-                    @foreach ($charts['density'] as $cell)
-                        @if ($cell['total'] === null)
-                            <span class="pulih-density-past">{{ $cell['day'] }}</span>
-                        @else
-                            @php $amount = $cell['total'] > 0 ? $cell['total'].' jadwal' : 'Kosong'; @endphp
-                            <button type="button" class="is-level-{{ $cell['level'] }}" data-title="{{ $cell['title'] }}" data-amount="{{ $amount }}"
-                                aria-label="{{ $cell['title'] }}: {{ $amount }}">{{ $cell['day'] }}</button>
-                        @endif
-                    @endforeach
+                </div>
+                <div class="pulih-density-scroll" tabindex="0" role="region" aria-label="Kepadatan jadwal per tanggal, gulir ke bawah untuk minggu berikutnya">
+                    <div class="pulih-density">
+                        @foreach ($charts['density'] as $cell)
+                            @if ($cell['total'] === null)
+                                <span class="pulih-density-past">@if (! empty($cell['month']))<small>{{ $cell['month'] }}</small>@endif{{ $cell['day'] }}</span>
+                            @else
+                                @php $amount = $cell['total'] > 0 ? $cell['total'].' jadwal' : 'Kosong'; @endphp
+                                <button type="button" class="is-level-{{ $cell['level'] }}" data-title="{{ $cell['title'] }}" data-amount="{{ $amount }}"
+                                    aria-label="{{ $cell['title'] }}: {{ $amount }}">@if (! empty($cell['month']))<small>{{ $cell['month'] }}</small>@endif{{ $cell['day'] }}</button>
+                            @endif
+                        @endforeach
+                    </div>
                 </div>
                 <div class="pulih-density-readout" data-readout>
                     <span>{{ $busiest['total'] > 0 ? 'Terpadat: '.$busiest['title'] : 'Belum ada jadwal' }}</span>

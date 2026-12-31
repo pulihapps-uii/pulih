@@ -3752,3 +3752,26 @@ a.pulih-card-list:hover,
     .pulih-admin-table thead th, .pulih-admin-table tbody td { padding-left: .625rem; padding-right: .625rem; }
     .pulih-admin-table td .d-flex { flex-wrap: wrap; }
 }
+
+/* Grafik 1 tahun: 12 batang harus muat di layar HP */
+.pulih-visit-plot.is-year .pulih-visit-bar { width: min(24px, 70%); }
+@media (max-width: 575.98px) {
+    .pulih-visit-plot.is-year .pulih-visit-label { font-size: .6875rem; }
+    .pulih-visit-plot.is-year .pulih-visit-value { font-size: .75rem; }
+    /* Empat pilihan periode dibagi rata selebar kartu */
+    .pulih-segment { display: flex; width: 100%; }
+    .pulih-segment button { flex: 1 1 0; padding: 0 .25rem; white-space: nowrap; }
+}
+@media (max-width: 359.98px) {
+    .pulih-segment button { font-size: .8125rem; }
+    .pulih-visit-plot.is-year .pulih-visit-label { font-size: .5625rem; }
+}
+
+/* Kepadatan 12 minggu: 4 baris terlihat, baris ke-5 mengintip sebagai tanda bisa digulir */
+.pulih-density-heads { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0 -3px; padding: 0 3px 3px; text-align: center; overflow: hidden; scrollbar-gutter: stable; }
+/* Ruang 3px di tepi supaya garis fokus sel tidak terpotong */
+.pulih-density-scroll { max-height: 221px; margin: 0 -3px; padding: 3px; overflow-y: auto; scroll-padding-block: 3px; scrollbar-gutter: stable; }
+.pulih-density-scroll:focus-visible { outline: 2px solid var(--pulih-primary); border-radius: 12px; }
+.pulih-density-past, .pulih-density button { flex-direction: column; line-height: 1.15; }
+.pulih-density small { font-size: .6875rem; font-weight: 700; }
+@media (min-width: 1100px) and (max-width: 1299.98px) { .pulih-dash-details .pulih-density-heads { gap: 4px; } }

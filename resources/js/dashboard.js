@@ -34,6 +34,7 @@ const visitsChart = (root) => {
             root.querySelector(`[data-total="${key}"]`).textContent = rows.reduce((sum, row) => sum + row[key], 0);
         });
 
+        plot.classList.toggle('is-year', period === 'year');
         plot.replaceChildren();
         for (let i = 0; i <= 3; i += 1) {
             const line = el('pulih-visit-line');
