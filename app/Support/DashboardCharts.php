@@ -15,6 +15,8 @@ class DashboardCharts
 {
     private const WEEKS = 4;
 
+    private const DENSITY_WEEKS = 12;
+
     /** @return array<string, mixed> */
     public function toArray(): array
     {
@@ -36,14 +38,14 @@ class DashboardCharts
     }
 
     /**
-     * Kontrol selesai dan dibatalkan sampai hari ini: per hari, per minggu, dan per bulan.
+     * Kontrol selesai dan dibatalkan sampai hari ini: per hari, per minggu, per bulan (6), dan setahun (12 bulan).
      *
      * @return array<string, list<array{label: string, title: string, completed: int, cancelled: int}>>
      */
     private function visits(): array
     {
         $today = today();
-        $firstMonth = $today->copy()->startOfMonth()->subMonths(5);
+        $firstMonth = $today->copy()->startOfMonth()->subMonths(11);
 
         $rows = $this->countPerDay([ControlSchedule::STATUS_COMPLETED, ControlSchedule::STATUS_CANCELLED], $firstMonth, $today);
 
@@ -68,24 +70,26 @@ class DashboardCharts
             $weeks[] = $bucket($label, $label, $from, $to);
         }
 
-        $months = [];
-        for ($i = 5; $i >= 0; $i--) {
+        $year = [];
+        for ($i = 11; $i >= 0; $i--) {
             $from = $today->copy()->startOfMonth()->subMonths($i)->locale('id');
-            $months[] = $bucket($from->translatedFormat('M'), $from->translatedFormat('F Y'), $from, $from->copy()->endOfMonth());
+            $year[] = $bucket($from->translatedFormat('M'), $from->translatedFormat('F Y'), $from, $from->copy()->endOfMonth());
         }
+        $months = array_slice($year, -6);
 
-        return compact('days', 'weeks', 'months');
+        return compact('days', 'weeks', 'months', 'year');
     }
 
     /**
-     * Jumlah jadwal per tanggal, empat minggu mulai Senin minggu ini. Hari yang sudah lewat bernilai null.
+     * Jumlah jadwal per tanggal, dua belas minggu mulai Senin minggu ini. Hari yang sudah lewat bernilai null.
+     * `month` hanya terisi pada tanggal 1, sebagai penanda pindah bulan.
      *
-     * @return list<array{day: int, title: string, total: int|null, level: int}>
+     * @return list<array{day: int, title: string, total: int|null, month: string|null, level: int}>
      */
     private function density(): array
     {
         $start = today()->startOfWeek(Carbon::MONDAY);
-        $end = $start->copy()->addDays(self::WEEKS * 7 - 1);
+        $end = $start->copy()->addDays(self::DENSITY_WEEKS * 7 - 1);
         $statuses = [ControlSchedule::STATUS_SCHEDULED, ControlSchedule::STATUS_COMPLETED];
         $rows = $this->countPerDay($statuses, today(), $end);
 
@@ -99,6 +103,7 @@ class DashboardCharts
                 'day' => $day->day,
                 'title' => $day->translatedFormat('l, j M'),
                 'total' => $day->lt(today()) ? null : $total,
+                'month' => $day->day === 1 ? $day->translatedFormat('M') : null,
             ];
         }
 

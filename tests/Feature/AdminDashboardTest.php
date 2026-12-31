@@ -42,14 +42,20 @@ class AdminDashboardTest extends TestCase
         $this->assertSame(['26 Nov–2 Des', '3–9 Des', '10–16 Des', '17–23 Des'], array_column($charts['visits']['weeks'], 'label'));
         $this->assertSame([1, 0, 0, 1], array_column($charts['visits']['weeks'], 'completed'));
         $this->assertSame([1, 0, 0, 0, 0, 2], array_column($charts['visits']['months'], 'completed'));
+        $this->assertCount(12, $charts['visits']['year']);
+        $this->assertSame([0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 2], array_column($charts['visits']['year'], 'completed'));
+        $this->assertSame('Januari 2026', $charts['visits']['year'][0]['title']);
+        $this->assertSame(array_slice($charts['visits']['year'], -6), $charts['visits']['months']);
         $this->assertSame(2, $charts['completedThisMonth']);
         $this->assertSame(['total' => 2, 'completed' => 1], $charts['today']);
         $this->assertSame(3, $charts['upcoming']);
         $this->assertSame(2, $charts['nextWeek']);
-        $this->assertCount(28, $charts['density']);
+        $this->assertCount(84, $charts['density']);
+        // Penanda bulan hanya pada tanggal 1.
+        $this->assertSame([11 => 'Jan', 42 => 'Feb', 70 => 'Mar'], array_filter(array_column($charts['density'], 'month')));
         $this->assertNull($charts['density'][1]['total']);
         $this->assertSame(2, $charts['density'][2]['total']);
-        $this->assertSame(['day' => 28, 'title' => 'Senin, 28 Des', 'total' => 2, 'level' => 2], $charts['density'][7]);
+        $this->assertSame(['day' => 28, 'title' => 'Senin, 28 Des', 'total' => 2, 'month' => null, 'level' => 2], $charts['density'][7]);
         $this->assertSame([['name' => 'Cek Tensi', 'total' => 1], ['name' => 'Poli Jantung', 'total' => 1]], $charts['services']);
     }
 
