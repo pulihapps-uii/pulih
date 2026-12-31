@@ -108,12 +108,7 @@
                         </button>
 
                         <a href="{{ $dashboardUrl }}" class="pulih-brand ms-1" aria-label="Beranda PULIH">
-                            <span class="pulih-brand-mark" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                    <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                                </svg>
-                            </span>
+                            <x-brand-mark />
                             <span class="pulih-brand-text">
                                 <span class="pulih-brand-title">PULIH</span>
                             </span>
@@ -147,12 +142,7 @@
                 <div class="pulih-topbar-desktop d-none d-lg-flex">
                     {{-- Kiri: Logo PULIH --}}
                     <a href="{{ $dashboardUrl }}" class="pulih-brand">
-                        <span class="pulih-brand-mark" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                            </svg>
-                        </span>
+                        <x-brand-mark />
                         <span class="pulih-brand-text">
                             <span class="pulih-brand-title">PULIH</span>
                             <span class="pulih-brand-subtitle">Puskesmas PULIH</span>
@@ -245,12 +235,7 @@
         >
             <div class="offcanvas-header">
                 <div class="pulih-brand" id="patientMobileDrawerLabel">
-                    <span class="pulih-brand-mark" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                        </svg>
-                    </span>
+                    <x-brand-mark />
                     <span class="pulih-brand-text">
                         <span class="pulih-brand-title">PULIH</span>
                         <span class="pulih-brand-subtitle">Menu Portal Pasien</span>
@@ -403,7 +388,7 @@
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-3">
                     <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
-                        <i class="bi bi-hospital" aria-hidden="true"></i>
+                        <i class="bi bi-globe2" aria-hidden="true"></i>
                         <span>Website Puskesmas PULIH</span>
                     </a>
                     <span class="fw-semibold pulih-text-primary">

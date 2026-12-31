@@ -42,7 +42,7 @@
 
     <main class="pulih-login">
         <section class="pulih-login-hero" aria-hidden="true">
-            <div class="pulih-login-hero-brand">PULIH</div>
+            <div class="pulih-login-hero-brand d-flex align-items-center gap-2"><x-brand-mark putih />PULIH</div>
             <div>
                 <h2 class="mb-3">Jadwal kontrol Anda, mudah dilihat kapan saja.</h2>
                 <p class="mb-0">Lihat tanggal kontrol berikutnya dan catatan kontrol yang sudah selesai.</p>
@@ -58,11 +58,7 @@
         <div class="pulih-login-main">
             <section id="patient-login-card" class="pulih-login-form" aria-labelledby="patientLoginHeading">
                 <div class="pulih-brand">
-                    <span class="pulih-brand-mark" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                        </svg>
-                    </span>
+                    <x-brand-mark />
                     <span class="pulih-brand-title">PULIH</span>
                 </div>
                 <div class="mb-4">

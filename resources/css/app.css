@@ -3776,3 +3776,9 @@ a.pulih-card-list:hover,
 .pulih-donut-legend .is-failed { background: #D64535; }
 
 @media (prefers-reduced-motion: reduce) { .pulih-visit-bar { transition: none; } }
+
+/* Logo tanpa kotak */
+.pulih-brand-mark, .pulih-logo-putih { display: inline-flex; width: auto; height: auto; background: none; box-shadow: none; border-radius: 0; flex-shrink: 0; }
+.pulih-brand-mark { color: #1976D2; }
+.pulih-logo-putih { color: #FFFFFF; }
+.pulih-brand-mark :is(svg, img), .pulih-logo-putih svg { display: block; width: auto; height: 36px; }

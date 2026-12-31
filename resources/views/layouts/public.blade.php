@@ -88,12 +88,7 @@
                         </button>
 
                         <a href="{{ $homeUrl }}" class="pulih-brand min-w-0" aria-label="Beranda Puskesmas PULIH">
-                            <span class="pulih-brand-mark" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                    <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                                </svg>
-                            </span>
+                            <x-brand-mark />
                             <span class="pulih-brand-text min-w-0">
                                 <span class="pulih-brand-title text-truncate">Puskesmas PULIH</span>
                                 <span class="pulih-brand-subtitle text-truncate">Sistem Layanan &amp; Portal PULIH</span>
@@ -144,9 +139,7 @@
         >
             <div class="offcanvas-header">
                 <div class="pulih-brand min-w-0" id="publicMobileDrawerLabel">
-                    <span class="pulih-brand-mark" aria-hidden="true">
-                        <i class="bi bi-hospital-fill fs-5"></i>
-                    </span>
+                    <x-brand-mark />
                     <span class="pulih-brand-text min-w-0">
                         <span class="pulih-brand-title fs-6 text-truncate">Puskesmas PULIH</span>
                         <span class="pulih-brand-subtitle">Menu Navigasi</span>
@@ -204,12 +197,7 @@
                 <div class="row g-4 g-lg-5">
                     <div class="col-lg-4">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <span class="pulih-brand-mark" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                    <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path>
-                                </svg>
-                            </span>
+                            <x-brand-mark putih />
                             <div>
                                 <div class="fw-bold fs-5 text-white">Puskesmas PULIH</div>
                                 <div class="small text-white-50">Pelayanan Kesehatan Masyarakat</div>
