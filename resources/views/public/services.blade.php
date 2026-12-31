@@ -1,7 +1,7 @@
 @extends('layouts.public', ['activeNav' => 'services'])
 
 @section('title', 'Layanan Kesehatan')
-@section('meta_description', 'Daftar layanan kesehatan, penjelasan setiap layanan, persyaratan pelayanan, dan jadwal pelayanan UPTD Puskesmas Sukamaju.')
+@section('meta_description', 'Daftar layanan kesehatan, penjelasan setiap layanan, persyaratan pelayanan, dan jadwal pelayanan Puskesmas PULIH.')
 
 @php
     use Illuminate\Support\Facades\Route;
@@ -12,7 +12,7 @@
 @section('content')
     <x-public.breadcrumb
         title="Layanan Kesehatan"
-        description="Informasi daftar layanan kesehatan, penjelasan tiap unit layanan, persyaratan pendaftaran, dan jadwal pelayanan di UPTD Puskesmas Sukamaju."
+        description="Informasi daftar layanan kesehatan, penjelasan tiap unit layanan, persyaratan pendaftaran, dan jadwal pelayanan di Puskesmas PULIH."
         :items="[['label' => 'Layanan Kesehatan']]"
     />
 
@@ -196,7 +196,7 @@
                 eyebrow-icon="bi-file-earmark-check-fill"
                 heading-id="requirementsHeading"
                 title="Persyaratan Pelayanan"
-                description="Siapkan dokumen berikut sebelum melakukan pendaftaran di loket UPTD Puskesmas Sukamaju agar proses layanan berlangsung lebih cepat dan tertib."
+                description="Siapkan dokumen berikut sebelum melakukan pendaftaran di loket Puskesmas PULIH agar proses layanan berlangsung lebih cepat dan tertib."
             />
 
             <div class="row g-4">
@@ -244,8 +244,8 @@
                 eyebrow="Waktu Pelayanan"
                 eyebrow-icon="bi-clock-fill"
                 heading-id="serviceScheduleHeading"
-                title="Jadwal Pelayanan UPTD Puskesmas Sukamaju"
-                description="Tabel jadwal operasional pelayanan rawat jalan dan unit penunjang. Jam pelayanan resmi mengikuti ketetapan pimpinan UPTD Puskesmas Sukamaju."
+                title="Jadwal Pelayanan Puskesmas PULIH"
+                description="Tabel jadwal operasional pelayanan rawat jalan dan unit penunjang. Jam pelayanan resmi mengikuti ketetapan pimpinan Puskesmas PULIH."
                 :split="true"
             >
                 <span class="pk-placeholder-note">

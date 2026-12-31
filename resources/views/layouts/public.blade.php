@@ -31,9 +31,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="@yield('meta_description', 'Website resmi informasi profil, layanan kesehatan, jadwal pelayanan, berita, dan kontak UPTD Puskesmas Sukamaju terintegrasi dengan Portal Pasien PULIH.')">
+    <meta name="description" content="@yield('meta_description', 'Website resmi informasi profil, layanan kesehatan, jadwal pelayanan, berita, dan kontak Puskesmas PULIH terintegrasi dengan Portal Pasien PULIH.')">
 
-    <title>@hasSection('title')@yield('title') — UPTD Puskesmas Sukamaju @else{{ $title ?? 'UPTD Puskesmas Sukamaju — Layanan Kesehatan Masyarakat' }}@endif</title>
+    <title>@hasSection('title')@yield('title') — Puskesmas PULIH @else{{ $title ?? 'Puskesmas PULIH — Layanan Kesehatan Masyarakat' }}@endif</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
                     <div class="d-flex align-items-center gap-3">
                         <span class="d-inline-flex align-items-center gap-2">
                             <i class="bi bi-hospital-fill" aria-hidden="true"></i>
-                            <span>Fasilitas Pelayanan Kesehatan Tingkat Pertama — UPTD Puskesmas Sukamaju</span>
+                            <span>Fasilitas Pelayanan Kesehatan Tingkat Pertama — Puskesmas PULIH</span>
                         </span>
                     </div>
                     <div class="d-flex align-items-center gap-4">
@@ -74,7 +74,7 @@
         <header class="pk-header">
             <div class="pulih-container">
                 <div class="pk-header-inner">
-                    {{-- Kiri: Hamburger (Mobile) + Identitas UPTD Puskesmas Sukamaju --}}
+                    {{-- Kiri: Hamburger (Mobile) + Identitas Puskesmas PULIH --}}
                     <div class="d-flex align-items-center gap-2 min-w-0">
                         <button
                             type="button"
@@ -87,7 +87,7 @@
                             <i class="bi bi-list fs-4" aria-hidden="true"></i>
                         </button>
 
-                        <a href="{{ $homeUrl }}" class="pulih-brand min-w-0" aria-label="Beranda UPTD Puskesmas Sukamaju">
+                        <a href="{{ $homeUrl }}" class="pulih-brand min-w-0" aria-label="Beranda Puskesmas PULIH">
                             <span class="pulih-brand-mark" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
@@ -95,14 +95,14 @@
                                 </svg>
                             </span>
                             <span class="pulih-brand-text min-w-0">
-                                <span class="pulih-brand-title text-truncate">UPTD Puskesmas Sukamaju</span>
+                                <span class="pulih-brand-title text-truncate">Puskesmas PULIH</span>
                                 <span class="pulih-brand-subtitle text-truncate">Sistem Layanan &amp; Portal PULIH</span>
                             </span>
                         </a>
                     </div>
 
                     {{-- Tengah: Navigasi Utama Desktop --}}
-                    <nav class="d-none d-lg-block" aria-label="Navigasi utama UPTD Puskesmas Sukamaju">
+                    <nav class="d-none d-lg-block" aria-label="Navigasi utama Puskesmas PULIH">
                         <div class="pk-nav">
                             @foreach ($navItems as $item)
                                 <a
@@ -148,7 +148,7 @@
                         <i class="bi bi-hospital-fill fs-5"></i>
                     </span>
                     <span class="pulih-brand-text min-w-0">
-                        <span class="pulih-brand-title fs-6 text-truncate">UPTD Puskesmas Sukamaju</span>
+                        <span class="pulih-brand-title fs-6 text-truncate">Puskesmas PULIH</span>
                         <span class="pulih-brand-subtitle">Menu Navigasi</span>
                     </span>
                 </div>
@@ -211,12 +211,12 @@
                                 </svg>
                             </span>
                             <div>
-                                <div class="fw-bold fs-5 text-white">UPTD Puskesmas Sukamaju</div>
+                                <div class="fw-bold fs-5 text-white">Puskesmas PULIH</div>
                                 <div class="small text-white-50">Pelayanan Kesehatan Masyarakat</div>
                             </div>
                         </div>
                         <p class="mb-3" style="max-width: 38ch;">
-                            Pusat informasi profil, layanan kesehatan, jadwal pelayanan, berita kegiatan, serta akses Portal Kontrol Pasien PULIH bagi masyarakat wilayah kerja UPTD Puskesmas Sukamaju.
+                            Pusat informasi profil, layanan kesehatan, jadwal pelayanan, berita kegiatan, serta akses Portal Kontrol Pasien PULIH bagi masyarakat wilayah kerja Puskesmas PULIH.
                         </p>
                     </div>
 
@@ -254,7 +254,7 @@
                         <ul class="pk-footer-list">
                             <li class="d-flex align-items-start gap-2">
                                 <i class="bi bi-geo-alt-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-                                <span>[Alamat Resmi UPTD Puskesmas Sukamaju]</span>
+                                <span>[Alamat Resmi Puskesmas PULIH]</span>
                             </li>
                             <li class="d-flex align-items-start gap-2">
                                 <i class="bi bi-telephone-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
@@ -262,7 +262,7 @@
                             </li>
                             <li class="d-flex align-items-start gap-2">
                                 <i class="bi bi-envelope-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-                                <span>[Email Resmi UPTD Puskesmas Sukamaju]</span>
+                                <span>[Email Resmi Puskesmas PULIH]</span>
                             </li>
                             <li class="d-flex align-items-start gap-2">
                                 <i class="bi bi-clock-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
@@ -274,7 +274,7 @@
 
                 <div class="pk-footer-bottom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
                     <div>
-                        &copy; {{ date('Y') }} UPTD Puskesmas Sukamaju. Terintegrasi dengan Sistem PULIH.
+                        &copy; {{ date('Y') }} Puskesmas PULIH. Terintegrasi dengan Sistem PULIH.
                     </div>
                     <div>
                         Informasi resmi institusi ditampilkan sesuai data terverifikasi pengelola Puskesmas.

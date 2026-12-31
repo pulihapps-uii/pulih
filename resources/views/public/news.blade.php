@@ -1,12 +1,12 @@
 @extends('layouts.public', ['activeNav' => 'news'])
 
 @section('title', 'Informasi & Berita')
-@section('meta_description', 'Artikel kesehatan, berita kegiatan UPTD Puskesmas Sukamaju, pengumuman layanan, dan informasi kesehatan masyarakat.')
+@section('meta_description', 'Artikel kesehatan, berita kegiatan Puskesmas PULIH, pengumuman layanan, dan informasi kesehatan masyarakat.')
 
 @section('content')
     <x-public.breadcrumb
         title="Informasi &amp; Berita"
-        description="Pusat publikasi artikel kesehatan, berita kegiatan Puskesmas, pengumuman resmi, dan informasi kesehatan masyarakat UPTD Puskesmas Sukamaju."
+        description="Pusat publikasi artikel kesehatan, berita kegiatan Puskesmas, pengumuman resmi, dan informasi kesehatan masyarakat Puskesmas PULIH."
         :items="[['label' => 'Informasi & Berita']]"
     />
 
@@ -19,9 +19,9 @@
                         <i class="bi bi-megaphone-fill"></i>
                     </span>
                     <div>
-                        <div class="fw-bold mb-1">Papan Pengumuman Resmi UPTD Puskesmas Sukamaju</div>
+                        <div class="fw-bold mb-1">Papan Pengumuman Resmi Puskesmas PULIH</div>
                         <p class="mb-0 small">
-                            [Slot pengumuman penting terbaru dari pengelola resmi UPTD Puskesmas Sukamaju — misalnya penyesuaian jam layanan, jadwal imunisasi massal, atau agenda pelayanan luar gedung.]
+                            [Slot pengumuman penting terbaru dari pengelola resmi Puskesmas PULIH — misalnya penyesuaian jam layanan, jadwal imunisasi massal, atau agenda pelayanan luar gedung.]
                         </p>
                     </div>
                 </div>
@@ -89,8 +89,8 @@
                         icon="bi-megaphone-fill"
                         date="[Tanggal Pengumuman Resmi]"
                         title="[Pengumuman Jadwal Pelayanan & Loket Pendaftaran Resmi]"
-                        excerpt="Slot pengumuman resmi terkait perubahan jadwal layanan, hari libur nasional, atau informasi antrean pendaftaran UPTD Puskesmas Sukamaju."
-                        full-content="Bagian ini disediakan untuk menampilkan pengumuman resmi dari UPTD Puskesmas Sukamaju kepada masyarakat. Seluruh tanggal, jam operasional, dan ketentuan resmi akan diumumkan melalui kanal resmi Puskesmas."
+                        excerpt="Slot pengumuman resmi terkait perubahan jadwal layanan, hari libur nasional, atau informasi antrean pendaftaran Puskesmas PULIH."
+                        full-content="Bagian ini disediakan untuk menampilkan pengumuman resmi dari Puskesmas PULIH kepada masyarakat. Seluruh tanggal, jam operasional, dan ketentuan resmi akan diumumkan melalui kanal resmi Puskesmas."
                     />
                 </div>
 
@@ -104,7 +104,7 @@
                         read-time="Edukasi Dasar"
                         title="Menjaga Kepatuhan Kontrol Rutin bagi Pasien Penyakit Tidak Menular"
                         excerpt="Kontrol kesehatan berkala di fasilitas kesehatan tingkat pertama membantu mencegah komplikasi hipertensi dan diabetes sejak dini."
-                        full-content="Penyakit Tidak Menular (PTM) seperti hipertensi dan diabetes memerlukan pemantauan jangka panjang yang konsisten.\n\nBeberapa langkah sederhana yang dianjurkan:\n1. Hadir sesuai jadwal kontrol rutin yang telah ditetapkan petugas kesehatan.\n2. Mengonsumsi obat rutin sesuai anjuran dokter dan tidak menghentikan obat tanpa konsultasi.\n3. Membawa buku kontrol serta memeriksa email pengingat jadwal dari sistem PULIH UPTD Puskesmas Sukamaju."
+                        full-content="Penyakit Tidak Menular (PTM) seperti hipertensi dan diabetes memerlukan pemantauan jangka panjang yang konsisten.\n\nBeberapa langkah sederhana yang dianjurkan:\n1. Hadir sesuai jadwal kontrol rutin yang telah ditetapkan petugas kesehatan.\n2. Mengonsumsi obat rutin sesuai anjuran dokter dan tidak menghentikan obat tanpa konsultasi.\n3. Membawa buku kontrol serta memeriksa email pengingat jadwal dari sistem PULIH Puskesmas PULIH."
                     />
                 </div>
 
@@ -116,8 +116,8 @@
                         icon="bi-calendar-event-fill"
                         date="[Tanggal Kegiatan Resmi]"
                         title="[Dokumentasi Kegiatan Pelayanan Luar Gedung & Posyandu]"
-                        excerpt="Slot laporan resmi kegiatan penyuluhan, pemeriksaan kesehatan masyarakat, serta kolaborasi kader di wilayah kerja UPTD Puskesmas Sukamaju."
-                        full-content="Bagian ini disiapkan untuk memuat dokumentasi resmi pelaksanaan kegiatan UPTD Puskesmas Sukamaju, seperti Posyandu, Posbindu PTM, kelas ibu hamil, maupun penyuluhan kesehatan lingkungan. Data tanggal dan lokasi diisi sesuai berita acara kegiatan resmi."
+                        excerpt="Slot laporan resmi kegiatan penyuluhan, pemeriksaan kesehatan masyarakat, serta kolaborasi kader di wilayah kerja Puskesmas PULIH."
+                        full-content="Bagian ini disiapkan untuk memuat dokumentasi resmi pelaksanaan kegiatan Puskesmas PULIH, seperti Posyandu, Posbindu PTM, kelas ibu hamil, maupun penyuluhan kesehatan lingkungan. Data tanggal dan lokasi diisi sesuai berita acara kegiatan resmi."
                     />
                 </div>
 
@@ -158,7 +158,7 @@
                         date="[Informasi Layanan Digital]"
                         title="Panduan Mengakses Jadwal & Riwayat Kontrol melalui Portal Pasien PULIH"
                         excerpt="Pasien PTM terdaftar dapat memantau jadwal kontrol mendatang hanya dengan Nama Lengkap dan Tanggal Lahir tanpa kata sandi rumit."
-                        full-content="Sistem PULIH memudahkan pasien Penyakit Tidak Menular (PTM) di UPTD Puskesmas Sukamaju untuk memantau jadwal dan riwayat kontrol.\n\nAlur singkat:\n1. Petugas administrasi mencatat data pasien saat registrasi awal dan akun pasien terbuat secara otomatis.\n2. Pengingat jadwal kontrol dikirimkan langsung ke alamat email terdaftar pasien.\n3. Pasien dapat masuk ke Portal Pasien PULIH menggunakan Nama Lengkap dan Tanggal Lahir untuk melihat jadwal dan riwayat kontrol kapan saja."
+                        full-content="Sistem PULIH memudahkan pasien Penyakit Tidak Menular (PTM) di Puskesmas PULIH untuk memantau jadwal dan riwayat kontrol.\n\nAlur singkat:\n1. Petugas administrasi mencatat data pasien saat registrasi awal dan akun pasien terbuat secara otomatis.\n2. Pengingat jadwal kontrol dikirimkan langsung ke alamat email terdaftar pasien.\n3. Pasien dapat masuk ke Portal Pasien PULIH menggunakan Nama Lengkap dan Tanggal Lahir untuk melihat jadwal dan riwayat kontrol kapan saja."
                     />
                 </div>
             </div>

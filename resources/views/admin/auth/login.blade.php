@@ -43,7 +43,7 @@
                 <h2 class="mb-3">Catat pasien, atur jadwal, kirim pengingat.</h2>
                 <p class="mb-0">Halaman kerja petugas administrasi.</p>
             </div>
-            <div class="fw-bold">UPTD Puskesmas Sukamaju</div>
+            <div class="fw-bold">Puskesmas PULIH</div>
         </section>
 
         <div class="pulih-login-main">
@@ -173,7 +173,7 @@
                 <div class="mt-4">
                     <a href="{{ $publicHomeUrl }}" class="pk-text-link small">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                    <span>Kembali ke Website UPTD Puskesmas Sukamaju</span>
+                    <span>Kembali ke Website Puskesmas PULIH</span>
                 </a>
                 </div>
             </section>

@@ -34,17 +34,23 @@ class PatientAuthController
         $name = Str::lower($request->validated('nama_lengkap'));
 
         // Tanggal lahir adalah satu-satunya "rahasia", jadi percobaan tebakan harus dibatasi.
+        // Kunci => [percobaan gagal maksimal, lama hitungan dalam detik].
         $limits = [
-            'patient-login:'.sha1($name.'|'.$request->ip()) => 5,
-            'patient-login-ip:'.$request->ip() => 30,
+            'patient-login:'.sha1($name.'|'.$request->ip()) => [5, 60],
+            'patient-login-ip:'.$request->ip() => [30, 60],
             // Tanpa IP, supaya batas per nama tidak bisa dilewati dengan berganti IP.
-            'patient-login-name:'.sha1($name) => 20,
+            'patient-login-name:'.sha1($name) => [20, 60],
+            // Harian, karena 20 per menit masih cukup untuk menebak tanggal lahir seseorang dalam sehari.
+            'patient-login-name-day:'.sha1($name) => [50, 86400],
         ];
 
-        foreach ($limits as $key => $maxAttempts) {
+        foreach ($limits as $key => [$maxAttempts]) {
             if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+                $seconds = RateLimiter::availableIn($key);
+                $wait = $seconds > 60 ? ceil($seconds / 3600).' jam, atau hubungi petugas administrasi' : $seconds.' detik';
+
                 throw ValidationException::withMessages([
-                    'nama_lengkap' => 'Terlalu banyak percobaan. Silakan coba lagi dalam '.RateLimiter::availableIn($key).' detik.',
+                    'nama_lengkap' => "Terlalu banyak percobaan. Silakan coba lagi dalam {$wait}.",
                 ]);
             }
         }
@@ -52,8 +58,8 @@ class PatientAuthController
         $matches = $this->matchingPatients($name, $request->validated('tanggal_lahir'));
 
         if ($matches->count() !== 1) {
-            foreach (array_keys($limits) as $key) {
-                RateLimiter::hit($key);
+            foreach ($limits as $key => [, $decaySeconds]) {
+                RateLimiter::hit($key, $decaySeconds);
             }
 
             // Nama dan tanggal lahir kembar: jangan menebak, agar data pasien lain tidak terbuka (BR-05).

@@ -109,6 +109,26 @@ class PatientLoginTest extends TestCase
         $this->login()->assertRedirect(route('patient.dashboard'));
     }
 
+    public function test_batas_harian_per_nama(): void
+    {
+        $this->siti();
+
+        // 50 percobaan gagal dengan IP berbeda, diberi jeda agar batas per menit tidak ikut kena.
+        foreach (range(1, 50) as $n) {
+            $this->travel(4)->seconds();
+            $this->withServerVariables(['REMOTE_ADDR' => "10.0.0.{$n}"])->login(birthDate: '1958-04-01')
+                ->assertInvalid(['nama_lengkap' => 'Nama atau tanggal lahir tidak cocok']);
+        }
+
+        $this->travel(1)->hours();
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.1.1'])->login()
+            ->assertInvalid(['nama_lengkap' => 'coba lagi dalam 23 jam']);
+        $this->assertGuest('patient');
+
+        $this->travel(24)->hours();
+        $this->login()->assertRedirect(route('patient.dashboard'));
+    }
+
     public function test_akun_yang_dinonaktifkan_langsung_dikeluarkan(): void
     {
         $patient = $this->siti();

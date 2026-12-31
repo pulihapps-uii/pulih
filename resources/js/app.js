@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     subject: `Pengingat Kunjungan Kontrol Besok - ${dateLabel}`,
                     body:
                         `Yth. Bapak/Ibu ${patientName},\n\n` +
-                        `Kami mengingatkan dengan hormat bahwa jadwal kontrol kesehatan Anda di UPTD Puskesmas Sukamaju (PULIH) akan dilaksanakan pada ${dateLabel} pukul ${timeLabel} WIB.\n\n` +
+                        `Kami mengingatkan dengan hormat bahwa jadwal kontrol kesehatan Anda di Puskesmas PULIH akan dilaksanakan pada ${dateLabel} pukul ${timeLabel} WIB.\n\n` +
                         `Mohon hadir 15 menit lebih awal dengan membawa kartu identitas, buku kontrol, serta obat rutin yang masih tersisa.\n\n` +
                         `Terima kasih dan semoga sehat selalu.`,
                 };
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     subject: `Informasi Jadwal Kontrol Berikutnya - ${dateLabel}`,
                     body:
                         `Yth. Bapak/Ibu ${patientName},\n\n` +
-                        `Jadwal kontrol rutin Anda berikutnya telah tercatat pada ${dateLabel} pukul ${timeLabel} WIB di UPTD Puskesmas Sukamaju (PULIH).\n\n` +
+                        `Jadwal kontrol rutin Anda berikutnya telah tercatat pada ${dateLabel} pukul ${timeLabel} WIB di Puskesmas PULIH.\n\n` +
                         `Anda juga dapat melihat rincian jadwal dan riwayat kontrol kapan saja melalui website Portal Pasien PULIH menggunakan Nama Lengkap dan Tanggal Lahir.\n\n` +
                         `Terima kasih atas perhatian Bapak/Ibu.`,
                 };
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 subject: `Pengingat Jadwal Kontrol - ${dateLabel}`,
                 body:
                     `Yth. Bapak/Ibu ${patientName},\n\n` +
-                    `Kami mengingatkan jadwal kontrol Anda pada ${dateLabel} pukul ${timeLabel} WIB di UPTD Puskesmas Sukamaju. ` +
+                    `Kami mengingatkan jadwal kontrol Anda pada ${dateLabel} pukul ${timeLabel} WIB di Puskesmas PULIH. ` +
                     `Mohon datang 15 menit lebih awal dan membawa buku kontrol.\n\n` +
                     `Terima kasih dan semoga sehat selalu.`,
             };
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // Website Publik UPTD Puskesmas Sukamaju: Live Search & Category Filter
+    // Website Publik Puskesmas PULIH: Live Search & Category Filter
     // =========================================================================
     document.querySelectorAll('[data-pk-filter-scope]').forEach((scope) => {
         const searchInput = scope.querySelector('[data-pk-filter-search]');
@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================================
-    // Website Publik UPTD Puskesmas Sukamaju: Modal Baca Detail Berita & Info
+    // Website Publik Puskesmas PULIH: Modal Baca Detail Berita & Info
     // =========================================================================
     const newsModalEl = document.getElementById('publicNewsDetailModal');
     if (newsModalEl) {
@@ -447,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // Website Publik UPTD Puskesmas Sukamaju: Validasi Formulir Kontak
+    // Website Publik Puskesmas PULIH: Validasi Formulir Kontak
     // =========================================================================
     const contactForm = document.querySelector('[data-pk-contact-form]');
     if (contactForm) {
