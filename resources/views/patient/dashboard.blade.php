@@ -118,7 +118,7 @@
                         <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
                         <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
                     </span>
-                    <x-status-chip :status="$item->status" />
+                    <x-status-chip :status="$item->status" :overdue="$item->isOverdue()" />
                 </a>
             @endforeach
         </section>
@@ -142,7 +142,7 @@
                     @if (! empty($keterangan))
                         <span class="d-none d-lg-block small pulih-text-secondary text-truncate col-5">{{ $keterangan }}</span>
                     @endif
-                    <x-status-chip :status="$item->status" />
+                    <x-status-chip :status="$item->status" :overdue="$item->isOverdue()" />
                     <i class="bi bi-chevron-right pulih-text-secondary" aria-hidden="true"></i>
                 </a>
             @empty

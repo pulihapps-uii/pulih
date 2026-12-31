@@ -6,7 +6,8 @@
     $scheduleObj = $schedule;
     $isCompleted = $schedule->status === 'completed';
     $isCancelled = $schedule->status === 'cancelled';
-    $isPast = $isCompleted || $isCancelled;
+    $isOverdue = $schedule->isOverdue();
+    $isPast = $isCompleted || $isCancelled || $isOverdue;
 
     $pageTitle = $isCompleted ? 'Detail Riwayat Kontrol' : 'Detail Jadwal Kontrol';
     $backUrl = $isPast ? route('patient.history.index') : route('patient.schedules.index');
@@ -70,7 +71,7 @@
                 <dl class="pulih-detail-rows">
                     <dt>Hari dan tanggal</dt><dd>{{ $dateFullLabel }}</dd>
                     <dt>Jam</dt><dd>Pukul {{ $timeLabel }}</dd>
-                    <dt>Status</dt><dd>{{ $isCompleted ? 'Selesai' : ($isCancelled ? 'Dibatalkan' : 'Terjadwal') }}</dd>
+                    <dt>Status</dt><dd>{{ $isCompleted ? 'Selesai' : ($isCancelled ? 'Dibatalkan' : ($isOverdue ? 'Belum dikonfirmasi' : 'Terjadwal')) }}</dd>
                 </dl>
 
                 {{-- Catatan persiapan tidak berlaku lagi untuk jadwal yang dibatalkan. --}}

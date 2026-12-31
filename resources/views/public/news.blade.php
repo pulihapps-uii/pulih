@@ -5,7 +5,7 @@
 
 @section('content')
     <x-public.breadcrumb
-        title="Informasi &amp; Berita"
+        title="Informasi & Berita"
         description="Pusat publikasi artikel kesehatan, berita kegiatan Puskesmas, pengumuman resmi, dan informasi kesehatan masyarakat Puskesmas PULIH."
         :items="[['label' => 'Informasi & Berita']]"
     />
@@ -36,7 +36,7 @@
                 eyebrow="Publikasi Resmi"
                 eyebrow-icon="bi-newspaper"
                 heading-id="newsDirectoryHeading"
-                title="Artikel, Kegiatan, Pengumuman &amp; Edukasi Kesehatan"
+                title="Artikel, Kegiatan, Pengumuman & Edukasi Kesehatan"
                 description="Filter informasi berdasarkan kategori atau cari topik kesehatan yang ingin Anda baca."
             />
 

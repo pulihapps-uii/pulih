@@ -357,7 +357,7 @@
                 eyebrow="Informasi & Berita"
                 eyebrow-icon="bi-newspaper"
                 heading-id="latestNewsHeading"
-                title="Berita &amp; Pengumuman Terbaru"
+                title="Berita & Pengumuman Terbaru"
                 description="Ikuti pembaruan kegiatan Puskesmas, pengumuman layanan, serta edukasi kesehatan masyarakat dari Puskesmas PULIH."
                 :split="true"
             >
@@ -419,7 +419,7 @@
                 eyebrow="Kontak & Lokasi"
                 eyebrow-icon="bi-geo-alt-fill"
                 heading-id="homeContactHeading"
-                title="Informasi Kontak &amp; Lokasi Puskesmas"
+                title="Informasi Kontak & Lokasi Puskesmas"
                 description="Hubungi atau kunjungi Puskesmas PULIH untuk informasi pelayanan lebih lanjut."
                 :split="true"
             >

@@ -122,7 +122,7 @@
                                     <div class="fw-semibold">{{ $schedule->poli_layanan }}</div>
                                     <div class="small">{{ \Illuminate\Support\Str::limit($schedule->catatan, 70) }}</div>
                                 </td>
-                                <td><x-status-chip :status="$schedule->status" /></td>
+                                <td><x-status-chip :status="$schedule->status" :overdue="$schedule->isOverdue()" /></td>
                                 <td>
                                     @if ($schedule->status === 'scheduled')
                                         <div class="d-flex gap-2">

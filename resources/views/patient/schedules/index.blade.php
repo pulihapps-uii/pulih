@@ -14,9 +14,7 @@
     $todayStr = today()->toDateString();
     $schedulesCollection = $schedules;
 
-    $datesWithSchedules = $schedules->map(fn ($item) => $item->tanggal_kontrol->toDateString());
-
-    $normalizedWeekDays = $weekDays->map(function (array $day) use ($selectedCarbon, $todayStr, $datesWithSchedules, $schedulesUrl): array {
+    $normalizedWeekDays = $weekDays->map(function (array $day) use ($schedulesUrl): array {
         $date = $day['date'];
         $dateStr = $date->toDateString();
 
@@ -26,9 +24,9 @@
             'day_short' => $date->copy()->locale('id')->translatedFormat('D'),
             'day_full' => $date->copy()->locale('id')->translatedFormat('l, d F Y'),
             'day_num' => $date->format('d'),
-            'is_selected' => $dateStr === $selectedCarbon->toDateString(),
-            'is_today' => $dateStr === $todayStr,
-            'has_schedule' => $datesWithSchedules->contains($dateStr),
+            'is_selected' => $day['isSelected'],
+            'is_today' => $day['isToday'],
+            'has_schedule' => $day['hasSchedule'],
             'url' => $schedulesUrl.'?date='.$dateStr,
         ];
     });
@@ -248,7 +246,7 @@
                                     <div class="min-w-0 flex-grow-1">
                                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                             <h3 class="pulih-schedule-card-title mb-0">{{ $poliName }}</h3>
-                                            <x-status-chip :status="$status" />
+                                            <x-status-chip :status="$status" :overdue="$scheduleItem->isOverdue()" />
                                         </div>
 
                                         <div class="pulih-activity-meta pulih-font-readable">
