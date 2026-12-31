@@ -1,46 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo PULIH</title>
-<meta name="description" content="Coba aplikasi PULIH dan tonton video demonya.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
-<style>
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:3rem 1.25rem;font:500 1rem/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 80% 0,rgba(0,172,193,.55),transparent 55%),linear-gradient(135deg,#0A3A86,#0D47A1 55%,#1976D2)}
-header{text-align:center;max-width:24rem}
-.logo{display:flex;justify-content:center;margin:0 auto 1.25rem}
-h1{font-size:2.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
-header p{margin-top:.5rem;font-size:1.0625rem}
-main{display:grid;gap:1rem;width:100%;max-width:26rem}
-a{display:flex;align-items:center;gap:1rem;min-height:5.25rem;padding:1rem 1.25rem;border-radius:1.25rem;background:#fff;color:#10233F;text-decoration:none;box-shadow:0 12px 30px rgba(4,18,46,.3);transition:transform .15s}
-a:hover{transform:translateY(-2px)}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ikon{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:.9rem;color:#fff;background:linear-gradient(135deg,#0D47A1,#1976D2)}
-strong{display:block;font-size:1.125rem;font-weight:800}
-small{font-size:.9375rem;color:#46566B}
-footer{font-size:.9375rem}
-@media (prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo"><svg width="76" height="86" viewBox="0 0 320 360" fill="currentColor" role="img" aria-label="Logo PULIH"><path d="M160 10A60 65 0 1 1 160 140A60 65 0 1 1 160 10Z"/><path d="M10 266.5C10 222 34 196 78 182C98 175.5 108 168 113.5 157Q117 150 123.5 153.5C145 166 175 166 196.5 153.5Q203 150 206.5 157C212 168 222 175.5 242 182C286 196 310 222 310 266.5L208.6 266.5Q204.6 266.5 202.8 262.9L191.1 239.5Q189.3 235.9 187.8 239.6L168.5 286.6Q167 290.3 165.4 286.6L135.2 213.7Q133.6 210 131.8 213.5L107.2 262.9Q105.4 266.5 101.4 266.5Z"/><path d="M10 281.5L110.6 281.5Q114.6 281.5 116.4 277.9L130.6 249.6Q132.4 246 133.9 249.7L165.5 326Q167 329.7 168.6 326L189.2 275.8Q190.7 272.1 192.5 275.7L193.6 277.9Q195.4 281.5 199.4 281.5L310 281.5V322Q310 342 290 342H30Q10 342 10 322Z"/></svg></div>
-  <h1>PULIH</h1>
-  <p>Pengingat email, jadwal, dan riwayat kontrol pasien</p>
-</header>
-<main>
-  <a href="/puskesmas">
-    <span class="ikon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
-    <span><strong>Demo aplikasi</strong><small>Buka website PULIH</small></span>
-  </a>
-  <a href="https://youtu.be/KbHuDEhvGCY">
-    <span class="ikon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></span>
-    <span><strong>Demo video</strong><small>Tonton cara kerja PULIH</small></span>
-  </a>
-</main>
-<footer>Informatika, Universitas Islam Indonesia</footer>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Demo PULIH</title>
+        <meta
+            name="description"
+            content="Coba aplikasi PULIH dan tonton video demonya."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        />
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+            }
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                padding: 3rem 1.25rem;
+                font:
+                    500 1rem/1.55 "Plus Jakarta Sans",
+                    system-ui,
+                    sans-serif;
+                color: #fff;
+                background:
+                    radial-gradient(
+                        circle at 80% 0,
+                        rgba(0, 172, 193, 0.55),
+                        transparent 55%
+                    ),
+                    linear-gradient(135deg, #0a3a86, #0d47a1 55%, #1976d2);
+            }
+            header {
+                text-align: center;
+                max-width: 24rem;
+            }
+            .logo {
+                display: flex;
+                justify-content: center;
+                margin: 0 auto 1.25rem;
+            }
+            h1 {
+                font-size: 2.25rem;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+                line-height: 1.15;
+            }
+            header p {
+                margin-top: 0.5rem;
+                font-size: 1.0625rem;
+            }
+            main {
+                display: grid;
+                gap: 1rem;
+                width: 100%;
+                max-width: 26rem;
+            }
+            a {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                min-height: 5.25rem;
+                padding: 1rem 1.25rem;
+                border-radius: 1.25rem;
+                background: #fff;
+                color: #10233f;
+                text-decoration: none;
+                box-shadow: 0 12px 30px rgba(4, 18, 46, 0.3);
+                transition: transform 0.15s;
+            }
+            a:hover {
+                transform: translateY(-2px);
+            }
+            a:focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: 3px;
+            }
+            .ikon {
+                display: grid;
+                place-items: center;
+                flex: none;
+                width: 3rem;
+                height: 3rem;
+                border-radius: 0.9rem;
+                color: #fff;
+                background: linear-gradient(135deg, #0d47a1, #1976d2);
+            }
+            strong {
+                display: block;
+                font-size: 1.125rem;
+                font-weight: 800;
+            }
+            small {
+                font-size: 0.9375rem;
+                color: #46566b;
+            }
+            footer {
+                font-size: 0.9375rem;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                a {
+                    transition: none;
+                }
+                a:hover {
+                    transform: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="logo">
+                <svg
+                    width="76"
+                    height="86"
+                    viewBox="0 0 320 360"
+                    fill="currentColor"
+                    role="img"
+                    aria-label="Logo PULIH"
+                >
+                    <path d="M160 10A60 65 0 1 1 160 140A60 65 0 1 1 160 10Z" />
+                    <path
+                        d="M10 266.5C10 222 34 196 78 182C98 175.5 108 168 113.5 157Q117 150 123.5 153.5C145 166 175 166 196.5 153.5Q203 150 206.5 157C212 168 222 175.5 242 182C286 196 310 222 310 266.5L208.6 266.5Q204.6 266.5 202.8 262.9L191.1 239.5Q189.3 235.9 187.8 239.6L168.5 286.6Q167 290.3 165.4 286.6L135.2 213.7Q133.6 210 131.8 213.5L107.2 262.9Q105.4 266.5 101.4 266.5Z"
+                    />
+                    <path
+                        d="M10 281.5L110.6 281.5Q114.6 281.5 116.4 277.9L130.6 249.6Q132.4 246 133.9 249.7L165.5 326Q167 329.7 168.6 326L189.2 275.8Q190.7 272.1 192.5 275.7L193.6 277.9Q195.4 281.5 199.4 281.5L310 281.5V322Q310 342 290 342H30Q10 342 10 322Z"
+                    />
+                </svg>
+            </div>
+            <h1>PULIH</h1>
+            <p>Pengingat email, jadwal, dan riwayat kontrol pasien</p>
+        </header>
+        <main>
+            <a href="app.pulih.my.id">
+                <span class="ikon"
+                    ><svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="6" y="2" width="12" height="20" rx="3" />
+                        <path d="M11 18h2" /></svg
+                ></span>
+                <span
+                    ><strong>Demo aplikasi</strong
+                    ><small>Buka website PULIH</small></span
+                >
+            </a>
+            <a href="https://youtu.be/KbHuDEhvGCY">
+                <span class="ikon"
+                    ><svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"
+                        /></svg
+                ></span>
+                <span
+                    ><strong>Demo video</strong
+                    ><small>Tonton cara kerja PULIH</small></span
+                >
+            </a>
+        </main>
+        <footer>Informatika, Universitas Islam Indonesia</footer>
+    </body>
 </html>
