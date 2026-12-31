@@ -17,6 +17,11 @@
         && filled(old('nama_lengkap'))
         && filled(old('tanggal_lahir'));
 
+    // Gagal masuk tidak boleh menunjuk satu kolom, karena tanggal lahir berfungsi seperti kata sandi.
+    $isLoginFailure = $isSingleAuthFeedback || session('error');
+    $markName = $hasNameError && ! $isLoginFailure;
+    $markBirthDate = $hasBirthDateError && ! $isLoginFailure;
+
     $otherErrors = collect($errors->getMessages())
         ->except(['nama_lengkap', 'tanggal_lahir'])
         ->flatten()
@@ -76,7 +81,7 @@
                 @endif
 
                 @if (session('error') || $hasErrors)
-                    <div id="patientLoginAlert" class="pulih-alert pulih-alert--danger mb-4" role="alert">
+                    <div id="patientLoginAlert" class="pulih-alert pulih-alert--danger mb-4" role="alert" @if ($isLoginFailure) tabindex="-1" autofocus @endif>
                         <span class="pulih-icon-badge pulih-badge-danger pulih-icon-badge--sm" aria-hidden="true">
                             <i class="bi bi-exclamation-circle-fill"></i>
                         </span>
@@ -120,17 +125,17 @@
                                 id="nama_lengkap"
                                 name="nama_lengkap"
                                 type="text"
-                                class="form-control pulih-form-control pulih-form-control--with-icon {{ $hasNameError ? 'is-invalid' : '' }}"
+                                class="form-control pulih-form-control pulih-form-control--with-icon {{ $markName ? 'is-invalid' : '' }}"
                                 value="{{ old('nama_lengkap') }}"
                                 placeholder="Contoh: Siti Aminah"
                                 autocomplete="name"
-                                aria-invalid="{{ $hasNameError ? 'true' : 'false' }}"
-                                aria-describedby="namaLengkapHint{{ (! $isSingleAuthFeedback && $hasNameError) ? ' namaLengkapError' : ($isSingleAuthFeedback ? ' patientLoginAlert' : '') }}"
+                                aria-invalid="{{ $markName ? 'true' : 'false' }}"
+                                aria-describedby="namaLengkapHint{{ $markName ? ' namaLengkapError' : ($isLoginFailure ? ' patientLoginAlert' : '') }}"
                                 required
-                                autofocus
+                                @if (! session('error') && ! $hasErrors) autofocus @endif
                             >
                         </div>
-                        @if (! $isSingleAuthFeedback && $hasNameError)
+                        @if ($markName)
                             <div id="namaLengkapError" class="pulih-field-error mt-2" role="alert">
                                 <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>{{ $errors->first('nama_lengkap') }}
                             </div>
@@ -154,15 +159,15 @@
                                 name="tanggal_lahir"
                                 type="date"
                                 max="{{ now()->toDateString() }}"
-                                class="form-control pulih-form-control pulih-form-control--with-icon pulih-font-readable {{ ($hasBirthDateError || $isSingleAuthFeedback) ? 'is-invalid' : '' }}"
+                                class="form-control pulih-form-control pulih-form-control--with-icon pulih-font-readable {{ $markBirthDate ? 'is-invalid' : '' }}"
                                 value="{{ old('tanggal_lahir') }}"
                                 autocomplete="bday"
-                                aria-invalid="{{ ($hasBirthDateError || $isSingleAuthFeedback) ? 'true' : 'false' }}"
-                                aria-describedby="tanggalLahirHint{{ $hasBirthDateError ? ' tanggalLahirError' : ($isSingleAuthFeedback ? ' patientLoginAlert' : '') }}"
+                                aria-invalid="{{ $markBirthDate ? 'true' : 'false' }}"
+                                aria-describedby="tanggalLahirHint{{ $markBirthDate ? ' tanggalLahirError' : ($isLoginFailure ? ' patientLoginAlert' : '') }}"
                                 required
                             >
                         </div>
-                        @if ($hasBirthDateError)
+                        @if ($markBirthDate)
                             <div id="tanggalLahirError" class="pulih-field-error mt-2" role="alert">
                                 <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>{{ $errors->first('tanggal_lahir') }}
                             </div>
