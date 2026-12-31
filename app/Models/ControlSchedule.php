@@ -60,6 +60,25 @@ class ControlSchedule extends Model
         );
     }
 
+    /** Hanya jadwal terjadwal yang waktunya belum lewat yang boleh diajukan ganti atau batal oleh pasien. */
+    public function canBeChangedByPatient(): bool
+    {
+        return $this->status === self::STATUS_SCHEDULED
+            && Carbon::parse($this->tanggal_kontrol->toDateString().' '.$this->waktu_kontrol)->isFuture();
+    }
+
+    /** Pasien sudah punya jadwal terjadwal lain pada tanggal dan jam itu. */
+    public static function hasClash(int $patientId, string $date, string $time, ?int $ignoreId = null): bool
+    {
+        return self::query()
+            ->where('id_pasien', $patientId)
+            ->where('status', self::STATUS_SCHEDULED)
+            ->whereDate('tanggal_kontrol', $date)
+            ->where('waktu_kontrol', "{$time}:00")
+            ->when($ignoreId, fn (Builder $query) => $query->whereKeyNot($ignoreId))
+            ->exists();
+    }
+
     /**
      * Jadwal yang masih akan datang, termasuk hari ini, diurutkan dari yang terdekat.
      *
@@ -114,6 +133,12 @@ class ControlSchedule extends Model
     public function admin(): BelongsTo
     {
         return $this->belongsTo(Admin::class, 'id_admin');
+    }
+
+    /** @return HasMany<ScheduleChangeRequest, $this> */
+    public function changeRequests(): HasMany
+    {
+        return $this->hasMany(ScheduleChangeRequest::class, 'id_jadwal');
     }
 
     /** @return HasMany<EmailReminder, $this> */

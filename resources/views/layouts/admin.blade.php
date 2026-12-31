@@ -44,6 +44,9 @@
 
     $todayFormatted = Carbon::now()->locale('id')->translatedFormat('l, d F Y');
 
+    // Permintaan ganti/batal jadwal dari pasien yang belum diputuskan.
+    $pendingRequests = \App\Models\ScheduleChangeRequest::query()->pending()->count();
+
     $navItems = [
         [
             'label' => 'Dashboard',
@@ -59,6 +62,7 @@
         ],
         [
             'label' => 'Jadwal Kontrol',
+            'badge' => $pendingRequests,
             'url' => $schedulesUrl,
             'icon' => 'bi-calendar',
             'active' => $isSchedulesActive,
@@ -207,6 +211,9 @@
                             <i class="bi {{ $item['icon'] }}" aria-hidden="true"></i>
                         </span>
                         <span>{{ $item['label'] }}</span>
+                        @if (! empty($item['badge']))
+                            <span class="badge rounded-pill text-bg-danger ms-auto" aria-label="{{ $item['badge'] }} permintaan menunggu">{{ $item['badge'] }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -247,6 +254,9 @@
                             <i class="bi {{ $item['icon'] }}"></i>
                         </span>
                         <span>{{ $item['label'] }}</span>
+                        @if (! empty($item['badge']))
+                            <span class="badge rounded-pill text-bg-danger ms-auto" aria-label="{{ $item['badge'] }} permintaan menunggu">{{ $item['badge'] }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>

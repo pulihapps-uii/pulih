@@ -262,15 +262,41 @@ CREATE TABLE `failed_jobs` (
 
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `schedule_change_requests` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `id_jadwal` bigint(20) unsigned NOT NULL,
+  `jenis` enum('reschedule','cancel') NOT NULL,
+  `tanggal_lama` date NOT NULL,
+  `waktu_lama` time NOT NULL,
+  `tanggal_baru` date DEFAULT NULL,
+  `waktu_baru` time DEFAULT NULL,
+  `alasan` varchar(500) NOT NULL,
+  `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  `catatan_admin` varchar(500) DEFAULT NULL,
+  `id_admin` bigint(20) unsigned DEFAULT NULL,
+  `diputuskan_pada` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `schedule_change_requests_id_jadwal_foreign` (`id_jadwal`),
+  KEY `schedule_change_requests_id_admin_foreign` (`id_admin`),
+  KEY `schedule_change_requests_status_created_at_index` (`status`,`created_at`),
+  CONSTRAINT `schedule_change_requests_id_admin_foreign` FOREIGN KEY (`id_admin`) REFERENCES `admins` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `schedule_change_requests_id_jadwal_foreign` FOREIGN KEY (`id_jadwal`) REFERENCES `control_schedules` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `migrations` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_12_16_000001_create_admins_table',1),(5,'2026_12_16_000002_create_patients_table',1),(6,'2026_12_16_000003_create_patient_accounts_table',1),(7,'2026_12_16_000004_create_control_schedules_table',1),(8,'2026_12_16_000005_create_email_reminders_table',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_12_16_000001_create_admins_table',1),(5,'2026_12_16_000002_create_patients_table',1),(6,'2026_12_16_000003_create_patient_accounts_table',1),(7,'2026_12_16_000004_create_control_schedules_table',1),(8,'2026_12_16_000005_create_email_reminders_table',1),(9,'2026_12_31_000001_create_schedule_change_requests_table',1);
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;

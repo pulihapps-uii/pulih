@@ -53,13 +53,9 @@ class StoreScheduleRequest extends FormRequest
             // Hanya ada saat mengubah jadwal; pasiennya diambil dari jadwal itu.
             $schedule = $this->route('schedule');
 
-            $bentrok = ControlSchedule::query()
-                ->where('id_pasien', $schedule?->id_pasien ?? $this->integer('id_pasien'))
-                ->where('status', ControlSchedule::STATUS_SCHEDULED)
-                ->whereDate('tanggal_kontrol', $tanggal)
-                ->where('waktu_kontrol', "{$jam}:00")
-                ->when($schedule, fn ($query) => $query->whereKeyNot($schedule->id))
-                ->exists();
+            $bentrok = ControlSchedule::hasClash(
+                (int) ($schedule?->id_pasien ?? $this->integer('id_pasien')), $tanggal, $jam, $schedule?->id,
+            );
 
             if ($bentrok) {
                 $validator->errors()->add('waktu_kontrol', 'Pasien ini sudah punya jadwal pada tanggal dan jam tersebut.');

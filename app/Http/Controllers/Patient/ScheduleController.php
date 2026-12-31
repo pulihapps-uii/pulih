@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Patient;
 
 use App\Http\Controllers\Concerns\RendersPage;
 use App\Models\ControlSchedule;
+use App\Models\ScheduleChangeRequest;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -84,7 +85,12 @@ class ScheduleController
             ->latest('id')
             ->get();
 
-        return $this->page('patient.schedules.show', compact('patient', 'schedule', 'reminders'));
+        // Hanya permintaan terakhir yang ditampilkan.
+        $changeRequest = $schedule->changeRequests()->latest()->latest('id')->first();
+        $canRequestChange = $schedule->canBeChangedByPatient()
+            && $changeRequest?->status !== ScheduleChangeRequest::STATUS_PENDING;
+
+        return $this->page('patient.schedules.show', compact('patient', 'schedule', 'reminders', 'changeRequest', 'canRequestChange'));
     }
 
     /** Tanggal `Y-m-d` yang sah, atau null bila kosong atau ngawur. */

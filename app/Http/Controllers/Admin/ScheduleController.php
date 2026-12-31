@@ -10,6 +10,8 @@ use App\Http\Requests\Admin\StoreScheduleRequest;
 use App\Http\Requests\Admin\UpdateScheduleRequest;
 use App\Models\ControlSchedule;
 use App\Models\Patient;
+use App\Models\ScheduleChangeRequest;
+use App\Services\ScheduleChangeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -39,7 +41,10 @@ class ScheduleController
         // Untuk pilihan pasien di form tambah jadwal.
         $patients = Patient::query()->orderBy('nama_lengkap')->get(['id', 'nama_lengkap', 'nik']);
 
-        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status', 'search'));
+        // Permintaan pasien yang menunggu keputusan, yang paling lama dulu.
+        $changeRequests = ScheduleChangeRequest::query()->pending()->with('schedule.patient')->oldest()->oldest('id')->get();
+
+        return $this->page('admin.schedules.index', compact('schedules', 'patients', 'status', 'search', 'changeRequests'));
     }
 
     /** Data ringkas untuk `?search=`. Kolom ditulis satu per satu agar data pasien lain tidak ikut terkirim. */
@@ -101,13 +106,14 @@ class ScheduleController
             ->with('success', 'Jadwal diperbarui. Kirim reminder baru bila tanggal atau jamnya berubah.');
     }
 
-    public function cancel(ControlSchedule $schedule): RedirectResponse
+    public function cancel(Request $request, ControlSchedule $schedule, ScheduleChangeService $changes): RedirectResponse
     {
         if ($schedule->status !== ControlSchedule::STATUS_SCHEDULED) {
             return $this->rejected('dibatalkan');
         }
 
         $schedule->update(['status' => ControlSchedule::STATUS_CANCELLED]);
+        $changes->closePending($schedule, $request->user('admin'), 'Jadwal sudah dibatalkan oleh petugas.');
 
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal dibatalkan.');
     }
@@ -119,7 +125,7 @@ class ScheduleController
     }
 
     /** Tandai selesai, sehingga jadwal pindah ke Riwayat Kontrol pasien. Catatan boleh diperbarui. */
-    public function complete(Request $request, ControlSchedule $schedule): RedirectResponse
+    public function complete(Request $request, ControlSchedule $schedule, ScheduleChangeService $changes): RedirectResponse
     {
         $data = $request->validate(
             ['catatan' => ['nullable', 'string', 'max:2000']],
@@ -141,6 +147,7 @@ class ScheduleController
             // Catatan kosong tidak menghapus catatan lama.
             'catatan' => $data['catatan'] ?? $schedule->catatan,
         ]);
+        $changes->closePending($schedule, $request->user('admin'), 'Jadwal sudah selesai.');
 
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal ditandai selesai.');
     }

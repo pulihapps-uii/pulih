@@ -35,4 +35,15 @@ class DatabaseSqlTest extends TestCase
         $this->assertEqualsCanonicalizing(Schema::getColumnListing($table), $columns[1]);
         $this->assertStringContainsString("INSERT INTO `{$table}`", $sql);
     }
+
+    /** Tabel ini mulai kosong, jadi hanya kolomnya yang diperiksa. */
+    public function test_tabel_permintaan_jadwal_ada_di_sql(): void
+    {
+        $sql = file_get_contents(database_path('pulih_v2.sql'));
+
+        $this->assertSame(1, preg_match('/CREATE TABLE `schedule_change_requests` \((.*?)\n\) ENGINE/s', $sql, $definition));
+        preg_match_all('/^\s*`(\w+)`/m', $definition[1], $columns);
+
+        $this->assertEqualsCanonicalizing(Schema::getColumnListing('schedule_change_requests'), $columns[1]);
+    }
 }

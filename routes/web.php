@@ -5,11 +5,13 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PatientController as AdminPatientController;
 use App\Http\Controllers\Admin\ReminderController as AdminReminderController;
+use App\Http\Controllers\Admin\ScheduleChangeController as AdminScheduleChangeController;
 use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\PatientAuthController;
 use App\Http\Controllers\Patient\DashboardController as PatientDashboardController;
 use App\Http\Controllers\Patient\HistoryController as PatientHistoryController;
+use App\Http\Controllers\Patient\ScheduleChangeController as PatientScheduleChangeController;
 use App\Http\Controllers\Patient\ScheduleController as PatientScheduleController;
 use App\Http\Controllers\PublicController;
 use App\Http\Middleware\EnsureAdmin;
@@ -59,6 +61,13 @@ Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(fu
         ->whereNumber('schedule')
         ->name('schedules.complete');
 
+    Route::patch('requests/{changeRequest}/approve', [AdminScheduleChangeController::class, 'approve'])
+        ->whereNumber('changeRequest')
+        ->name('requests.approve');
+    Route::patch('requests/{changeRequest}/reject', [AdminScheduleChangeController::class, 'reject'])
+        ->whereNumber('changeRequest')
+        ->name('requests.reject');
+
     Route::get('reminders', [AdminReminderController::class, 'index'])->name('reminders.index');
     Route::post('reminders', [AdminReminderController::class, 'send'])->name('reminders.send');
     Route::post('reminders/{reminder}/resend', [AdminReminderController::class, 'resend'])
@@ -75,7 +84,8 @@ Route::name('public.')->controller(PublicController::class)->group(function () {
     Route::get('kontak', 'contact')->name('contact');
 });
 
-// Portal pasien hanya baca (BR-05): tidak ada route POST/PATCH di sini.
+// Portal pasien (BR-05): hanya data miliknya. Jadwal tidak bisa diubah langsung; pasien hanya
+// mengirim permintaan ganti atau batal yang berlaku setelah disetujui admin.
 Route::middleware(EnsurePatient::class)->name('patient.')->group(function () {
     Route::get('/', PatientDashboardController::class)->name('dashboard');
     Route::get('jadwal', [PatientScheduleController::class, 'index'])->name('schedules.index');
@@ -83,4 +93,7 @@ Route::middleware(EnsurePatient::class)->name('patient.')->group(function () {
     Route::get('kontrol/{schedule}', [PatientScheduleController::class, 'show'])
         ->whereNumber('schedule')
         ->name('schedules.show');
+    Route::post('kontrol/{schedule}/permintaan', [PatientScheduleChangeController::class, 'store'])
+        ->whereNumber('schedule')
+        ->name('schedules.request');
 });
