@@ -348,7 +348,6 @@ Daftar ini juga menjadi **kontrak dengan tim frontend**: nama view dan nama vari
 | `activeScheduleCount` | Jumlah jadwal berstatus `scheduled` |
 | `reminderCounts` | Jumlah email per status: `queued`, `sent`, `failed` |
 | `upcomingSchedules` | 5 jadwal terdekat |
-| `recentReminders` | 5 email terakhir |
 
 **`Admin/PatientController`**
 
@@ -649,15 +648,10 @@ Kodenya secara umum rapi dan ber-test. Yang masih bisa dirapikan:
 
 | Yang bisa dirapikan | Di mana | Kenapa |
 |---|---|---|
-| Test gagal karena domain | `tests/TestCase.php` | Samakan domain dengan email contoh di test (bab 13) |
 | Cadangan "view belum dibuat" | `RendersPage.php`, `ShowsLoginPage.php` | Blade dari frontend sudah ada. Controller bisa langsung `return view(...)` |
-| Model `User` dan `welcome.blade.php` | `app/Models/User.php`, `resources/views/` | Bawaan Laravel, tidak dipakai |
 | Rumus pencarian `like` ditulis dua kali | `PatientController.php`, `ControlSchedule.php` | Bisa dijadikan satu |
 | Daftar email admin dibersihkan dua kali | `config/pulih.php`, `HealthcareEmailPolicy.php` | Cukup sekali |
 | Pesan error form diulang | 4 file di `app/Http/Requests/` | Bisa dipindah ke satu file bahasa (`lang/id/validation.php`) |
-
-Branch `docker-setup` punya satu tambahan yang belum ada di `backend`: `bootstrap/app.php` menangkap
-error "database mati" dan menampilkan "Data sedang tidak tersedia" di halaman login.
 
 ---
 
