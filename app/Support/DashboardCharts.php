@@ -33,21 +33,27 @@ class DashboardCharts
                 ->whereDate('tanggal_kontrol', '>=', today()->addWeek()->startOfWeek(Carbon::MONDAY))
                 ->whereDate('tanggal_kontrol', '<=', today()->addWeek()->endOfWeek(Carbon::SUNDAY))
                 ->count(),
-            'completedThisMonth' => end($visits['months'])['completed'],
+            'completedThisMonth' => end($visits['year'])['completed'],
         ];
     }
 
     /**
-     * Kontrol selesai dan dibatalkan sampai hari ini: per hari, per minggu, per bulan (6), dan setahun (12 bulan).
+     * Kontrol selesai dan dibatalkan sampai hari ini: hari ini, 7 hari, 4 minggu, 12 bulan, dan semua data.
+     * `all` per bulan bila datanya paling lama setahun, selebihnya per tahun.
      *
      * @return array<string, list<array{label: string, title: string, completed: int, cancelled: int}>>
      */
     private function visits(): array
     {
         $today = today();
-        $firstMonth = $today->copy()->startOfMonth()->subMonths(11);
+        $thisMonth = $today->copy()->startOfMonth();
+        $statuses = [ControlSchedule::STATUS_COMPLETED, ControlSchedule::STATUS_CANCELLED];
 
-        $rows = $this->countPerDay([ControlSchedule::STATUS_COMPLETED, ControlSchedule::STATUS_CANCELLED], $firstMonth, $today);
+        $oldest = ControlSchedule::query()->whereIn('status', $statuses)->whereDate('tanggal_kontrol', '<=', $today)->min('tanggal_kontrol');
+        $firstMonth = $oldest ? Carbon::parse($oldest)->startOfMonth() : $thisMonth->copy();
+        $yearStart = $thisMonth->copy()->subMonths(11);
+
+        $rows = $this->countPerDay($statuses, $firstMonth->min($yearStart), $today);
 
         $bucket = fn (string $label, string $title, Carbon $from, Carbon $to): array => [
             'label' => $label,
@@ -70,14 +76,27 @@ class DashboardCharts
             $weeks[] = $bucket($label, $label, $from, $to);
         }
 
-        $year = [];
-        for ($i = 11; $i >= 0; $i--) {
-            $from = $today->copy()->startOfMonth()->subMonths($i)->locale('id');
-            $year[] = $bucket($from->translatedFormat('M'), $from->translatedFormat('F Y'), $from, $from->copy()->endOfMonth());
-        }
-        $months = array_slice($year, -6);
+        $perMonth = function (Carbon $start) use ($bucket, $thisMonth): array {
+            $buckets = [];
+            for ($from = $start->copy()->locale('id'); $from->lte($thisMonth); $from = $from->copy()->addMonth()) {
+                $buckets[] = $bucket($from->translatedFormat('M'), $from->translatedFormat('F Y'), $from, $from->copy()->endOfMonth());
+            }
 
-        return compact('days', 'weeks', 'months', 'year');
+            return $buckets;
+        };
+        $year = $perMonth($yearStart);
+
+        if ($firstMonth->gte($yearStart)) {
+            $all = $perMonth($firstMonth);
+        } else {
+            $all = [];
+            for ($y = $firstMonth->year; $y <= $today->year; $y++) {
+                $from = Carbon::create($y);
+                $all[] = $bucket((string) $y, "Tahun {$y}", $from, $from->copy()->endOfYear());
+            }
+        }
+
+        return ['day' => [$days[6]], 'week' => $days, 'month' => $weeks, 'year' => $year, 'all' => $all];
     }
 
     /**
