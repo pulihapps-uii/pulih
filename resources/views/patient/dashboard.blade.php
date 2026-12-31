@@ -191,9 +191,6 @@
         $nextRelative = $next ? $relativeDayLabel($next->tanggal_kontrol ?? null) : null;
         // Saat mencari, tampilkan semua yang cocok. Selain itu cukup 3 riwayat terbaru.
         $historyRows = $searchQuery === '' ? $historyCollection->take(3) : $historyCollection;
-        $iconFor = static fn ($poli) => Str::contains(Str::lower((string) $poli), ['tensi', 'jantung'])
-            ? ['bi-heart-pulse', 'pulih-tile--aksen']
-            : ['bi-hospital', ''];
     @endphp
 
     <section class="row align-items-center g-3 mb-4" aria-labelledby="patientGreetingHeading">
@@ -208,17 +205,8 @@
             </p>
         </div>
         <div class="col-12 col-lg-5">
-            <form method="GET" action="{{ $dashboardUrl }}" role="search">
-                <div class="pulih-search-box">
-                    <span class="pulih-search-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
-                    <input type="search" name="search" value="{{ $searchQuery }}" class="form-control pulih-search-input"
-                        placeholder="Cari jadwal atau riwayat" aria-label="Cari jadwal atau riwayat kontrol">
-                    @if ($searchQuery !== '')
-                        <a href="{{ $dashboardUrl }}" class="pulih-search-clear" aria-label="Hapus pencarian"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
-                    @endif
-                    <button type="submit" class="btn-pulih-primary pulih-search-submit">Cari</button>
-                </div>
-            </form>
+            <x-search-box :action="$dashboardUrl" :value="$searchQuery" :reset-url="$dashboardUrl"
+                placeholder="Cari jadwal atau riwayat" label="Cari jadwal atau riwayat kontrol" />
         </div>
     </section>
 
@@ -244,7 +232,7 @@
             @if ($after)
                 <a href="{{ $detailUrl($after) }}" class="pulih-card pulih-side-card">
                     <div class="d-flex gap-3">
-                        <span class="pulih-tile {{ $iconFor($after->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($after->poli_layanan)[0] }}"></i></span>
+                        <x-poli-icon :poli="$after->poli_layanan" />
                         <div>
                             <div class="small pulih-text-secondary">Jadwal setelahnya</div>
                             <div class="fw-bold">{{ $after->poli_layanan }}</div>
@@ -276,12 +264,12 @@
         <section class="d-flex flex-column gap-3 mb-4" aria-label="Jadwal mendatang lainnya">
             @foreach ($upcomingCollection->skip(2) as $item)
                 <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
-                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
+                    <x-poli-icon :poli="$item->poli_layanan" />
                     <span class="flex-grow-1 min-w-0">
                         <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
                         <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
                     </span>
-                    <span class="pulih-status-chip pulih-badge-indigo">Terjadwal</span>
+                    <x-status-chip :status="$item->status" />
                 </a>
             @endforeach
         </section>
@@ -296,20 +284,21 @@
         <div class="d-flex flex-column gap-3">
             @forelse ($historyRows as $item)
                 <a href="{{ $detailUrl($item) }}" class="pulih-history-row">
-                    <span class="pulih-tile {{ $iconFor($item->poli_layanan)[1] }}" aria-hidden="true"><i class="bi {{ $iconFor($item->poli_layanan)[0] }}"></i></span>
+                    <x-poli-icon :poli="$item->poli_layanan" />
                     <span class="flex-grow-1 min-w-0">
                         <span class="d-block fw-bold">{{ $item->poli_layanan }}</span>
                         <span class="d-block small pulih-text-secondary">{{ $formatDate($item->tanggal_kontrol, 'l, j F Y') }}</span>
                     </span>
-                    @if (! empty($item->catatan))
-                        <span class="d-none d-lg-block small pulih-text-secondary text-truncate col-5">{{ $item->catatan }}</span>
+                    @php $keterangan = $item->status === 'cancelled' ? 'Hubungi petugas administrasi untuk jadwal pengganti.' : $item->catatan; @endphp
+                    @if (! empty($keterangan))
+                        <span class="d-none d-lg-block small pulih-text-secondary text-truncate col-5">{{ $keterangan }}</span>
                     @endif
-                    <span class="pulih-status-chip pulih-badge-indigo">Selesai</span>
+                    <x-status-chip :status="$item->status" />
                     <i class="bi bi-chevron-right pulih-text-secondary" aria-hidden="true"></i>
                 </a>
             @empty
                 <div class="pulih-card p-4 text-center pulih-text-secondary">
-                    {{ $searchQuery !== '' ? 'Tidak ada riwayat yang cocok dengan "'.$searchQuery.'".' : 'Riwayat kontrol yang sudah selesai akan muncul di sini.' }}
+                    {{ $searchQuery !== '' ? 'Tidak ada riwayat yang cocok dengan "'.$searchQuery.'".' : 'Riwayat kontrol yang sudah selesai atau dibatalkan akan muncul di sini.' }}
                 </div>
             @endforelse
         </div>

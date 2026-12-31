@@ -460,28 +460,7 @@ p, li, label, input, select, textarea, button {
 }
 
 /* Tombol Keluar (>= 44px) */
-.pulih-logout-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: var(--pulih-touch-min);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--pulih-badge-danger-border);
-    border-radius: var(--pulih-radius-pill);
-    background-color: var(--pulih-badge-danger-bg);
-    color: var(--pulih-badge-danger-fg);
-    font-size: 0.95rem;
-    font-weight: 700;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
 
-.pulih-logout-btn:hover,
-.pulih-logout-btn:focus-visible {
-    background-color: var(--pulih-badge-danger-border);
-    border-color: var(--pulih-badge-danger-primary);
-    color: var(--pulih-badge-danger-fg);
-}
 
 /* ==========================================================================
    Bootstrap 5 Offcanvas Drawer Mobile (< 992px)
@@ -2246,41 +2225,9 @@ a.pulih-card-list:hover,
     }
 }
 
-.pulih-admin-sidebar {
-    width: 274px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    flex-direction: column;
-    padding: 1.35rem 1.15rem;
-    background-color: var(--pulih-surface-card);
-    border-right: 1px solid var(--pulih-border-subtle);
-    box-shadow: 2px 0 14px rgba(16, 35, 63, 0.04);
-    z-index: 1025;
-}
 
-.pulih-admin-sidebar-brand {
-    padding: 0.15rem 0.35rem 1.15rem;
-    margin-bottom: 1.1rem;
-    border-bottom: 1px solid var(--pulih-border-subtle);
-}
 
-.pulih-admin-sidebar-section-label {
-    padding: 0 0.75rem;
-    margin-bottom: 0.55rem;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.07em;
-    color: var(--pulih-text-muted);
-}
 
-.pulih-admin-sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
 
 .pulih-admin-nav-item {
     display: flex;
@@ -2330,14 +2277,6 @@ a.pulih-card-list:hover,
     color: #FFFFFF;
 }
 
-.pulih-admin-sidebar-footer {
-    margin-top: auto;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--pulih-border-subtle);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
 
 .pulih-admin-profile-box {
     display: flex;
@@ -2384,17 +2323,6 @@ a.pulih-card-list:hover,
     min-height: 100vh;
 }
 
-.pulih-admin-desktop-header {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-    min-height: 68px;
-    align-items: center;
-    background-color: var(--pulih-surface-header);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--pulih-border-subtle);
-}
 
 .pulih-admin-content-container {
     width: 100%;
@@ -3550,7 +3478,6 @@ a.pulih-card-list:hover,
     box-shadow: none;
     font-weight: 700;
 }
-.pulih-admin-sidebar { width: 264px; border-right: 0; background: #FFFFFF; }
 .pulih-admin-nav-item { border-radius: 12px; }
 .pulih-admin-nav-item.is-active,
 .pulih-admin-nav-item.is-active:hover {
@@ -3629,7 +3556,6 @@ a.pulih-card-list:hover,
 .btn-pulih-danger:hover { background: #FEECEB; }
 
 /* Tanggal hari ini tidak perlu bar terpisah di panel admin */
-.pulih-admin-desktop-header { display: none !important; }
 .pulih-filter-pill { text-decoration: none; }
 
 .pulih-admin-nav-item.is-active i,
@@ -3659,13 +3585,8 @@ a.pulih-card-list:hover,
 .pulih-login-form .pulih-sim-quick-chip { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
 
 /* Sidebar admin mengikuti Figma */
-.pulih-admin-sidebar-brand { border: 0; }
-.pulih-side-brand { display: block; padding: .5rem .5rem 1rem; text-decoration: none; }
-.pulih-side-brand b { display: block; font-size: 1.625rem; font-weight: 800; color: var(--pulih-primary); line-height: 1.2; }
-.pulih-side-brand span { font-size: .9375rem; color: var(--pulih-text-muted); }
 .pulih-admin-nav-item .pulih-admin-nav-icon { background: transparent; width: 24px; min-width: 24px; }
 .pulih-admin-nav-item { font-weight: 500; }
-.pulih-admin-sidebar-footer { border: 0; }
 .pulih-admin-profile-box { border: 0; background: var(--pulih-surface-list); }
 .pulih-side-logout { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 44px; padding: 0 1rem; border: 0; background: transparent; color: var(--pulih-text-primary); font-weight: 500; }
 .pulih-side-logout:hover { color: #B42318; }
@@ -3776,3 +3697,81 @@ a.pulih-card-list:hover,
 .pulih-donut-legend .is-failed { background: #D64535; }
 
 @media (prefers-reduced-motion: reduce) { .pulih-visit-bar { transition: none; } }
+
+/* Logo tanpa kotak */
+.pulih-brand-mark, .pulih-logo-putih { display: inline-flex; width: auto; height: auto; background: none; box-shadow: none; border-radius: 0; flex-shrink: 0; }
+.pulih-brand-mark { color: #1976D2; }
+.pulih-logo-putih { color: #FFFFFF; }
+.pulih-brand-mark :is(svg, img), .pulih-logo-putih svg { display: block; width: auto; height: 36px; }
+
+/* Di HP, tombol "Lihat Detail" berada di bawah isi kartu, sama seperti di riwayat */
+@media (max-width: 575.98px) { .pulih-schedule-float-card { flex-direction: column; align-items: stretch; } }
+
+/* Tombol Cari berbentuk pil mengikuti kotaknya */
+.btn-pulih-primary.pulih-search-submit { border-radius: var(--pulih-radius-pill); }
+
+/* Navbar bersama admin dan pasien */
+:root { --pulih-topbar-height: 68px; }
+@media (min-width: 992px) { :root { --pulih-topbar-height: 78px; } }
+.pulih-topbar-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: var(--pulih-topbar-height); }
+@media (max-width: 991.98px) { .pulih-topbar-row .pulih-brand { margin-right: auto; } }
+.pulih-topbar .pulih-nav-link { white-space: nowrap; }
+
+/* Garis tiga menjadi silang */
+.pulih-hamburger-btn { border: 0; background: none; box-shadow: none; }
+.pulih-hamburger-icon { position: relative; width: 24px; height: 18px; }
+.pulih-hamburger-icon i { position: absolute; left: 0; width: 100%; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .15s ease; }
+.pulih-hamburger-icon i:nth-child(1) { top: 0; }
+.pulih-hamburger-icon i:nth-child(2) { top: 8px; }
+.pulih-hamburger-icon i:nth-child(3) { top: 16px; }
+[aria-expanded="true"] .pulih-hamburger-icon i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+[aria-expanded="true"] .pulih-hamburger-icon i:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] .pulih-hamburger-icon i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Menu HP turun dari bawah navbar, navbar tetap di atasnya */
+:is(.pulih-topbar, .pk-header):has(.pulih-hamburger-btn[aria-expanded="true"]) { z-index: 1050; }
+.pulih-offcanvas.offcanvas-top { top: var(--pulih-menu-top, 68px); width: 100% !important; height: calc(100dvh - var(--pulih-menu-top, 68px)); max-height: none; border: 0; box-shadow: none; }
+.pulih-offcanvas .offcanvas-body { padding: 1rem; }
+@media (prefers-reduced-motion: reduce) { .pulih-hamburger-icon i { transition: none; } }
+
+/* Menu aktif sama di navbar, menu HP, dan website publik */
+.pulih-drawer-link.is-active, .pulih-drawer-link.is-active:hover,
+.pk-nav-link.is-active, .pk-nav-link.is-active:hover { background: var(--pulih-badge-indigo-bg); color: var(--pulih-primary); box-shadow: none; font-weight: 700; }
+.pulih-drawer-link.is-active .pulih-drawer-link-icon { background: #FFFFFF; color: var(--pulih-primary); }
+.pk-nav { background: transparent; border: 0; box-shadow: none; }
+
+/* Tidak ada geser ke samping di layar 320px */
+@media (max-width: 359.98px) { .pulih-calendar-head { flex-wrap: wrap; } }
+@media (max-width: 575.98px) {
+    .pulih-visit-plot { overflow-x: clip; }
+    .pulih-visit-tip { width: max-content; max-width: 7.5rem; padding: .5rem .625rem; white-space: normal; }
+}
+
+/* Tombol aksi tabel admin tidak terpotong di layar 992px */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .pulih-admin-table thead th, .pulih-admin-table tbody td { padding-left: .625rem; padding-right: .625rem; }
+    .pulih-admin-table td .d-flex { flex-wrap: wrap; }
+}
+
+/* Grafik 1 tahun: 12 batang harus muat di layar HP */
+.pulih-visit-plot.is-year .pulih-visit-bar { width: min(24px, 70%); }
+@media (max-width: 575.98px) {
+    .pulih-visit-plot.is-year .pulih-visit-label { font-size: .6875rem; }
+    .pulih-visit-plot.is-year .pulih-visit-value { font-size: .75rem; }
+    /* Empat pilihan periode dibagi rata selebar kartu */
+    .pulih-segment { display: flex; width: 100%; }
+    .pulih-segment button { flex: 1 1 0; padding: 0 .25rem; white-space: nowrap; }
+}
+@media (max-width: 359.98px) {
+    .pulih-segment button { font-size: .8125rem; }
+    .pulih-visit-plot.is-year .pulih-visit-label { font-size: .5625rem; }
+}
+
+/* Kepadatan 12 minggu: 4 baris terlihat, baris ke-5 mengintip sebagai tanda bisa digulir */
+.pulih-density-heads { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0 -3px; padding: 0 3px 3px; text-align: center; overflow: hidden; scrollbar-gutter: stable; }
+/* Ruang 3px di tepi supaya garis fokus sel tidak terpotong */
+.pulih-density-scroll { max-height: 221px; margin: 0 -3px; padding: 3px; overflow-y: auto; scroll-padding-block: 3px; scrollbar-gutter: stable; }
+.pulih-density-scroll:focus-visible { outline: 2px solid var(--pulih-primary); border-radius: 12px; }
+.pulih-density-past, .pulih-density button { flex-direction: column; line-height: 1.15; }
+.pulih-density small { font-size: .6875rem; font-weight: 700; }
+@media (min-width: 1100px) and (max-width: 1299.98px) { .pulih-dash-details .pulih-density-heads { gap: 4px; } }

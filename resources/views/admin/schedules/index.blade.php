@@ -6,11 +6,6 @@
     $search = trim((string) ($search ?? ''));
     $preselected = (string) (old('_form') === 'new' ? old('id_pasien') : request()->query('id_pasien', ''));
     $tabs = ['' => 'Semua', 'scheduled' => 'Terjadwal', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
-    $chips = [
-        'scheduled' => ['Terjadwal', 'pulih-badge-indigo'],
-        'completed' => ['Selesai', 'pulih-badge-success'],
-        'cancelled' => ['Dibatalkan', 'pulih-badge-danger'],
-    ];
 @endphp
 
 @section('content')
@@ -100,11 +95,10 @@
                     class="pulih-filter-pill {{ (string) $status === (string) $key ? 'is-active' : '' }}">{{ $label }}</a>
             @endforeach
         </nav>
-        <form method="GET" action="{{ route('admin.schedules.index') }}" role="search" class="d-flex gap-2">
+        <x-search-box :action="route('admin.schedules.index')" :value="$search" :reset-url="route('admin.schedules.index', array_filter(['status' => $status]))"
+            placeholder="Cari nama atau poli" label="Cari jadwal" class="flex-grow-1" style="max-width: 400px">
             @if ($status) <input type="hidden" name="status" value="{{ $status }}"> @endif
-            <input type="search" name="search" value="{{ $search }}" class="form-control pulih-form-control" placeholder="Cari nama atau poli" aria-label="Cari jadwal">
-            <button type="submit" class="btn-pulih-soft">Cari</button>
-        </form>
+        </x-search-box>
     </div>
 
     <div class="pulih-card overflow-hidden">
@@ -118,7 +112,6 @@
                     </thead>
                     <tbody>
                         @foreach ($schedules as $schedule)
-                            @php [$label, $chip] = $chips[$schedule->status] ?? [$schedule->status, 'pulih-badge-indigo']; @endphp
                             <tr>
                                 <td class="text-nowrap">
                                     <div class="fw-bold pulih-text-primary">{{ $schedule->tanggal_kontrol->locale('id')->translatedFormat('D, j M Y') }}</div>
@@ -129,7 +122,7 @@
                                     <div class="fw-semibold">{{ $schedule->poli_layanan }}</div>
                                     <div class="small">{{ \Illuminate\Support\Str::limit($schedule->catatan, 70) }}</div>
                                 </td>
-                                <td><span class="pulih-status-chip {{ $chip }}">{{ $label }}</span></td>
+                                <td><x-status-chip :status="$schedule->status" /></td>
                                 <td>
                                     @if ($schedule->status === 'scheduled')
                                         <div class="d-flex gap-2">
@@ -148,12 +141,6 @@
             @endif
         @endif
     </div>
-
-    <datalist id="poliChoices">
-        @foreach (['Poli Penyakit Dalam', 'Kontrol PTM', 'Cek Tensi', 'Poli Jantung', 'Poli Umum'] as $choice)
-            <option value="{{ $choice }}"></option>
-        @endforeach
-    </datalist>
 
     <div class="modal fade" id="scheduleNew" tabindex="-1" aria-label="Tambah jadwal kontrol" aria-hidden="true"
         @if (old('_form') === 'new' || request()->filled('id_pasien')) data-pulih-open @endif>

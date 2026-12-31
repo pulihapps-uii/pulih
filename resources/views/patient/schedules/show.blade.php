@@ -24,8 +24,8 @@
     $schedulesUrl = Route::has('patient.schedules.index') ? route('patient.schedules.index') : url('/jadwal');
     $historyUrl = Route::has('patient.history.index') ? route('patient.history.index') : url('/riwayat');
 
-    $backUrl = $isCompleted ? $historyUrl : $schedulesUrl;
-    $backLabel = $isCompleted ? 'Kembali ke Riwayat Kontrol' : 'Kembali ke Jadwal Kontrol';
+    $isPast = $isCompleted || $isCancelled;
+    $backUrl = $isPast ? $historyUrl : $schedulesUrl;
 
     $toCarbon = static function ($value): ?Carbon {
         if (empty($value)) {
@@ -144,7 +144,7 @@
 @section('content')
     <div class="pulih-detail-narrow">
         <a href="{{ $backUrl }}" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none mb-3 pulih-touch-target">
-            <i class="bi bi-chevron-left" aria-hidden="true"></i>{{ $isCompleted ? 'Kembali ke Riwayat' : 'Kembali ke Jadwal' }}
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>{{ $isPast ? 'Kembali ke Riwayat' : 'Kembali ke Jadwal' }}
         </a>
 
         <article class="pulih-card overflow-hidden mb-3" aria-labelledby="detailServiceHeading">
@@ -171,10 +171,13 @@
                     <dt>Status</dt><dd>{{ $isCompleted ? 'Selesai' : ($isCancelled ? 'Dibatalkan' : 'Terjadwal') }}</dd>
                 </dl>
 
-                <div class="pulih-side-meta p-3 mb-3">
-                    <div class="fw-bold small mb-1">Catatan petugas</div>
-                    <div>{{ $adminNote !== '' ? $adminNote : 'Belum ada catatan.' }}</div>
-                </div>
+                {{-- Catatan persiapan tidak berlaku lagi untuk jadwal yang dibatalkan. --}}
+                @unless ($isCancelled)
+                    <div class="pulih-side-meta p-3 mb-3">
+                        <div class="fw-bold small mb-1">Catatan petugas</div>
+                        <div>{{ $adminNote !== '' ? $adminNote : 'Belum ada catatan.' }}</div>
+                    </div>
+                @endunless
 
                 <div class="d-flex align-items-center gap-3">
                     <span class="pulih-tile pulih-tile--aksen" aria-hidden="true"><i class="bi bi-envelope"></i></span>
@@ -268,7 +271,7 @@
                                     <div class="row g-3 mb-3">
                                         <div class="col-7">
                                             <label for="tanggal_baru" class="form-label pulih-field-label">Tanggal baru</label>
-                                            <input type="date" id="tanggal_baru" name="tanggal_baru" min="{{ today()->toDateString() }}" value="{{ old('tanggal_baru') }}" required class="form-control pulih-form-control">
+                                            <input type="date" id="tanggal_baru" name="tanggal_baru" min="{{ today()->toDateString() }}" max="{{ today()->addMonthsNoOverflow(config('pulih.maks_bulan_kontrol', 6))->toDateString() }}" value="{{ old('tanggal_baru') }}" required class="form-control pulih-form-control">
                                             <div class="pulih-field-error">{{ $errors->first('tanggal_baru') }}</div>
                                         </div>
                                         <div class="col-5">

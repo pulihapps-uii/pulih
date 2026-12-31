@@ -104,62 +104,28 @@
     <section class="mb-4" aria-labelledby="historyPageHeading">
         <div class="row align-items-lg-end g-3 g-lg-4">
             <div class="col-12 col-lg-7">
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                    <span class="pulih-pill-badge pulih-badge-pink">
-                        <i class="bi bi-clock-history" aria-hidden="true"></i>
-                        <span>Arsip Kunjungan Selesai</span>
-                    </span>
-                    <span class="pulih-pill-badge pulih-badge-success pulih-font-readable">
-                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span>{{ $totalCount }} Riwayat Selesai</span>
-                    </span>
-                </div>
-
                 <h1 id="historyPageHeading" class="pulih-page-title mb-1">Riwayat Kontrol</h1>
                 <p class="pulih-text-secondary mb-0">
-                    Daftar kunjungan kontrol kesehatan Anda yang telah selesai dilaksanakan beserta catatan dari petugas.
+                    Kunjungan kontrol yang sudah selesai atau dibatalkan.
                 </p>
             </div>
 
             <div class="col-12 col-lg-5">
-                <form method="GET" action="{{ $historyUrl }}" role="search" aria-label="Cari riwayat kontrol">
-                    <div class="pulih-search-box">
-                        <span class="pulih-search-icon" aria-hidden="true">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input
-                            type="search"
-                            name="search"
-                            value="{{ $searchQuery }}"
-                            class="form-control pulih-search-input"
-                            placeholder="Cari poli, layanan, atau catatan riwayat..."
-                            aria-label="Cari poli, layanan, atau catatan riwayat"
-                        >
-                        @if ($searchQuery !== '')
-                            <a
-                                href="{{ $historyUrl }}"
-                                class="pulih-search-clear"
-                                aria-label="Hapus kata kunci pencarian"
-                                title="Hapus pencarian"
-                            >
-                                <i class="bi bi-x-lg" aria-hidden="true"></i>
-                            </a>
-                        @endif
-                        <button type="submit" class="btn-pulih-primary pulih-search-submit">
-                            Cari
-                        </button>
-                    </div>
-                </form>
+                <x-search-box :action="$historyUrl" :value="$searchQuery" :reset-url="$historyUrl"
+                    placeholder="Cari poli, layanan, atau catatan riwayat..." label="Cari poli, layanan, atau catatan riwayat" />
             </div>
         </div>
     </section>
 
     {{-- ==================================================================
-         2. DAFTAR KARTU RIWAYAT SELESAI (COMPLETED)
+         2. DAFTAR KARTU RIWAYAT (SELESAI DAN DIBATALKAN)
          - Badge status hijau lembut & tombol Lihat Detail
          ================================================================== --}}
     <section aria-labelledby="completedHistoryListHeading">
-        <h2 id="completedHistoryListHeading" class="visually-hidden">Daftar Kunjungan Kontrol Selesai</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h2 id="completedHistoryListHeading" class="h4 fw-bold mb-0">Arsip Kunjungan</h2>
+            <span class="pulih-pill-badge pulih-badge-indigo pulih-font-readable">{{ $totalCount }} Riwayat</span>
+        </div>
 
         @if ($searchQuery !== '')
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -185,10 +151,7 @@
                     @endphp
                     <article class="pulih-card pulih-history-card">
                         <div class="d-flex align-items-start gap-3 min-w-0 flex-grow-1">
-                            {{-- Badge Ikon Sisi Kiri --}}
-                            <span class="pulih-icon-badge pulih-history-card-icon pulih-icon-badge--pink" aria-hidden="true">
-                                <i class="bi bi-clipboard2-check-fill"></i>
-                            </span>
+                            <x-poli-icon :poli="$poliName" />
 
                             {{-- Rincian Riwayat Kontrol --}}
                             <div class="min-w-0 flex-grow-1">
@@ -199,11 +162,7 @@
                                         </a>
                                     </h3>
 
-                                    {{-- Badge Status Hijau Lembut --}}
-                                    <span class="pulih-history-status-badge pulih-badge-success">
-                                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                                        <span>Selesai</span>
-                                    </span>
+                                    <x-status-chip :status="$historyItem->status" />
                                 </div>
 
                                 <div class="pulih-activity-meta pulih-font-readable">
@@ -217,7 +176,11 @@
                                     </span>
                                 </div>
 
-                                @if (! empty($historyItem->catatan))
+                                @if ($historyItem->status === 'cancelled')
+                                    <p class="pulih-history-card-note mb-0 mt-2">
+                                        Hubungi petugas administrasi untuk jadwal pengganti.
+                                    </p>
+                                @elseif (! empty($historyItem->catatan))
                                     <p class="pulih-history-card-note mb-0 mt-2">
                                         {{ Str::limit($historyItem->catatan, 130) }}
                                     </p>
@@ -233,7 +196,7 @@
                                 aria-label="Lihat detail riwayat {{ $poliName }} tanggal {{ $dateFormatted }}"
                             >
                                 <span>Lihat Detail</span>
-                                <i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+                                <i class="bi bi-chevron-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </article>
@@ -254,14 +217,14 @@
                     @if ($searchQuery !== '')
                         Riwayat kontrol tidak ditemukan
                     @else
-                        Belum ada riwayat kontrol selesai
+                        Belum ada riwayat kontrol
                     @endif
                 </h3>
                 <p class="pulih-text-secondary mb-3">
                     @if ($searchQuery !== '')
-                        Tidak ada catatan riwayat kontrol selesai yang cocok dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
+                        Tidak ada riwayat kontrol yang cocok dengan kata kunci <strong>"{{ $searchQuery }}"</strong>.
                     @else
-                        Jadwal kontrol yang telah selesai dilaksanakan dan diperbarui oleh petugas kesehatan akan otomatis tersimpan di halaman ini.
+                        Jadwal kontrol yang sudah selesai atau dibatalkan akan tersimpan di halaman ini.
                     @endif
                 </p>
 
