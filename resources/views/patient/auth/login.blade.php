@@ -107,6 +107,16 @@
                     </div>
                 @endif
 
+                <div class="pulih-alert pulih-alert--success mb-4">
+                    <div>
+                        <div class="fw-bold mb-1">Akun demo</div>
+                        <p class="mb-0 pulih-alert-text">
+                            Nama Lengkap: <strong>Siti Aminah</strong><br>
+                            Tanggal Lahir: <strong>12 Maret 1958</strong>
+                        </p>
+                    </div>
+                </div>
+
                 <form method="POST" action="{{ $loginAction }}" data-pulih-login-form novalidate>
                     @csrf
 
